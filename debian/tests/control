@@ -1,0 +1,5 @@
+Tests: version
+Depends:
+ geary,
+Restrictions:
+ superficial,
