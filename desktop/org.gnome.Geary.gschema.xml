@@ -15,6 +15,18 @@
         <description>The last recorded width of the application window.</description>
     </key>
 
+    <key name="folder-list-pane-width" type="i">
+        <default>200</default>
+        <summary>Width of the folder list pane</summary>
+        <description>Width in pixels of the folder list pane, set by dragging its handle.</description>
+    </key>
+
+    <key name="conversation-list-pane-width" type="i">
+        <default>380</default>
+        <summary>Width of the conversation list pane</summary>
+        <description>Width in pixels of the conversation list pane, set by dragging its handle.</description>
+    </key>
+
     <key name="window-height" type="i">
         <default>768</default>
         <summary>Height of window</summary>

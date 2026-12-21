@@ -406,6 +406,11 @@ public class Application.MainWindow :
     // Folds the folder list and the conversation list
     [GtkChild] private unowned Hdy.Leaflet inner_leaflet;
 
+    [GtkChild] private unowned Components.PaneBin folder_pane;
+    [GtkChild] private unowned Components.PaneHandle folder_pane_handle;
+    [GtkChild] private unowned Components.PaneBin conversation_list_pane;
+    [GtkChild] private unowned Components.PaneHandle conversation_list_pane_handle;
+
     [GtkChild] private unowned Gtk.Box folder_box;
     [GtkChild] private unowned Gtk.ScrolledWindow folder_list_scrolled;
 
@@ -1243,6 +1248,61 @@ public class Application.MainWindow :
         config.bind(Configuration.WINDOW_MAXIMIZE_KEY, this, "window-maximized");
     }
 
+    // Local patch: drag handles to resize the folder and
+    // conversation list panes.
+    private const string FOLDER_PANE_WIDTH_KEY = "folder-list-pane-width";
+    private const string CONVERSATION_LIST_PANE_WIDTH_KEY =
+        "conversation-list-pane-width";
+    // Keep the viewer at least this wide, so resizing a pane never
+    // makes the leaflets fold.
+    private const int MIN_VIEWER_WIDTH = 560;
+    private const int HANDLE_WIDTH = 5;
+
+    private void setup_pane_resizing(Configuration config) {
+        this.folder_pane.pane_width =
+            config.settings.get_int(FOLDER_PANE_WIDTH_KEY);
+        this.conversation_list_pane.pane_width =
+            config.settings.get_int(CONVERSATION_LIST_PANE_WIDTH_KEY);
+
+        this.folder_pane_handle.pane = this.folder_pane;
+        this.folder_pane_handle.resize_requested.connect((width) => {
+            resize_pane(this.folder_pane, this.conversation_list_pane, width);
+        });
+        this.folder_pane_handle.resize_finished.connect(() => {
+            config.settings.set_int(
+                FOLDER_PANE_WIDTH_KEY, this.folder_pane.pane_width
+            );
+        });
+
+        this.conversation_list_pane_handle.pane = this.conversation_list_pane;
+        this.conversation_list_pane_handle.resize_requested.connect((width) => {
+            resize_pane(this.conversation_list_pane, this.folder_pane, width);
+        });
+        this.conversation_list_pane_handle.resize_finished.connect(() => {
+            config.settings.set_int(
+                CONVERSATION_LIST_PANE_WIDTH_KEY,
+                this.conversation_list_pane.pane_width
+            );
+        });
+    }
+
+    private void resize_pane(Components.PaneBin pane,
+                             Components.PaneBin other,
+                             int width) {
+        // Handles only make sense when all three panes are shown
+        if (this.outer_leaflet.folded || this.inner_leaflet.folded) {
+            return;
+        }
+        int available = this.outer_leaflet.get_allocated_width();
+        int other_width = int.max(
+            other.pane_width, other.get_child_minimum_width()
+        );
+        int maximum = available - other_width - MIN_VIEWER_WIDTH -
+            (2 * HANDLE_WIDTH);
+        int minimum = pane.get_child_minimum_width();
+        pane.pane_width = int.max(minimum, int.min(width, maximum));
+    }
+
     private void restore_saved_window_state() {
         Gdk.Display? display = Gdk.Display.get_default();
         if (display != null) {
@@ -1385,6 +1445,8 @@ public class Application.MainWindow :
                 );
             }
         );
+
+        setup_pane_resizing(config);
 
         // Status bar
         this.status_bar.set_size_request(-1, STATUS_BAR_HEIGHT);

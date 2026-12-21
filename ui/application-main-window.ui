@@ -27,13 +27,16 @@
                 <child>
                   <object class="HdyLeaflet" id="inner_leaflet">
                     <property name="visible">True</property>
-                    <property name="hexpand">True</property>
+                    <property name="hexpand">False</property>
                     <property name="can_swipe_back">True</property>
                     <property name="transition_type">over</property>
                     <signal name="notify::folded" handler="on_inner_leaflet_changed" swapped="no"/>
                     <signal name="notify::visible-child" handler="on_inner_leaflet_changed" swapped="no"/>
                     <child>
-                      <object class="GtkBox" id="folder_box">
+                      <object class="ComponentsPaneBin" id="folder_pane">
+<property name="visible">True</property>
+<child>
+<object class="GtkBox" id="folder_box">
                         <property name="visible">True</property>
                         <property name="orientation">vertical</property>
                         <child>
@@ -59,24 +62,36 @@
                           </packing>
                         </child>
                       </object>
-                      <packing>
+</child>
+</object>
+<packing>
                         <property name="name">folder_list</property>
                       </packing>
                     </child>
                     <child>
-                      <object class="GtkSeparator" id="folder_separator">
+                      <object class="ComponentsPaneHandle" id="folder_pane_handle">
+<property name="visible">True</property>
+<child>
+<object class="GtkSeparator" id="folder_separator">
                         <property name="visible">True</property>
                         <property name="orientation">vertical</property>
+<property name="margin_start">2</property>
+<property name="margin_end">2</property>
                         <style>
                           <class name="sidebar"/>
                         </style>
                       </object>
+</child>
+</object>
                       <packing>
                         <property name="navigatable">False</property>
                       </packing>
                     </child>
                     <child>
-                      <object class="GtkBox" id="conversation_list_box">
+                      <object class="ComponentsPaneBin" id="conversation_list_pane">
+<property name="visible">True</property>
+<child>
+<object class="GtkBox" id="conversation_list_box">
                         <property name="visible">True</property>
                         <property name="orientation">vertical</property>
                         <child>
@@ -110,7 +125,9 @@
                           </packing>
                         </child>
                       </object>
-                      <packing>
+</child>
+</object>
+<packing>
                         <property name="name">conversation_list</property>
                       </packing>
                     </child>
@@ -120,13 +137,20 @@
                   </packing>
                 </child>
                 <child>
-                  <object class="GtkSeparator" id="conversations_separator">
+                  <object class="ComponentsPaneHandle" id="conversation_list_pane_handle">
+<property name="visible">True</property>
+<child>
+<object class="GtkSeparator" id="conversations_separator">
                     <property name="visible">True</property>
                     <property name="orientation">vertical</property>
+<property name="margin_start">2</property>
+<property name="margin_end">2</property>
                     <style>
                       <class name="geary-sidebar-pane-separator"/>
                     </style>
                   </object>
+</child>
+</object>
                   <packing>
                     <property name="navigatable">False</property>
                   </packing>
