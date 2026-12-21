@@ -17,7 +17,7 @@ Les changements sont décrits en détail dans [docs/CHANGEMENTS.md](docs/CHANGEM
 - [Compiler soi-même depuis les sources](#compiler-soi-même-depuis-les-sources)
 - [Utilisation](#utilisation)
 - [Les emails s'affichent vides](#les-emails-saffichent-vides)
-- [Mises à jour d'Ubuntu](#mises-à-jour-dubuntu)
+- [Mises à jour automatiques](#mises-à-jour-automatiques)
 - [Revenir à la version officielle](#revenir-à-la-version-officielle)
 - [Organisation du dépôt](#organisation-du-dépôt)
 
@@ -27,7 +27,24 @@ Les changements sont décrits en détail dans [docs/CHANGEMENTS.md](docs/CHANGEM
 
 Le paquet est compilé pour **Ubuntu 24.04 (noble), architecture amd64**. Pour une autre version d'Ubuntu, [compilez-le vous-même](#compiler-soi-même-depuis-les-sources).
 
-### 1. Récupérer le dépôt
+### Le plus récent : depuis les Releases
+
+Un robot recompile le paquet automatiquement à chaque nouvelle version de Geary publiée par Ubuntu, et à chaque modification de ce dépôt (voir [Mises à jour automatiques](#mises-à-jour-automatiques)). Le paquet le plus récent se trouve dans la **[dernière Release](https://github.com/MrP1xel/geary-customized/releases/latest)**.
+
+Téléchargez le fichier `geary_…_amd64.deb`, puis, dans le dossier où il a été téléchargé :
+
+```bash
+pkill -x geary
+sudo apt-mark unhold geary
+sudo apt install ./geary_*_amd64.deb
+sudo apt-mark hold geary
+```
+
+### Ou : le paquet inclus dans le dépôt
+
+Le dossier [`paquets/`](paquets/) contient la version `+3panes2`, compilée à la main. Elle est plus ancienne que celles des Releases.
+
+#### 1. Récupérer le dépôt
 
 ```bash
 git clone https://github.com/MrP1xel/geary-customized.git
@@ -36,7 +53,7 @@ cd geary-customized
 
 Sans `git`, vous pouvez télécharger directement le paquet `.deb` depuis le dossier [`paquets/`](paquets/) sur GitHub, avec le bouton « Download raw file ».
 
-### 2. Vérifier le paquet (facultatif)
+#### 2. Vérifier le paquet (facultatif)
 
 ```bash
 sha256sum paquets/geary_44.1-2build2+3panes2_amd64.deb
@@ -48,7 +65,7 @@ Le résultat doit être :
 6937b7f21c170b195880f39284b6f523b909a2e58639ed74d81676849b8523d9
 ```
 
-### 3. Installer
+#### 3. Installer
 
 Fermez Geary, puis installez le paquet :
 
@@ -59,7 +76,7 @@ sudo apt install ./paquets/geary_44.1-2build2+3panes2_amd64.deb
 
 Le `./` devant le chemin est obligatoire, sinon `apt` cherche un paquet portant ce nom dans les dépôts.
 
-### 4. Empêcher Ubuntu d'écraser cette version
+#### 4. Empêcher Ubuntu d'écraser cette version
 
 ```bash
 sudo apt-mark hold geary
@@ -169,22 +186,42 @@ Ce correctif ne dépend pas de la version modifiée de Geary. Il fonctionne auss
 
 ---
 
-## Mises à jour d'Ubuntu
+## Mises à jour automatiques
 
-Tant que le paquet est bloqué (`apt-mark hold`), Ubuntu ne met plus Geary à jour, **mises à jour de sécurité comprises**. Pour voir si une nouvelle version officielle existe :
+Tant que le paquet est bloqué (`apt-mark hold`), Ubuntu ne met plus Geary à jour, **mises à jour de sécurité comprises**. Pour ne pas rester bloqué sur une vieille version, une GitHub Action ([`.github/workflows/build-geary.yml`](.github/workflows/build-geary.yml)) recompile le paquet tout seul.
+
+### Quand se lance-t-elle ?
+
+- **Tous les jours à 05:17 UTC** : elle regarde si Ubuntu 24.04 propose une nouvelle version de Geary, y compris dans `noble-updates` et `noble-security`.
+- **À chaque push sur `main`** qui touche au code (les changements de documentation ne la déclenchent pas).
+- **À la main** : onglet *Actions* → *Compiler Geary modifié* → *Run workflow*. La case « Recompiler même si ce paquet existe déjà » force une nouvelle compilation.
+
+### Ce qu'elle fait
+
+1. Elle calcule **le patch des modifications** : la différence entre le commit `19af281` (source Ubuntu d'origine) et la branche `main`, sans `debian/`, la documentation, `paquets/`, `extras/` et `.github/`. **Toute modification future du code est donc incluse automatiquement**, sans rien configurer.
+2. Elle télécharge le **source Geary le plus récent d'Ubuntu 24.04** (`apt-get source geary`).
+3. Elle vérifie qu'une Release n'existe pas déjà pour ce couple « version Ubuntu + patch ». Le nom de la Release a la forme `geary-<version Ubuntu>-p<empreinte du patch>`. S'il existe déjà, elle s'arrête : rien n'a changé.
+4. Sinon, elle applique le patch, numérote le paquet `<version Ubuntu>+3panes<N>`, le compile et publie une **Release** avec le `.deb` et sa somme `SHA256SUMS`.
+
+Le numéro `N` augmente à chaque compilation. Le nouveau paquet est donc toujours vu par `apt` comme plus récent que le précédent.
+
+### Si ça échoue
+
+Si une nouvelle version de Geary modifie les mêmes lignes que nos modifications, le patch ne s'applique plus. Le robot ouvre alors une **issue** « La compilation automatique de Geary a échoué », et GitHub vous envoie un email. Il faut alors adapter les modifications à la main à la nouvelle version.
+
+### Mettre à jour son ordinateur
+
+Le robot publie les paquets, mais **ne les installe pas** sur votre ordinateur. Pour savoir si une nouvelle Release est sortie, cliquez sur *Watch* → *Custom* → *Releases* en haut de la page GitHub du dépôt : GitHub vous préviendra par email. Installez-la ensuite comme indiqué dans [Le plus récent : depuis les Releases](#le-plus-récent--depuis-les-releases).
+
+### Tester le script sur son ordinateur
+
+Le script [`.github/scripts/build-geary.sh`](.github/scripts/build-geary.sh) fonctionne aussi en local, à condition d'avoir activé les dépôts de sources (`deb-src`) et installé `devscripts` :
 
 ```bash
-apt list -a geary
+export BASE_COMMIT=19af2813ec74de43ad8e310c41e02c3e38b185c8 BUILD_NUMBER=100
+.github/scripts/build-geary.sh prepare   # télécharge le source et calcule le patch
+.github/scripts/build-geary.sh build     # applique le patch et compile dans _build/out/
 ```
-
-Si une nouvelle version sort, appliquez les modifications de ce dépôt à son code source :
-
-```bash
-git format-patch 19af281..84a18a3 --stdout > /tmp/3panes.patch    # 3 panneaux
-git format-patch 84a18a3..9699a5b --stdout > /tmp/resize.patch    # redimensionnement
-```
-
-Ces patchs s'appliquent ensuite avec `patch -p1` sur le source de la nouvelle version.
 
 ---
 
@@ -211,7 +248,8 @@ rm ~/.config/fontconfig/conf.d/99-reject-woff.conf && fc-cache -f
 |---|---|
 | `src/`, `ui/`, `desktop/`… | Code source de Geary 44.1 avec les modifications |
 | `debian/` | Empaquetage Debian/Ubuntu (le `changelog` porte la version `+3panes2`) |
-| `paquets/` | Paquet `.deb` déjà compilé pour Ubuntu 24.04 amd64 |
+| `paquets/` | Paquet `.deb` `+3panes2` compilé à la main (les suivants sont dans les Releases) |
+| `.github/` | Compilation automatique (workflow et script) |
 | `extras/fontconfig/` | Correctif pour les emails qui s'affichent vides |
 | `docs/CHANGEMENTS.md` | Description détaillée des modifications |
 | `README.upstream.md` | README d'origine du projet Geary |

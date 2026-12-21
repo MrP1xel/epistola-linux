@@ -6,3 +6,4 @@ debian/files
 debian/*.substvars
 debian/*.log
 debian/debhelper-build-stamp
+_build/
