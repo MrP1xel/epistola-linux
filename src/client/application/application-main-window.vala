@@ -1584,6 +1584,7 @@ public class Application.MainWindow :
         this.smart_mailboxes.unified_requested.connect(() => {
             this.show_unified_unread.begin();
         });
+        this.smart_mailboxes.entries_changed.connect(rebuild_mailbox_counts);
         this.folder_box.pack_start(this.smart_mailboxes, false, false, 0);
         this.folder_box.reorder_child(this.smart_mailboxes, 2);
 
@@ -1785,7 +1786,121 @@ public class Application.MainWindow :
             }
 
             update_command_actions();
+            // Local patch (geary-customized): smart mailbox counts are
+            // for the current account, so they must be rebuilt when it
+            // changes
+            rebuild_mailbox_counts();
         }
+    }
+
+    /**
+     * Local patch (geary-customized): keeps the total and unread
+     * counts shown next to each smart mailbox, and the unified
+     * mailbox, up to date.
+     *
+     * Each smart mailbox gets two small search folders on the
+     * current account: one for its own query, one for the same
+     * query with "is:unread" added, so both counts come from the
+     * same search machinery as the real smart mailbox search.
+     */
+    private class MailboxCount : GLib.Object {
+        public string name;
+        public Geary.App.SearchFolder total;
+        public Geary.App.SearchFolder unread;
+    }
+
+    private Gee.List<MailboxCount> mailbox_counts =
+        new Gee.ArrayList<MailboxCount>();
+    private uint mailbox_counts_generation = 0;
+
+    private void rebuild_mailbox_counts() {
+        this.mailbox_counts_generation++;
+        this.mailbox_counts.clear();
+
+        AccountContext? context = get_selected_account_context();
+        if (context == null) {
+            this.smart_mailboxes.clear_mailbox_counts();
+            return;
+        }
+
+        uint generation = this.mailbox_counts_generation;
+        foreach (var item in this.smart_mailboxes.get_entries()) {
+            string name, query;
+            item.get("(ss)", out name, out query);
+            add_mailbox_count.begin(context.account, name, query, generation);
+        }
+    }
+
+    private async void add_mailbox_count(Geary.Account account,
+                                         string name,
+                                         string query,
+                                         uint generation) {
+        var count = new MailboxCount();
+        count.name = name;
+        try {
+            var expr_factory = new Util.Email.SearchExpressionFactory(
+                this.application.config.get_search_strategy(),
+                account.information
+            );
+            string normalized = Components.SmartMailboxes.normalize_query(query);
+            count.total = new Geary.App.SearchFolder(
+                account, account.local_folder_root
+            );
+            count.total.update_query(
+                account.new_search_query(
+                    expr_factory.parse_query(normalized), normalized
+                )
+            );
+            string unread_query = normalized + " is:unread";
+            count.unread = new Geary.App.SearchFolder(
+                account, account.local_folder_root
+            );
+            count.unread.update_query(
+                account.new_search_query(
+                    expr_factory.parse_query(unread_query), unread_query
+                )
+            );
+        } catch (GLib.Error err) {
+            debug("Smart mailbox count query for \"%s\": %s", name, err.message);
+            return;
+        }
+
+        if (generation != this.mailbox_counts_generation) {
+            return;
+        }
+        this.mailbox_counts.add(count);
+
+        count.total.properties.notify["email-total"].connect(() => {
+            push_mailbox_count(count, generation);
+        });
+        count.unread.properties.notify["email-total"].connect(() => {
+            push_mailbox_count(count, generation);
+        });
+        push_mailbox_count(count, generation);
+    }
+
+    private void push_mailbox_count(MailboxCount count, uint generation) {
+        if (generation != this.mailbox_counts_generation) {
+            return;
+        }
+        this.smart_mailboxes.set_mailbox_counts(
+            count.name,
+            count.total.properties.email_total,
+            count.unread.properties.email_total
+        );
+    }
+
+    /** Sums every account's real Inbox counts for the unified mailbox row. */
+    private void update_unified_mailbox_counts() {
+        int total = 0;
+        int unread = 0;
+        foreach (AccountContext context in this.controller.get_account_contexts()) {
+            if (context.inbox != null) {
+                total += context.inbox.properties.email_total;
+                unread += context.inbox.properties.email_unread;
+            }
+        }
+        this.smart_mailboxes.set_unified_counts(total, unread);
     }
 
     private async void select_conversations(Gee.Collection<Geary.App.Conversation> to_select,
@@ -2033,6 +2148,10 @@ public class Application.MainWindow :
 
     private void update_headerbar() {
         update_title();
+        // Local patch (geary-customized): the unified mailbox's own
+        // counts are not tied to the selected folder, so they are
+        // refreshed opportunistically whenever the headerbar is
+        update_unified_mailbox_counts();
         if (this.unified_active) {
             // Translators: Title of the unified mailbox of unread email
             this.conversation_list_headerbar.folder = _("All unread");
@@ -2431,6 +2550,11 @@ public class Application.MainWindow :
 
     private void on_account_available(AccountContext account) {
         add_account(account);
+        // Local patch (geary-customized): refresh the smart mailbox
+        // and unified mailbox counts now that another account (and
+        // maybe its Inbox) is available
+        rebuild_mailbox_counts();
+        update_unified_mailbox_counts();
     }
 
     private void on_account_unavailable(AccountContext account,

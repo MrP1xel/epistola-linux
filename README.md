@@ -231,6 +231,10 @@ Dans un email ouvert, la bulle avec les initiales de l'expéditeur est remplacé
   gsettings set org.gnome.Geary load-sender-logos false
   ```
 
+### Compteurs et réorganisation des boîtes intelligentes
+
+Chaque boîte intelligente, et la boîte unifiée, affiche son **nombre total de messages** et, dans une pastille, son **nombre de non lus**. Les boîtes intelligentes (pas la boîte unifiée, toujours en tête) se **réorganisent par glisser-déposer** : le nouvel ordre est conservé.
+
 ### Liste des emails façon Apple Mail
 
 La liste des conversations reprend la présentation d'Apple Mail : expéditeur toujours en gras, objet en demi-gras, aperçu gris sur 2 lignes, un petit point pour le non-lu, et une ligne sélectionnée en carte arrondie dans la couleur du thème. La pièce jointe n'a pas d'icône dédiée : Geary ne garde pas cette information à moindre coût pour chaque message de la liste.

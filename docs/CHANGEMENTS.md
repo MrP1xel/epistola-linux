@@ -22,6 +22,7 @@ Ce document décrit ce qui a été modifié par rapport au paquet officiel d'Ubu
 - [19. Boîte unifiée « Tous les non lus »](#19-boîte-unifiée--tous-les-non-lus-)
 - [20. Correction de la boîte unifiée](#20-correction-de-la-boîte-unifiée)
 - [21. Liste des emails à la Apple Mail](#21-liste-des-emails-à-la-apple-mail)
+- [22. Compteurs et réorganisation des boîtes intelligentes](#22-compteurs-et-réorganisation-des-boîtes-intelligentes)
 - [4. Empaquetage](#4-empaquetage)
 - [Fichiers modifiés](#fichiers-modifiés)
 
@@ -437,6 +438,22 @@ Présentation de la liste des conversations inspirée d'Apple Mail (fichiers `ui
 - La colonne des icônes de gauche passe de 36 à 22 pixels, l'étoile (déjà jaune) et le point ne restent visibles que non lu/suivi/survol, comme avant.
 - **Non fait** : l'icône de pièce jointe. Geary ne garde pas, pour chaque message de la liste, une information bon marché « a une pièce jointe » : il faudrait récupérer la structure du message (IMAP BODYSTRUCTURE) pour chaque email de chaque conversation affichée, un changement du moteur bien plus large que cosmétique. Je ne l'ai pas fait ici.
 - Vérifié avec une maquette hors écran, chargeant le CSS réel sur une mise en page équivalente, avant de livrer le paquet.
+
+---
+
+## 22. Compteurs et réorganisation des boîtes intelligentes
+
+**Compteurs** : chaque boîte intelligente (et la boîte unifiée) affiche maintenant son nombre total de messages et, dans une pastille, son nombre de non lus (masquée s'il est nul).
+
+- Pour la boîte unifiée (section 19), les nombres viennent directement des propriétés de la vraie boîte de réception de chaque compte (`email_total`/`email_unread`), additionnées. Recalculés à chaque rafraîchissement de la barre d'en-tête (`update_headerbar()`), et à l'arrivée d'un nouveau compte.
+- Pour chaque boîte intelligente, `application-main-window.vala` ouvre **deux `Geary.App.SearchFolder`** sur le compte courant : un avec la requête de la boîte, un avec la même requête suivie de `is:unread`. Ils utilisent la même mécanique que la recherche normale (`Util.Email.SearchExpressionFactory`), se tiennent à jour tout seuls (le moteur les recalcule à chaque changement d'indicateur ou de message), et sont reconstruits quand le compte sélectionné change (`rebuild_mailbox_counts()`, un numéro de génération évite qu'un calcul obsolète n'écrase un calcul plus récent si le compte change vite).
+- `components-smart-mailboxes.vala` expose `get_entries()`, `set_mailbox_counts()`, `set_unified_counts()` et `clear_mailbox_counts()` ; chaque ligne garde ses deux étiquettes de compte (`total_label`, `unread_label`) via `set_data`.
+- Les comptes affichés sont ceux du compte **actuellement sélectionné**, comme la recherche elle-même : changer de compte change les nombres.
+
+**Réorganisation par glisser-déposer** : les boîtes intelligentes (pas la boîte unifiée, toujours en tête) se déplacent par glisser-déposer, grâce au mécanisme de glisser-déposer standard de GTK (`Gtk.drag_source_set`/`Gtk.drag_dest_set`, cible interne `GEARY_SMART_MAILBOX_ROW`). Déposer une boîte sur une autre la place à cet endroit ; le nouvel ordre est aussitôt écrit dans la clé GSettings `smart-mailboxes`, ce qui déclenche `reload()` puis `entries_changed()`, et donc un nouveau calcul des compteurs.
+
+- Non fait : un repère visuel (ligne d'insertion) pendant le glissement. Le curseur change et la boîte se déplace une fois déposée, mais rien n'indique à l'avance où elle atterrira.
+- Vérifié avec une maquette hors écran du rendu des lignes et de leurs compteurs.
 
 ---
 

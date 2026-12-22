@@ -644,3 +644,8 @@ row.conversation-list.important .important-button image {
 .geary-unified-mailbox {
   font-weight: bold;
 }
+
+/* Local patch (geary-customized): smart mailbox counts */
+.geary-smart-mailbox-total {
+  font-size: 0.85em;
+}

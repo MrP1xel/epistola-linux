@@ -24,12 +24,23 @@ public class Components.SmartMailboxes : Gtk.Box {
     /** The unified mailbox of all unread email was chosen. */
     public signal void unified_requested();
 
+    /**
+     * Local patch (geary-customized): fired whenever the list of
+     * smart mailboxes, or their order, changes, so the counts can be
+     * recomputed for the new set of rows.
+     */
+    public signal void entries_changed();
+
     private const string UNIFIED_COLOR_KEY = "__unified_unread__";
 
     private GLib.Settings settings;
     private Gtk.ListBox list = new Gtk.ListBox();
     private Gtk.Revealer list_revealer = new Gtk.Revealer();
     private Gtk.Image expand_icon = new Gtk.Image();
+
+    // Local patch (geary-customized): counts of the unified mailbox row
+    private Gtk.Label unified_total_label;
+    private Gtk.Label unified_unread_label;
 
     /** The search entry, used to pre-fill new smart mailboxes. */
     private Gtk.Entry? search_entry;
@@ -160,6 +171,68 @@ public class Components.SmartMailboxes : Gtk.Box {
             index++;
         }
         this.list.show_all();
+        entries_changed();
+    }
+
+    /**
+     * Local patch (geary-customized): the saved smart mailboxes, in
+     * their current order, for whoever computes their counts.
+     */
+    public GLib.Variant[] get_entries() {
+        return load();
+    }
+
+    /** Sets the total and unread counts shown for the unified mailbox. */
+    public void set_unified_counts(int total, int unread) {
+        set_row_counts(this.unified_total_label, this.unified_unread_label, total, unread);
+    }
+
+    /** Clears every count, for example while no account is selected. */
+    public void clear_mailbox_counts() {
+        foreach (Gtk.Widget child in this.list.get_children()) {
+            var row = child as Gtk.ListBoxRow;
+            if (row != null && !row.get_data<bool>("unified")) {
+                set_row_counts(
+                    row.get_data<Gtk.Label>("total_label"),
+                    row.get_data<Gtk.Label>("unread_label"),
+                    -1, -1
+                );
+            }
+        }
+    }
+
+    /** Sets the total and unread counts shown for one smart mailbox. */
+    public void set_mailbox_counts(string name, int total, int unread) {
+        foreach (Gtk.Widget child in this.list.get_children()) {
+            var row = child as Gtk.ListBoxRow;
+            if (row != null && row.get_data<string>("name") == name) {
+                set_row_counts(
+                    row.get_data<Gtk.Label>("total_label"),
+                    row.get_data<Gtk.Label>("unread_label"),
+                    total, unread
+                );
+            }
+        }
+    }
+
+    private void set_row_counts(Gtk.Label? total_label, Gtk.Label? unread_label,
+                                int total, int unread) {
+        if (total_label == null || unread_label == null) {
+            return;
+        }
+        if (total < 0) {
+            total_label.hide();
+            unread_label.hide();
+            return;
+        }
+        total_label.set_text(total.to_string());
+        total_label.show();
+        if (unread > 0) {
+            unread_label.set_text(unread.to_string());
+            unread_label.show();
+        } else {
+            unread_label.hide();
+        }
     }
 
     /** The fixed first row: unread email of every account. */
@@ -201,8 +274,37 @@ public class Components.SmartMailboxes : Gtk.Box {
         label.get_style_context().add_class("geary-unified-mailbox");
         box.pack_start(label, true, true, 0);
 
+        var counts = new_counts_box();
+        this.unified_total_label = counts.get_data<Gtk.Label>("total");
+        this.unified_unread_label = counts.get_data<Gtk.Label>("unread");
+        box.pack_end(counts, false, false, 0);
+
         row.add(box);
         return row;
+    }
+
+    /**
+     * Local patch (geary-customized): the pair of labels used to show
+     * a mailbox's total and unread message counts: a plain number,
+     * and a small coloured pill shown only when there is unread mail.
+     */
+    private Gtk.Box new_counts_box() {
+        var counts = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 4);
+
+        var total = new Gtk.Label(null);
+        total.get_style_context().add_class("dim-label");
+        total.get_style_context().add_class("geary-smart-mailbox-total");
+        total.no_show_all = true;
+        counts.pack_start(total, false, false, 0);
+        counts.set_data<Gtk.Label>("total", total);
+
+        var unread = new Gtk.Label(null);
+        unread.get_style_context().add_class("count-badge");
+        unread.no_show_all = true;
+        counts.pack_start(unread, false, false, 0);
+        counts.set_data<Gtk.Label>("unread", unread);
+
+        return counts;
     }
 
     private void update_icon(Gtk.Image icon, string icon_name, string key) {
@@ -218,8 +320,10 @@ public class Components.SmartMailboxes : Gtk.Box {
 
     private Gtk.ListBoxRow new_row(string name, string query, int index) {
         var row = new Gtk.ListBoxRow();
+        row.set_data<string>("name", name);
         row.set_data<string>("query", query);
         row.tooltip_text = query;
+        setup_drag(row);
 
         var box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
         box.margin_start = 12;
@@ -264,8 +368,73 @@ public class Components.SmartMailboxes : Gtk.Box {
         remove.clicked.connect(() => { remove_at(index); });
         box.pack_end(remove, false, false, 0);
 
+        var counts = new_counts_box();
+        row.set_data<Gtk.Label>("total_label", counts.get_data<Gtk.Label>("total"));
+        row.set_data<Gtk.Label>("unread_label", counts.get_data<Gtk.Label>("unread"));
+        box.pack_end(counts, false, false, 0);
+
         row.add(box);
         return row;
+    }
+
+    /**
+     * Local patch (geary-customized): drag and drop reordering of
+     * the smart mailboxes (the unified mailbox row is fixed and
+     * never a drag source).
+     */
+    private const Gtk.TargetEntry[] DRAG_TARGETS = {
+        { "GEARY_SMART_MAILBOX_ROW", Gtk.TargetFlags.SAME_APP, 0 }
+    };
+
+    private bool drag_dest_wired = false;
+
+    private void setup_drag(Gtk.ListBoxRow row) {
+        Gtk.drag_source_set(
+            row, Gdk.ModifierType.BUTTON1_MASK, DRAG_TARGETS, Gdk.DragAction.MOVE
+        );
+        row.drag_data_get.connect((widget, context, data, info, time) => {
+            int from_index = row.get_index() - 1;
+            uint8[] bytes = "%d".printf(from_index).data;
+            data.set(data.get_target(), 8, bytes);
+        });
+
+        if (!this.drag_dest_wired) {
+            this.drag_dest_wired = true;
+            Gtk.drag_dest_set(
+                this.list, Gtk.DestDefaults.ALL, DRAG_TARGETS, Gdk.DragAction.MOVE
+            );
+            this.list.drag_data_received.connect(on_drag_data_received);
+        }
+    }
+
+    private void on_drag_data_received(Gtk.Widget widget,
+                                       Gdk.DragContext context,
+                                       int x, int y,
+                                       Gtk.SelectionData data,
+                                       uint info, uint time) {
+        int from_index = int.parse((string) data.get_data());
+        GLib.Variant[] items = load();
+        if (from_index < 0 || from_index >= items.length) {
+            Gtk.drag_finish(context, false, false, time);
+            return;
+        }
+
+        Gtk.ListBoxRow? target = this.list.get_row_at_y(y);
+        int to_index = (int) items.length - 1;
+        if (target != null) {
+            to_index = target.get_index() - 1;
+            if (to_index < 0) {
+                to_index = 0;
+            }
+        }
+
+        var reordered = new Gee.ArrayList<GLib.Variant>();
+        reordered.add_all_array(items);
+        var moved = reordered.remove_at(from_index);
+        reordered.insert(to_index.clamp(0, reordered.size), moved);
+        save(reordered.to_array());
+
+        Gtk.drag_finish(context, true, true, time);
     }
 
     private void update_row_icon(Gtk.Image icon, string name) {
