@@ -473,6 +473,14 @@ Les dossiers de la colonne de gauche (dossiers spéciaux comme les dossiers et l
 
 ---
 
+## 24. Boîtes intelligentes vides au démarrage, image de glissement, bulles
+
+- **Boîtes intelligentes vides** : au démarrage, les comptes déjà ouverts sont ajoutés par `add_account()` sans passer par `on_account_available`, donc aucune recherche n'était lancée tant qu'on ne modifiait pas la liste des boîtes. `add_account()` les planifie désormais (`queue_rebuild_mailbox_counts()`). Une recherche créée après le chargement des dossiers exclut aussi Corbeille, Spam et Brouillons déjà connus (correctif dans le constructeur de `SearchFolder`).
+- **Image de glissement** : une petite étiquette arrondie et translucide avec le nom (`Sidebar.Tree.drag_icon()`), à la place de l'image opaque de la ligne.
+- **Bulles** : les compteurs de la colonne des dossiers (`count-badge.vala`) et des boîtes intelligentes (`.geary-bubble`) sont ronds, de la couleur d'accentuation, avec un léger reflet. Sur la ligne sélectionnée, les couleurs sont inversées.
+
+---
+
 ## 4. Empaquetage
 
 - Le dépôt part du source Ubuntu `geary_44.1-2build2.dsc`, téléchargé depuis `archive.ubuntu.com` (sommes SHA-256 vérifiées).

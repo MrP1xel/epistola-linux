@@ -1274,6 +1274,10 @@ public class Application.MainWindow :
 
             add_folders(added);
             this.accounts.add(to_add);
+            // Local patch (geary-customized): accounts already open when
+            // the window is created need their smart mailbox searches
+            // too, once the window has finished being built
+            queue_rebuild_mailbox_counts();
         }
     }
 
@@ -1840,6 +1844,19 @@ public class Application.MainWindow :
 
     private Gee.List<MailboxCount> mailbox_counts =
         new Gee.ArrayList<MailboxCount>();
+
+    private uint mailbox_counts_rebuild = 0;
+
+    private void queue_rebuild_mailbox_counts() {
+        if (this.mailbox_counts_rebuild == 0) {
+            this.mailbox_counts_rebuild = GLib.Idle.add(() => {
+                    this.mailbox_counts_rebuild = 0;
+                    rebuild_mailbox_counts();
+                    update_unified_mailbox_counts();
+                    return GLib.Source.REMOVE;
+                });
+        }
+    }
 
     private void rebuild_mailbox_counts() {
         this.mailbox_counts.clear();
@@ -2585,11 +2602,6 @@ public class Application.MainWindow :
 
     private void on_account_available(AccountContext account) {
         add_account(account);
-        // Local patch (geary-customized): refresh the smart mailbox
-        // and unified mailbox counts now that another account (and
-        // maybe its Inbox) is available
-        rebuild_mailbox_counts();
-        update_unified_mailbox_counts();
     }
 
     private void on_account_unavailable(AccountContext account,

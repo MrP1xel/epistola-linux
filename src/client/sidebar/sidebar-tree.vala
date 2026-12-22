@@ -203,6 +203,59 @@ public class Sidebar.Tree : Gtk.TreeView {
     private void on_drag_begin(Gdk.DragContext ctx) {
         is_internal_drag_in_progress = true;
         this.reorder_source = this.press_entry;
+        if (this.reorder_source != null) {
+            var icon = drag_icon(this, this.reorder_source.get_sidebar_name());
+            // The tree view sets its own opaque image after this
+            // signal, so ours is set just after
+            GLib.Idle.add(() => {
+                    Gtk.drag_set_icon_surface(ctx, icon);
+                    return GLib.Source.REMOVE;
+                });
+        }
+    }
+
+    /**
+     * Local patch (geary-customized): a light, see-through label
+     * following the pointer while something is dragged.
+     */
+    public static Cairo.ImageSurface drag_icon(Gtk.Widget widget, string text) {
+        Pango.Layout layout = widget.create_pango_layout(text);
+        int text_width, text_height;
+        layout.get_pixel_size(out text_width, out text_height);
+        int width = text_width + 28;
+        int height = text_height + 12;
+
+        var style = widget.get_style_context();
+        Gdk.RGBA accent, foreground;
+        if (!style.lookup_color("theme_selected_bg_color", out accent)) {
+            accent = { 0.2, 0.5, 0.9, 1.0 };
+        }
+        if (!style.lookup_color("theme_fg_color", out foreground)) {
+            foreground = { 0.1, 0.1, 0.1, 1.0 };
+        }
+        Gdk.RGBA background;
+        if (!style.lookup_color("theme_base_color", out background)) {
+            background = { 1.0, 1.0, 1.0, 1.0 };
+        }
+
+        var surface = new Cairo.ImageSurface(Cairo.Format.ARGB32, width, height);
+        var cr = new Cairo.Context(surface);
+        double r = height / 2.0;
+        cr.arc(r, r, r - 1, Math.PI / 2, 3 * Math.PI / 2);
+        cr.arc(width - r, r, r - 1, -Math.PI / 2, Math.PI / 2);
+        cr.close_path();
+        cr.set_source_rgba(background.red, background.green, background.blue, 0.65);
+        cr.fill_preserve();
+        cr.set_source_rgba(accent.red, accent.green, accent.blue, 0.8);
+        cr.set_line_width(1.5);
+        cr.stroke();
+        cr.set_source_rgba(foreground.red, foreground.green, foreground.blue, 0.9);
+        cr.move_to(14, 6);
+        Pango.cairo_show_layout(cr, layout);
+
+        // Held a little inside its left edge
+        surface.set_device_offset(-16, -height / 2);
+        return surface;
     }
 
     private void on_drag_end(Gdk.DragContext ctx) {

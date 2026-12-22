@@ -34,7 +34,8 @@ public class SidebarCountCellRenderer : Gtk.CellRenderer {
         // Compute x and y locations to right-align and vertically center the count.
         int x = cell_area.x + (cell_area.width - unread_count.get_width(widget)) - HORIZONTAL_MARGIN;
         int y = cell_area.y + ((cell_area.height - unread_count.get_height(widget)) / 2);
-        unread_count.render(widget, ctx, x, y, false);
+        unread_count.render(widget, ctx, x, y,
+            (flags & Gtk.CellRendererState.SELECTED) != 0);
     }
 
     // This is implemented because it's required; ignore it and look at get_preferred_width() instead.

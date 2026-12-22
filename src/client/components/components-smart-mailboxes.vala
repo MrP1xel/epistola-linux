@@ -316,7 +316,8 @@ public class Components.SmartMailboxes : Gtk.Box {
         counts.set_data<Gtk.Label>("total", total);
 
         var unread = new Gtk.Label(null);
-        unread.get_style_context().add_class("count-badge");
+        unread.get_style_context().add_class("geary-bubble");
+        unread.valign = Gtk.Align.CENTER;
         unread.no_show_all = true;
         counts.pack_start(unread, false, false, 0);
         counts.set_data<Gtk.Label>("unread", unread);
@@ -414,17 +415,10 @@ public class Components.SmartMailboxes : Gtk.Box {
             handle, Gdk.ModifierType.BUTTON1_MASK, DRAG_TARGETS, Gdk.DragAction.MOVE
         );
         handle.drag_begin.connect((context) => {
-            // Show the row itself under the pointer while dragging
-            var alloc = Gtk.Allocation();
-            row.get_allocation(out alloc);
-            var surface = new Cairo.ImageSurface(
-                Cairo.Format.ARGB32, alloc.width, alloc.height
+            Gtk.drag_set_icon_surface(
+                context,
+                Sidebar.Tree.drag_icon(row, row.get_data<string>("name"))
             );
-            var cr = new Cairo.Context(surface);
-            row.get_style_context().add_class("geary-smart-mailbox-dragging");
-            row.draw(cr);
-            row.get_style_context().remove_class("geary-smart-mailbox-dragging");
-            Gtk.drag_set_icon_surface(context, surface);
         });
         handle.drag_data_get.connect((widget, context, data, info, time) => {
             int from_index = row.get_index() - 1;

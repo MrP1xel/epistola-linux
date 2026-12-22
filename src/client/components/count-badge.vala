@@ -12,6 +12,8 @@ public class CountBadge : Geary.BaseObject {
 	public const int SPACING = 6;
 
     private const int FONT_SIZE_MESSAGE_COUNT = 8;
+    private const int PADDING_X = 7;
+    private const int PADDING_Y = 2;
 
     public int count { get; set; default = 0; }
 
@@ -52,9 +54,25 @@ public class CountBadge : Geary.BaseObject {
             return;
         }
 
+        // Local patch (geary-customized): a rounder, coloured bubble
+        var style = widget.get_style_context();
+        Gdk.RGBA accent;
+        if (!style.lookup_color("theme_selected_bg_color", out accent)) {
+            accent = { 0.2, 0.5, 0.9, 1.0 };
+        }
+        // On the selected row the colours are swapped, to stay visible
+        Gdk.RGBA fill = accent;
+        if (selected) {
+            fill = { 1.0, 1.0, 1.0, 1.0 };
+        }
+        Gdk.RGBA text = { 1.0, 1.0, 1.0, 1.0 };
+        if (selected) {
+            text = accent;
+        }
         string mails =
-            "<span foreground='white' font='%d' weight='bold'> %d </span>"
-            .printf(FONT_SIZE_MESSAGE_COUNT, count);
+            "<span foreground='#%02x%02x%02x' font='%d' weight='bold'>%d</span>"
+            .printf((uint) (text.red * 255), (uint) (text.green * 255),
+                    (uint) (text.blue * 255), FONT_SIZE_MESSAGE_COUNT, count);
 
         Pango.Layout layout_num = widget.create_pango_layout(null);
         layout_num.set_markup(mails, -1);
@@ -64,8 +82,10 @@ public class CountBadge : Geary.BaseObject {
         Pango.Rectangle? logical_rect;
         layout_num.get_pixel_extents(out ink_rect, out logical_rect);
         if (ctx != null) {
-            double bg_width = logical_rect.width + SPACING;
-            double bg_height = logical_rect.height;
+            double bg_height = logical_rect.height + PADDING_Y * 2;
+            double bg_width = double.max(
+                logical_rect.width + PADDING_X * 2, bg_height
+            );
             double radius = bg_height / 2.0;
             double degrees = Math.PI / 180.0;
 
@@ -78,17 +98,22 @@ public class CountBadge : Geary.BaseObject {
             ctx.close_path();
 
             // Colorize our shape.
-            Util.Gtk.set_source_color_from_string(ctx, UNREAD_BG_COLOR);
+            Gdk.cairo_set_source_rgba(ctx, fill);
             ctx.fill_preserve();
-            ctx.set_line_width(2.0);
-            ctx.stroke();
+            // A soft light from above gives it some volume
+            var shine = new Cairo.Pattern.linear(0, y, 0, y + bg_height);
+            shine.add_color_stop_rgba(0.0, 1, 1, 1, 0.35);
+            shine.add_color_stop_rgba(0.55, 1, 1, 1, 0.0);
+            ctx.set_source(shine);
+            ctx.fill();
 
             // Center the text.
-            ctx.move_to(x + (bg_width / 2) - logical_rect.width / 2, y);
+            ctx.move_to(x + (bg_width / 2) - logical_rect.width / 2,
+                        y + PADDING_Y);
             Pango.cairo_show_layout(ctx, layout_num);
         }
 
-        width = logical_rect.width + SPACING;
-        height = logical_rect.height;
+        height = logical_rect.height + PADDING_Y * 2;
+        width = int.max(logical_rect.width + PADDING_X * 2, height);
     }
 }

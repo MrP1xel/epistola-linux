@@ -138,6 +138,11 @@ public class Geary.App.SearchFolder :
         // Always exclude emails that don't live anywhere from search
         // results.
         exclude_orphan_emails();
+
+        // Local patch (geary-customized): a search created after the
+        // account's folders are known must exclude Trash, Junk and
+        // Drafts too
+        on_folders_available_unavailable(account.list_folders(), null);
     }
 
     ~SearchFolder() {
