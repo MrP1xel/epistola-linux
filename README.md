@@ -1,9 +1,26 @@
 # geary-customized
 
-Une version modifiée du client mail [Geary](https://gitlab.gnome.org/GNOME/geary) 44.1 pour Ubuntu 24.04 « noble » et ses dérivées (Zorin OS 18, Linux Mint 22…). Elle part du paquet officiel d'Ubuntu (`44.1-2build2`) et ajoute deux choses :
+Une version modifiée du client mail [Geary](https://gitlab.gnome.org/GNOME/geary) 44.1 pour Ubuntu 24.04 « noble » et ses dérivées (Zorin OS 18, Linux Mint 22…). Elle part du paquet officiel d'Ubuntu (`44.1-2build2`) et y ajoute :
 
-1. **Les trois panneaux** (dossiers, liste des emails, email ouvert) restent côte à côte sur les écrans étroits, à partir d'environ 1150 px de large. La version d'origine demande environ 1700 px.
-2. **Vous pouvez redimensionner les panneaux** en faisant glisser les séparateurs entre eux. Geary mémorise les largeurs choisies.
+**Affichage**
+- les **trois panneaux** (dossiers, liste, email ouvert) côte à côte dès 1150 px de large environ, au lieu de 1700, et **redimensionnables** à la souris ;
+- une **liste des emails façon Apple Mail**, avec le [logo de l'expéditeur](#logo-de-lexpéditeur) ;
+- neuf [thèmes de couleurs](#thème-de-couleurs), clairs et sombres, et le choix de la [police d'écriture](#police-décriture) ;
+- la [couleur de chaque dossier](#couleur-des-dossiers-et-des-boîtes-intelligentes) au choix.
+
+**Organisation**
+- des [boîtes intelligentes](#boîtes-intelligentes), qui sont des recherches enregistrées sur tous les comptes, avec leurs compteurs ;
+- une boîte [« Tous les non lus »](#boîte-unifiée--tous-les-non-lus-) qui réunit tous les comptes ;
+- les boîtes, les dossiers et les comptes [déplaçables par glisser-déposer](#réorganiser-les-dossiers) ;
+- un [tag « Important » et des filtres](#tag--important--et-filtre-de-la-liste) au-dessus de la liste.
+
+**Lecture et rédaction**
+- les [vidéos YouTube et les cartes Google Maps](#vidéos-youtube-et-cartes-google-maps) affichées dans l'email ;
+- un bouton pour [se désabonner](#se-désabonner-dune-newsletter), et [archiver ou supprimer](#archiver-ou-supprimer-depuis-la-liste) depuis la liste ;
+- les [détails de l'en-tête](#détails-de-len-tête) ;
+- le [nouvel email dans sa propre fenêtre](#nouvel-email-dans-sa-propre-fenêtre).
+
+**Corrections de Geary** : les emails anciens se chargent à nouveau depuis le serveur, et la recherche se met à jour en temps réel.
 
 Le dépôt fournit aussi un correctif pour un autre problème : **les emails qui s'affichent vides** quand certaines polices WOFF sont installées. Voir [plus bas](#les-emails-saffichent-vides).
 
@@ -233,7 +250,7 @@ Dans un email ouvert, la bulle avec les initiales de l'expéditeur est remplacé
 
 ### Compteurs et réorganisation des boîtes intelligentes
 
-Chaque boîte intelligente, et la boîte unifiée, affiche son **nombre total de messages** et, dans une pastille, son **nombre de non lus**. Les boîtes intelligentes rassemblent tous les comptes et cherchent dans tous les dossiers, sauf Brouillons, Spam et Corbeille. Les boîtes intelligentes (pas la boîte unifiée, toujours en tête) se **réorganisent par glisser-déposer** : le nouvel ordre est conservé.
+Chaque boîte intelligente affiche son **nombre total de messages** et, dans une bulle colorée, son **nombre de non lus**. « Tous les non lus » et les boîtes de non lus n'affichent que la bulle. Les boîtes intelligentes rassemblent tous les comptes et cherchent dans tous les dossiers, sauf Brouillons, Spam et Corbeille. Les boîtes intelligentes (pas la boîte unifiée, toujours en tête) se **réorganisent par glisser-déposer** : le nouvel ordre est conservé.
 
 ### Réorganiser les dossiers
 
@@ -245,7 +262,7 @@ La liste des conversations reprend la présentation d'Apple Mail : expéditeur t
 
 ### Boîte unifiée « Tous les non lus »
 
-En tête de la section **Boîtes intelligentes**, l'entrée **Tous les non lus** réunit les emails non lus de **tous vos comptes** dans une seule liste. Chaque email y porte une **barre de couleur** et une **étiquette au nom de son compte** ; passez la souris sur l'étiquette pour voir l'adresse. Répondre, archiver ou supprimer agit toujours sur le compte de l'email.
+En tête de la section **Boîtes intelligentes**, l'entrée **Tous les non lus** réunit les emails non lus de **tous vos comptes** dans une seule liste. Chaque email y porte une **barre de couleur** et une **étiquette au nom de son compte** ; passez la souris sur l'étiquette pour voir l'adresse. Répondre, archiver ou supprimer agit toujours sur le compte de l'email. Les non lus anciens sont cherchés sur le serveur : la première ouverture peut prendre une dizaine de secondes. Aucun email ne s'ouvre tout seul dans cette liste, car il serait marqué comme lu.
 
 ### Nouvel email dans sa propre fenêtre
 
@@ -388,11 +405,38 @@ rm ~/.config/fontconfig/conf.d/99-reject-woff.conf && fc-cache -f
 | `19af281` | Import du source officiel Ubuntu `geary 44.1-2build2`, sans modification |
 | `84a18a3` | Réduction des largeurs des panneaux (3 panneaux à 1440 px) |
 | `9699a5b` | Redimensionnement par glisser-déposer |
+| `2350ea2` | Documentation, paquet compilé et correctif des polices WOFF |
+| `741cf44` | Compilation automatique quotidienne du paquet .deb |
+| `c57ab51` | Se désabonner, actions au survol et boîtes intelligentes |
+| `f175c3e` | Boîtes intelligentes : vider la liste quand la recherche ne trouve rien |
+| `f3c69a0` | Recherche en temps réel et détails de l'en-tête |
+| `44bba6e` | Recherche : garder « Non lus » stable pendant la lecture |
+| `08b754b` | Logo de l'expéditeur, couleurs des dossiers, étoile jaune, tag Important et filtre |
+| `8c60678` | Logos plus fiables et filtres en icônes |
+| `d6c690a` | Police d'écriture dans les Préférences |
+| `970389a` | Filtre de la liste : ne plus garder l'email ouvert s'il ne correspond pas |
+| `1a1396e` | Vidéos YouTube et cartes Google Maps dans les emails |
+| `05d13e9` | Vidéos YouTube : envoyer le référent exigé par YouTube |
+| `ae96ba0` | Vidéos YouTube : corriger la taille du lecteur |
+| `d9f9ede` | Comptes Gmail et Outlook : ouvrir le panneau Comptes en ligne |
+| `eae0e72` | Vidéos et cartes : corriger le plantage au défilement |
+| `9bfeefb` | Nouvel email en fenêtre centrée et boîte unifiée des non lus |
+| `dc50604` | Vidéos YouTube : recommander gstreamer1.0-libav |
+| `7ae97ad` | Boîte unifiée : utiliser les vraies boîtes de réception |
+| `232a56d` | Boîtes intelligentes : compteurs et réorganisation par glisser-déposer |
+| `0d475b3` | Boîtes intelligentes : glisser-déposer réparé, limitées à la boîte de réception |
+| `e11d0f3` | Boîtes intelligentes : tous les comptes, tous les dossiers |
+| `b449a84` | Boîtes intelligentes et dossiers : ligne de dépôt, compteurs en direct, dossiers déplaçables |
+| `f7922a9` | Comptes déplaçables par glisser-déposer, compteur unique pour les non-lus |
+| `455d3a0` | Boîtes intelligentes au démarrage, glissement translucide, compteurs en bulles |
+| `159742f` | Corriger le plantage au déplacement d'un dossier et les compteurs incomplets |
+| `80d81a4` | Boîtes intelligentes modernisées, thèmes de couleurs dans les Préférences |
+| `ad42bd0` | Charger les emails anciens : « Tous les non lus » n'est plus vide |
 
 Pour voir toutes les modifications par rapport à la version d'Ubuntu :
 
 ```bash
-git diff 19af281 9699a5b -- src ui desktop
+git diff 19af281 main -- src ui desktop
 ```
 
 ---

@@ -23,6 +23,11 @@ Ce document décrit ce qui a été modifié par rapport au paquet officiel d'Ubu
 - [20. Correction de la boîte unifiée](#20-correction-de-la-boîte-unifiée)
 - [21. Liste des emails à la Apple Mail](#21-liste-des-emails-à-la-apple-mail)
 - [22. Compteurs et réorganisation des boîtes intelligentes](#22-compteurs-et-réorganisation-des-boîtes-intelligentes)
+- [23. Réorganiser les dossiers par glisser-déposer](#23-réorganiser-les-dossiers-par-glisser-déposer)
+- [24. Boîtes intelligentes vides au démarrage, image de glissement, bulles](#24-boîtes-intelligentes-vides-au-démarrage-image-de-glissement-bulles)
+- [25. Plantage au déplacement d'un dossier, compteurs incomplets](#25-plantage-au-déplacement-dun-dossier-compteurs-incomplets)
+- [26. Boîtes intelligentes modernisées, thèmes de couleurs](#26-boîtes-intelligentes-modernisées-thèmes-de-couleurs)
+- [27. « Tous les non lus » vide malgré un compteur, emails anciens jamais chargés](#27--tous-les-non-lus--vide-malgré-un-compteur-emails-anciens-jamais-chargés)
 - [4. Empaquetage](#4-empaquetage)
 - [Fichiers modifiés](#fichiers-modifiés)
 
@@ -522,15 +527,59 @@ Les dossiers de la colonne de gauche (dossiers spéciaux comme les dossiers et l
 
 ## Fichiers modifiés
 
+Par rapport au source d'Ubuntu (commit `19af281`) :
+
 ```
-debian/changelog                                       |  14 +
-debian/patches/series                                  |   2 +-
-desktop/org.gnome.Geary.gschema.xml                    |  12 +
-src/client/application/application-main-window.vala    |  62 +
-src/client/components/components-pane-bin.vala         | 144 + (nouveau)
-src/client/conversation-list/conversation-list-view.vala |  4 +-
-src/client/conversation-viewer/conversation-viewer.vala  |  2 +-
-src/client/folder-list/folder-list-tree.vala           |   4 +-
-src/client/meson.build                                 |   1 +
-ui/application-main-window.ui                          |  38 +-
+ debian/changelog                                                   |  14 +
+ debian/control                                                     |   1 +
+ desktop/org.gnome.Geary.gschema.xml                                |  79 ++++
+ po/fr.po                                                           | 240 ++++++++++++
+ src/client/accounts/accounts-manager.vala                          |  18 +-
+ src/client/application/application-client.vala                     |   3 +
+ src/client/application/application-controller.vala                 |   4 +
+ src/client/application/application-main-window.vala                | 518 +++++++++++++++++++++++++-
+ src/client/components/components-account-colors.vala               |  48 +++
+ src/client/components/components-conversation-list-filter-bar.vala |  95 +++++
+ src/client/components/components-folder-colors.vala                | 183 ++++++++++
+ src/client/components/components-font-settings.vala                | 276 ++++++++++++++
+ src/client/components/components-interface-theme.vala              | 294 +++++++++++++++
+ src/client/components/components-media-embed.vala                  | 312 ++++++++++++++++
+ src/client/components/components-media-links.vala                  | 231 ++++++++++++
+ src/client/components/components-pane-bin.vala                     | 144 ++++++++
+ src/client/components/components-preferences-window.vala           | 313 ++++++++++++++++
+ src/client/components/components-sender-logos.vala                 | 449 +++++++++++++++++++++++
+ src/client/components/components-smart-mailboxes.vala              | 681 +++++++++++++++++++++++++++++++++++
+ src/client/components/components-web-view.vala                     |  19 +-
+ src/client/components/count-badge.vala                             |  45 ++-
+ src/client/composer/composer-window.vala                           |   4 +-
+ src/client/conversation-list/conversation-list-model.vala          |  52 ++-
+ src/client/conversation-list/conversation-list-row.vala            | 114 +++++-
+ src/client/conversation-list/conversation-list-view.vala           | 233 +++++++++++-
+ src/client/conversation-viewer/conversation-message.vala           | 286 +++++++++++++++
+ src/client/conversation-viewer/conversation-viewer.vala            |   2 +-
+ src/client/folder-list/folder-list-abstract-folder-entry.vala      |  11 +-
+ src/client/folder-list/folder-list-account-branch.vala             |  11 +
+ src/client/folder-list/folder-list-folder-order.vala               | 118 ++++++
+ src/client/folder-list/folder-list-inboxes-branch.vala             |   7 +-
+ src/client/folder-list/folder-list-tree.vala                       | 149 +++++++-
+ src/client/meson.build                                             |  11 +
+ src/client/sidebar/sidebar-count-cell-renderer.vala                |   3 +-
+ src/client/sidebar/sidebar-tree.vala                               | 242 ++++++++++++-
+ src/client/util/util-email.vala                                    |  16 +
+ src/engine/api/geary-email-flags.vala                              |  14 +
+ src/engine/app/app-conversation.vala                               |   5 +
+ src/engine/app/app-search-folder.vala                              | 164 ++++++++-
+ src/engine/app/conversation-monitor/app-fill-window-operation.vala |  13 +-
+ src/engine/imap-engine/imap-engine-account-synchronizer.vala       |  12 +-
+ src/engine/imap-engine/imap-engine-minimal-folder.vala             |   9 +
+ src/engine/imap/api/imap-email-flags.vala                          |   9 +
+ src/engine/imap/message/imap-message-flag.vala                     |  14 +
+ src/engine/rfc822/rfc822-message.vala                              |  33 ++
+ ui/application-main-window.ui                                      |  38 +-
+ ui/conversation-email.ui                                           |   3 +
+ ui/conversation-list-row.ui                                        |   5 +-
+ ui/geary.css                                                       | 210 ++++++++++-
+ ui/interface-theme.css                                             | 296 +++++++++++++++
+ ui/org.gnome.Geary.gresource.xml                                   |   1 +
+ 51 files changed, 5944 insertions(+), 108 deletions(-)
 ```
