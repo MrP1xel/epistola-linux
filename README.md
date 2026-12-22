@@ -187,7 +187,7 @@ Sous la liste des dossiers, la section **Boîtes intelligentes** contient des re
   Les opérateurs se combinent, par exemple `is:unread from:banque`.
 - **Supprimer** : survolez la boîte et cliquez sur la croix.
 - **Replier la section** : cliquez sur son titre.
-- **Mise à jour en temps réel** : si vous retirez l'étoile d'un email affiché dans « Suivis », ou si vous marquez comme lu un email de « Non lus », il disparaît aussitôt de la liste. À l'inverse, un email qui se met à correspondre à la recherche y apparaît tout de suite.
+- **Mise à jour en temps réel** : si vous retirez l'étoile d'un email affiché dans « Suivis », il disparaît aussitôt de la liste. À l'inverse, un email qui se met à correspondre à la recherche y apparaît tout de suite. Exception, comme dans Apple Mail : un email qui vient d'être **lu** reste affiché dans « Non lus » jusqu'à ce que vous rechangiez de boîte. Sinon, il disparaîtrait pendant que vous le lisez.
 
 ### Détails de l'en-tête
 

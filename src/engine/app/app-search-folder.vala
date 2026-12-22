@@ -452,7 +452,8 @@ public class Geary.App.SearchFolder :
      * results, and email that now match are added, without waiting
      * for the search to be run again.
      */
-    private async void refresh(Gee.Collection<EmailIdentifier> changed) {
+    private async void refresh(Gee.Collection<EmailIdentifier> changed,
+                               Gee.Set<EmailIdentifier> keep) {
         var cancellable = this.executing;
         if (this.query == null) {
             return;
@@ -480,7 +481,9 @@ public class Geary.App.SearchFolder :
 
                 var to_remove = new Gee.LinkedList<EmailIdentifier>();
                 foreach (var id in changed) {
-                    if (this.ids.has_key(id) && !still_matching.contains(id)) {
+                    if (this.ids.has_key(id) &&
+                        !still_matching.contains(id) &&
+                        !keep.contains(id)) {
                         to_remove.add(id);
                     }
                 }
@@ -504,6 +507,20 @@ public class Geary.App.SearchFolder :
         }
     }
 
+    /** Whether the query looks for unread email (`is:unread`). */
+    private bool query_has_unread_term() {
+        if (this.query != null) {
+            foreach (var term in this.query.expression) {
+                var flag = term as SearchQuery.EmailFlagTerm;
+                if (flag != null && !flag.is_negated &&
+                    flag.value.equal_to(EmailFlags.UNREAD)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     private void on_account_email_flags_changed(
         Folder folder,
         Gee.Map<EmailIdentifier, EmailFlags> flag_map
@@ -514,7 +531,19 @@ public class Geary.App.SearchFolder :
             // match, for example when starring one in "is:starred".
             var changed = new Gee.LinkedList<EmailIdentifier>();
             changed.add_all(flag_map.keys);
-            this.refresh.begin(changed);
+
+            // Email that just became read are kept until the search
+            // is run again: opening an email marks it read, and it
+            // should not vanish from "is:unread" while being read.
+            var keep = new Gee.HashSet<EmailIdentifier>();
+            if (query_has_unread_term()) {
+                foreach (var entry in flag_map.entries) {
+                    if (!entry.value.is_unread()) {
+                        keep.add(entry.key);
+                    }
+                }
+            }
+            this.refresh.begin(changed, keep);
         }
     }
 

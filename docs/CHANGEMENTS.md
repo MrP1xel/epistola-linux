@@ -246,6 +246,7 @@ Fichier : `src/engine/app/app-search-folder.vala`, classe `Geary.App.SearchFolde
 - `on_account_email_flags_changed()` transmet à `refresh()` **tous** les emails modifiés, pas seulement ceux déjà dans les résultats, pour qu'un email qui se met à correspondre puisse être ajouté ;
 - `refresh()` relance la requête limitée à ces emails (`local_search_async(..., search_ids)`) ;
 - les emails affichés qui ne correspondent plus sont retirés, et ceux qui correspondent désormais sont ajoutés ;
+- exception : un email qui vient de passer à **lu** n'est pas retiré tout de suite. Ouvrir un email le marque comme lu, et il ne doit pas disparaître de « Non lus » (`is:unread`) pendant qu'on le lit. Il sera retiré à la prochaine exécution de la recherche. Cette exception ne vaut que pour les recherches qui contiennent `is:unread` (`query_has_unread_term()`) : dans « Suivis », un email déjà lu dont on retire l'étoile disparaît bien tout de suite ;
 - comme les autres mises à jour, le tout est protégé par `result_mutex` et annulé si la recherche change entre-temps.
 
 **Requêtes normalisées.** Dans les boîtes intelligentes, `normalize_query()` supprime l'espace tapée après un opérateur (`from: alice` devient `from:alice`). Sans ça, la barre de recherche lit `from:` comme un mot ordinaire.
