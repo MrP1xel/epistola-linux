@@ -373,7 +373,7 @@ Nouveau fichier : `src/client/components/components-font-settings.vala`, classe 
 - Un `WebKit.WebView` à part, pas celui de l'email, avec un contexte web **éphémère** partagé par tous les lecteurs : aucun cookie ni stockage n'est conservé. JavaScript y est activé (le lecteur en a besoin), le stockage local HTML5 désactivé, la lecture ne démarre qu'au clic.
 - La vidéo est chargée directement, avec l'en-tête `Referer: https://localhost/` : YouTube refuse les intégrations sans référent (« erreur 153 »), et WebKit n'envoie pas de référent au cadre d'une page chargée depuis une chaîne. La carte, elle, est chargée dans un `<iframe>` d'une petite page HTML d'origine `https://localhost/`.
 - `decide_policy` : une ouverture de fenêtre, ou un clic qui remplacerait la page, est ignoré et ouvert dans le navigateur.
-- La molette est transmise à la fenêtre défilante de la conversation, sauf avec Ctrl.
+- La molette fait défiler la conversation, en modifiant directement sa barre de défilement, sauf avec Ctrl. Une première version renvoyait une copie de l'événement à la fenêtre de la conversation : la libération de la copie détruisait cette fenêtre et faisait planter Geary.
 - Taille : la vidéo prend la largeur disponible, 640 pixels au maximum (`Hdy.Clamp`), et sa hauteur en est déduite au format 16:9. La vue web ne demande aucune largeur, pour que sa taille ne détermine jamais la largeur qu'on lui donne, et les premières allocations, vides, sont ignorées : sinon la vidéo restait réduite à quelques pixels. La carte fait 320 pixels de haut sur toute la largeur.
 - Liens courts : suivis sans redirection automatique (5 sauts au plus) jusqu'à une adresse Google Maps complète. Sinon, un message indique que la carte ne peut pas être affichée.
 

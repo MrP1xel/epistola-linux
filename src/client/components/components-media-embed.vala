@@ -283,11 +283,30 @@ referrerpolicy="strict-origin-when-cross-origin"></iframe></body></html>""".prin
             return false;
         }
         var scrolled = get_ancestor(typeof(Gtk.ScrolledWindow)) as Gtk.ScrolledWindow;
-        if (scrolled != null) {
-            Gdk.Event copy = ((Gdk.Event) event).copy();
-            copy.scroll.window = scrolled.get_window();
-            scrolled.event(copy);
+        if (scrolled == null) {
+            return true;
         }
+        // Move the conversation directly: forwarding a copy of the
+        // event to another window breaks its reference count
+        Gtk.Adjustment adjustment = scrolled.get_vadjustment();
+        double step = GLib.Math.pow(adjustment.page_size, 2.0 / 3.0);
+        double delta = 0.0;
+        switch (event.direction) {
+        case Gdk.ScrollDirection.UP:
+            delta = -step;
+            break;
+        case Gdk.ScrollDirection.DOWN:
+            delta = step;
+            break;
+        case Gdk.ScrollDirection.SMOOTH:
+            delta = event.delta_y * step;
+            break;
+        default:
+            return true;
+        }
+        adjustment.value = (adjustment.value + delta).clamp(
+            adjustment.lower, adjustment.upper - adjustment.page_size
+        );
         return true;
     }
 }
