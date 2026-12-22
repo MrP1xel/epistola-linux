@@ -373,7 +373,7 @@ Nouveau fichier : `src/client/components/components-font-settings.vala`, classe 
 - La vidéo est chargée directement, avec l'en-tête `Referer: https://localhost/` : YouTube refuse les intégrations sans référent (« erreur 153 »), et WebKit n'envoie pas de référent au cadre d'une page chargée depuis une chaîne. La carte, elle, est chargée dans un `<iframe>` d'une petite page HTML d'origine `https://localhost/`.
 - `decide_policy` : une ouverture de fenêtre, ou un clic qui remplacerait la page, est ignoré et ouvert dans le navigateur.
 - La molette est transmise à la fenêtre défilante de la conversation, sauf avec Ctrl.
-- Taille : vidéo au format 16:9 sur 640 pixels de large au maximum, carte de 320 pixels de haut sur toute la largeur.
+- Taille : la vidéo prend la largeur disponible, 640 pixels au maximum (`Hdy.Clamp`), et sa hauteur en est déduite au format 16:9. La vue web ne demande aucune largeur, pour que sa taille ne détermine jamais la largeur qu'on lui donne, et les premières allocations, vides, sont ignorées : sinon la vidéo restait réduite à quelques pixels. La carte fait 320 pixels de haut sur toute la largeur.
 - Liens courts : suivis sans redirection automatique (5 sauts au plus) jusqu'à une adresse Google Maps complète. Sinon, un message indique que la carte ne peut pas être affichée.
 
 **Intégration** : `conversation-message.vala`, `add_media_embeds()`, appelée après le chargement du corps, place les lecteurs sous la vue web de l'email.

@@ -203,40 +203,41 @@ referrerpolicy="strict-origin-when-cross-origin"></iframe></body></html>""".prin
 
         var frame = new Gtk.Frame(null);
         frame.add(this.view);
-        frame.size_allocate.connect(on_frame_allocated);
+        frame.hexpand = true;
         if (is_video) {
-            frame.halign = Gtk.Align.START;
-            frame.hexpand = true;
-        }
-        update_height(frame, is_video ? MAX_VIDEO_WIDTH : -1);
-        this.content.pack_start(frame, false, false, 0);
-        frame.show_all();
-    }
-
-    private void on_frame_allocated(Gtk.Widget frame, Gtk.Allocation allocation) {
-        update_height(frame, allocation.width);
-    }
-
-    private void update_height(Gtk.Widget frame, int width) {
-        int height;
-        if (this.link.kind == MediaLinks.Kind.VIDEO) {
-            int w = width > 0 ? int.min(width, MAX_VIDEO_WIDTH) : MAX_VIDEO_WIDTH;
-            height = w * 9 / 16;
-            frame.width_request = -1;
+            // The width comes from the space available, up to
+            // MAX_VIDEO_WIDTH; the height follows, in 16:9. The view
+            // asks for no width, so its size never feeds back into
+            // the width it is given.
+            this.current_height = MAX_VIDEO_WIDTH * 9 / 16;
+            this.view.height_request = this.current_height;
+            frame.size_allocate.connect(on_video_allocated);
+            var clamp = new Hdy.Clamp();
+            clamp.maximum_size = MAX_VIDEO_WIDTH;
+            clamp.tightening_threshold = MAX_VIDEO_WIDTH;
+            clamp.halign = Gtk.Align.FILL;
+            clamp.add(frame);
+            this.content.pack_start(clamp, false, false, 0);
+            clamp.show_all();
         } else {
-            height = MAP_HEIGHT;
+            this.view.height_request = MAP_HEIGHT;
+            this.content.pack_start(frame, false, false, 0);
+            frame.show_all();
         }
-        if (height != this.current_height) {
+    }
+
+    private void on_video_allocated(Gtk.Widget frame, Gtk.Allocation allocation) {
+        // Ignore the first, empty allocations
+        if (allocation.width < 160) {
+            return;
+        }
+        int height = allocation.width * 9 / 16;
+        if ((height - this.current_height).abs() > 2) {
             this.current_height = height;
             // Resize outside of the allocation pass
             GLib.Idle.add(() => {
                 if (this.view != null) {
                     this.view.height_request = this.current_height;
-                    if (this.link.kind == MediaLinks.Kind.VIDEO) {
-                        this.view.width_request = int.min(
-                            MAX_VIDEO_WIDTH, this.current_height * 16 / 9
-                        );
-                    }
                 }
                 return GLib.Source.REMOVE;
             });
