@@ -38,6 +38,7 @@ private class Geary.App.FillWindowOperation : ConversationOperation {
         }
 
         int loaded = 0;
+        bool from_remote = false;
 
         try {
             loaded = yield this.monitor.load_by_id_async(
@@ -69,9 +70,15 @@ private class Geary.App.FillWindowOperation : ConversationOperation {
             // to the remote.
             num_to_load = MAX_FILL_COUNT;
             try {
+                // Local patch (geary-customized): this used
+                // FORCE_UPDATE, which skips the local step that looks
+                // up window_lowest's position, so the newest messages
+                // were requested again and older ones never loaded.
+                // The server's unread count already includes them.
                 loaded = yield this.monitor.load_by_id_async(
-                    this.monitor.window_lowest, num_to_load, FORCE_UPDATE
+                    this.monitor.window_lowest, num_to_load, NO_UNREAD_UPDATE
                 );
+                from_remote = true;
             } catch (EngineError.NOT_FOUND err) {
                 debug("Stale FillWindowOperation: %s", err.message);
                 return;
@@ -86,7 +93,9 @@ private class Geary.App.FillWindowOperation : ConversationOperation {
 
         }
 
-        if (loaded == num_to_load) {
+        // The remote's answer includes the message started from, so
+        // it can be one short: only an empty one means the end
+        if (loaded == num_to_load || (from_remote && loaded > 0)) {
             // Loaded the maximum number of messages, so go see if
             // there are any more needed.
             this.monitor.check_window_count();

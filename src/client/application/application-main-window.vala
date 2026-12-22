@@ -2198,7 +2198,17 @@ public class Application.MainWindow :
         // Only update the UI if we don't currently have a composer,
         // so we don't clobber it
         if (!this.has_composer) {
-            if (this.conversations.size == 0) {
+            // Local patch (geary-customized): merged mailboxes have a
+            // monitor for each account instead
+            int count = 0;
+            if (this.unified_active) {
+                foreach (var monitor in this.unified_monitors) {
+                    count += monitor.size;
+                }
+            } else if (this.conversations != null) {
+                count = this.conversations.size;
+            }
+            if (count == 0) {
                 // Let the user know if there's no available conversations
                 if (this.selected_folder.used_as == SEARCH) {
                     this.conversation_viewer.show_empty_search();

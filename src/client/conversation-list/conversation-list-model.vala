@@ -77,6 +77,11 @@ public class ConversationList.Model : Object, ListModel {
         });
     }
 
+    /** Whether any monitor is currently loading conversations. */
+    internal bool is_scanning {
+        get { return this.scanning > 0; }
+    }
+
     public bool load_more(int amount) {
         if (this.scanning > 0) {
             return false;

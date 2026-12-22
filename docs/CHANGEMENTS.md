@@ -501,6 +501,17 @@ Les dossiers de la colonne de gauche (dossiers spéciaux comme les dossiers et l
 
 ---
 
+## 27. « Tous les non lus » vide malgré un compteur, emails anciens jamais chargés
+
+- **Cause** (bug de Geary d'origine) : `FillWindowOperation` demandait les emails plus anciens avec `FORCE_UPDATE`. Cette option saute l'étape qui cherche la position du plus ancien email affiché : le serveur renvoyait donc les 20 plus récents, déjà connus, et le chargement s'arrêtait. Les non lus plus anciens que la période de téléchargement (14 jours) n'apparaissaient jamais. Le défilement dans un dossier ordinaire était touché aussi.
+- **Chargement** : la demande part maintenant du plus ancien email connu et s'arrête quand le serveur n'a plus rien. `NO_UNREAD_UPDATE` évite de compter deux fois les non lus.
+- **Filtre Non lus** : chaque compte est chargé jusqu'à ce que tous les non lus annoncés par le serveur soient trouvés, sans parcourir les boîtes qui n'en ont pas.
+- **Synchronisation** : les emails anciens ne sont plus retirés d'un dossier affiché à l'écran.
+- **Sélection automatique** : elle n'ouvre plus un email masqué par le filtre. Avec le filtre Non lus, rien ne s'ouvre tout seul, car l'email ouvert serait marqué comme lu.
+- Vérifié avec de vrais comptes sur un serveur X séparé : les non lus annoncés sont tous affichés, et leur nombre ne change pas à l'ouverture de la liste.
+
+---
+
 ## 4. Empaquetage
 
 - Le dépôt part du source Ubuntu `geary_44.1-2build2.dsc`, téléchargé depuis `archive.ubuntu.com` (sommes SHA-256 vérifiées).

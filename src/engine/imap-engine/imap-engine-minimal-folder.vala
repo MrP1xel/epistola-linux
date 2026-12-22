@@ -73,6 +73,15 @@ private class Geary.ImapEngine.MinimalFolder : Geary.Folder, Geary.FolderSupport
     private EmailPrefetcher email_prefetcher;
 
     private int open_count = 0;
+
+    /**
+     * Local patch (geary-customized): whether something else than the
+     * running synchronisation has this folder open, such as a window
+     * showing it.
+     */
+    internal bool is_open_elsewhere {
+        get { return this.open_count > 1; }
+    }
     private Folder.OpenFlags open_flags = OpenFlags.NONE;
     private Cancellable? open_cancellable = null;
     private Nonblocking.Mutex lifecycle_mutex = new Nonblocking.Mutex();

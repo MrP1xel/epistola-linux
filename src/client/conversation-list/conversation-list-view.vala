@@ -156,7 +156,7 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
                              bool show_account) {
         this.show_account = show_account;
         this.filter_loaded_count = 0;
-        this.filter_loading = false;
+        this.filter_stalled = 0;
         if (this.model != null) {
             this.model.conversations_loaded.disconnect(on_conversations_loaded);
             this.model.conversations_removed.disconnect(on_conversations_removed);
@@ -613,19 +613,21 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
     private const int FILTER_MIN_VISIBLE = 25;
     /** Stop loading more conversations past this number. */
     private const uint FILTER_MAX_LOADED = 2000;
+    /** Stop after this many loads in a row that brought nothing new. */
+    private const uint FILTER_MAX_STALLED = 8;
 
     private FilterMode filter_mode = FilterMode.ALL;
     // The conversation opened while it matched the filter: it stays
     // visible until another one is opened or the filter changes.
     private Geary.App.Conversation? filter_pinned = null;
     private uint filter_loaded_count = 0;
-    private bool filter_loading = false;
+    private uint filter_stalled = 0;
 
     public void set_filter_mode(FilterMode mode) {
         this.filter_mode = mode;
         this.filter_pinned = null;
         this.filter_loaded_count = 0;
-        this.filter_loading = false;
+        this.filter_stalled = 0;
         if (mode == FilterMode.ALL) {
             this.list.set_filter_func(null);
         } else {
@@ -688,12 +690,17 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
      * on screen, since scrolling can't trigger it then.
      */
     private void maybe_load_more_filtered() {
-        if (this.filter_mode == FilterMode.ALL || this.model == null) {
+        if (this.filter_mode == FilterMode.ALL ||
+            this.model == null ||
+            this.model.is_scanning) {
+            // When scanning, this is called again once finished
             return;
         }
         uint loaded = this.model.get_n_items();
-        if (this.filter_loading && loaded == this.filter_loaded_count) {
-            // The last request brought nothing new: all loaded
+        if (loaded != this.filter_loaded_count) {
+            this.filter_loaded_count = loaded;
+            this.filter_stalled = 0;
+        } else if (++this.filter_stalled > FILTER_MAX_STALLED) {
             return;
         }
         int visible = 0;
@@ -702,22 +709,56 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
                 visible++;
             }
         }
-        if (visible < FILTER_MIN_VISIBLE && loaded < FILTER_MAX_LOADED) {
-            this.filter_loaded_count = loaded;
-            this.filter_loading = true;
-            load_more(LOAD_MORE_COUNT);
+        if (visible >= FILTER_MIN_VISIBLE || loaded >= FILTER_MAX_LOADED) {
+            return;
         }
+        foreach (var monitor in this.model.monitors) {
+            if (monitor.can_load_more && may_have_more_matches(monitor)) {
+                monitor.min_window_count = monitor.size + LOAD_MORE_COUNT;
+            }
+        }
+    }
+
+    /**
+     * Whether older email of a monitor can match the filter: not when
+     * all of the unread email its folder announces is already here.
+     */
+    private bool may_have_more_matches(Geary.App.ConversationMonitor monitor) {
+        if (this.filter_mode != FilterMode.UNREAD ||
+            monitor.base_folder.used_as == SEARCH) {
+            return true;
+        }
+        int found = 0;
+        foreach (var conversation in this.model.items) {
+            if (conversation.base_folder == monitor.base_folder &&
+                conversation.is_unread()) {
+                foreach (var email in conversation.get_emails(NONE, IN_FOLDER)) {
+                    if (email.email_flags != null &&
+                        email.email_flags.is_unread()) {
+                        found++;
+                    }
+                }
+            }
+        }
+        return found < monitor.base_folder.properties.email_unread;
     }
 
     private void on_conversations_loaded() {
         maybe_load_more_filtered();
+        // Local patch (geary-customized): opening an email marks it as
+        // read, so each visit to a list of unread email would use one up
         if (this.config.autoselect &&
+            this.filter_mode != FilterMode.UNREAD &&
             !this.should_inhibit_autoactivate &&
             this.list.get_selected_rows().length() == 0) {
 
-            Gtk.ListBoxRow first_row = this.list.get_row_at_index(0);
-            if (first_row != null) {
-                this.list.select_row(first_row);
+            // Never open an email the filter hides
+            foreach (var child in this.list.get_children()) {
+                var row = child as Gtk.ListBoxRow;
+                if (row != null && row.get_child_visible()) {
+                    this.list.select_row(row);
+                    break;
+                }
             }
         }
 

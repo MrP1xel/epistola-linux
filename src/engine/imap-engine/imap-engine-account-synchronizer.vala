@@ -323,8 +323,10 @@ private class Geary.ImapEngine.FullFolderSync : RefreshFolderSync {
         throws GLib.Error {
         ImapDB.Folder local_folder = ((MinimalFolder) this.folder).local_folder;
 
-        // Detach older emails outside the prefetch window
-        if (this.account.information.prefetch_period_days >= 0) {
+        // Detach older emails outside the prefetch window, unless the
+        // folder is being shown: they would vanish from the list
+        if (this.account.information.prefetch_period_days >= 0 &&
+            !((MinimalFolder) this.folder).is_open_elsewhere) {
             Gee.Collection<Geary.EmailIdentifier>? detached_ids =
                 yield local_folder.detach_emails_before_timestamp(max_epoch,
                                                                   cancellable);
@@ -496,8 +498,10 @@ private class Geary.ImapEngine.TruncateToEpochFolderSync : FolderSync {
         throws GLib.Error {
         ImapDB.Folder local_folder = ((MinimalFolder) this.folder).local_folder;
 
-        // Detach older emails outside the prefetch window
-        if (this.account.information.prefetch_period_days >= 0) {
+        // Detach older emails outside the prefetch window, unless the
+        // folder is being shown: they would vanish from the list
+        if (this.account.information.prefetch_period_days >= 0 &&
+            !((MinimalFolder) this.folder).is_open_elsewhere) {
             Gee.Collection<Geary.EmailIdentifier>? detached_ids =
                 yield local_folder.detach_emails_before_timestamp(max_epoch,
                                                                   cancellable);
