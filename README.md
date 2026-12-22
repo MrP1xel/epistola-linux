@@ -25,7 +25,7 @@ Une version modifiée du client mail [Geary](https://gitlab.gnome.org/GNOME/gear
 
 Le dépôt fournit aussi un correctif pour un autre problème : **les emails qui s'affichent vides** quand certaines polices WOFF sont installées. Voir [plus bas](#les-emails-saffichent-vides).
 
-Les changements sont décrits en détail dans [docs/CHANGEMENTS.md](docs/CHANGEMENTS.md).
+Les nouveautés de chaque version sont dans le [changelog](CHANGELOG.md), et le détail technique dans [docs/CHANGEMENTS.md](docs/CHANGEMENTS.md).
 
 ---
 
@@ -411,6 +411,7 @@ rm ~/.config/fontconfig/conf.d/99-reject-woff.conf && fc-cache -f
 | `paquets/` | Paquet `.deb` `+3panes2` compilé à la main (les suivants sont dans les Releases) |
 | `.github/` | Compilation automatique (workflow et script) |
 | `extras/fontconfig/` | Correctif pour les emails qui s'affichent vides |
+| `CHANGELOG.md` | Nouveautés de chaque version publiée |
 | `docs/CHANGEMENTS.md` | Description détaillée des modifications |
 | `README.upstream.md` | README d'origine du projet Geary |
 
@@ -449,6 +450,7 @@ rm ~/.config/fontconfig/conf.d/99-reject-woff.conf && fc-cache -f
 | `80d81a4` | Boîtes intelligentes modernisées, thèmes de couleurs dans les Préférences |
 | `ad42bd0` | Charger les emails anciens : « Tous les non lus » n'est plus vide |
 | `5b6ca1c` | Documentation : résumé des fonctions, sommaire et fichiers modifiés à jour |
+| `0d0a71c` | Signatures communes ou par adresse, comptes repliés au lancement |
 
 Pour voir toutes les modifications par rapport à la version d'Ubuntu :
 
