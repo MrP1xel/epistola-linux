@@ -4394,3 +4394,27 @@ msgid ""
 msgstr ""
 "Utilisez la même syntaxe que la barre de recherche, par exemple : is:unread, "
 "is:starred, from:, to:, subject:, attachment:"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Return path"
+msgstr "Adresse de retour"
+
+msgid "Message ID"
+msgstr "Identifiant du message"
+
+msgid "Mail program"
+msgstr "Logiciel d’envoi"
+
+msgid "Authentication"
+msgstr "Authentification"
+
+msgid "Copy"
+msgstr "Copier"
+
+msgid "Full header"
+msgstr "En-tête complet"
+
+msgid "Header details"
+msgstr "Détails de l’en-tête"

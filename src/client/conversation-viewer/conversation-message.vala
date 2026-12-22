@@ -369,6 +369,9 @@ public class ConversationMessage : Gtk.Grid, Geary.BaseInterface {
     // Local patch (geary-customized): unsubscribe from mailing lists
     private Components.InfoBar? unsubscribe_info_bar = null;
 
+    // Local patch (geary-customized): expandable header details
+    private Gtk.Expander? header_details = null;
+
     private Gtk.Widget? body_placeholder = null;
 
     private string empty_from_label;
@@ -906,6 +909,7 @@ public class ConversationMessage : Gtk.Grid, Geary.BaseInterface {
 
         show_placeholder_pane(null);
         update_unsubscribe_info_bar(message);
+        add_header_details(message);
 
         string? body_text = null;
         try {
@@ -952,6 +956,150 @@ public class ConversationMessage : Gtk.Grid, Geary.BaseInterface {
             debug("Could not parse List-Unsubscribe: %s", err.message);
         }
         return web ?? mailto;
+    }
+
+    /**
+     * Summarises an Authentication-Results header, for example
+     * "SPF: pass · DKIM: pass · DMARC: pass".
+     */
+    internal static string? summarise_authentication(string? header) {
+        if (header == null) {
+            return null;
+        }
+        var results = new Gee.ArrayList<string>();
+        var seen = new Gee.HashSet<string>();
+        try {
+            var regex = new GLib.Regex(
+                "\\b(spf|dkim|dmarc|arc)\\s*=\\s*([A-Za-z]+)",
+                GLib.RegexCompileFlags.CASELESS
+            );
+            GLib.MatchInfo info;
+            regex.match(header, 0, out info);
+            while (info.matches()) {
+                string method = info.fetch(1).up();
+                if (!seen.contains(method)) {
+                    seen.add(method);
+                    results.add("%s : %s".printf(method, info.fetch(2).down()));
+                }
+                info.next();
+            }
+        } catch (GLib.RegexError err) {
+            debug("Could not parse Authentication-Results: %s", err.message);
+        }
+        return results.is_empty ? null : string.joinv(" · ", results.to_array());
+    }
+
+    private void add_header_detail_row(Gtk.Grid grid,
+                                       ref int row,
+                                       string label_text,
+                                       string? value) {
+        if (Geary.String.is_empty_or_whitespace(value)) {
+            return;
+        }
+        var label = new Gtk.Label(label_text);
+        label.xalign = 1;
+        label.yalign = 0;
+        label.get_style_context().add_class("dim-label");
+
+        var value_label = new Gtk.Label(value.strip());
+        value_label.xalign = 0;
+        value_label.yalign = 0;
+        value_label.selectable = true;
+        value_label.wrap = true;
+        value_label.wrap_mode = Pango.WrapMode.WORD_CHAR;
+        value_label.hexpand = true;
+
+        grid.attach(label, 0, row);
+        grid.attach(value_label, 1, row);
+        row++;
+    }
+
+    private void add_header_details(Geary.RFC822.Message message) {
+        if (this.header_details != null) {
+            return;
+        }
+        var parent = this.header_revealer.get_child() as Gtk.Grid;
+        if (parent == null) {
+            return;
+        }
+
+        Geary.RFC822.Header header = message.get_header();
+        string raw = header.buffer.to_string();
+
+        var grid = new Gtk.Grid();
+        grid.row_spacing = 4;
+        grid.column_spacing = 12;
+        grid.margin_top = 6;
+        grid.margin_bottom = 6;
+        int row = 0;
+
+        string? full_date = null;
+        if (message.date != null) {
+            full_date = message.date.value.to_local().format("%c");
+        }
+        // Translators: Label in the message header details
+        add_header_detail_row(grid, ref row, _("Date"), full_date);
+        // Translators: Label in the message header details
+        add_header_detail_row(grid, ref row, _("Return path"),
+                              header.get_header("Return-Path"));
+        // Translators: Label in the message header details
+        add_header_detail_row(grid, ref row, _("Message ID"),
+                              header.get_header("Message-ID"));
+        string? mailer = header.get_header("X-Mailer") ??
+            header.get_header("User-Agent");
+        // Translators: Label in the message header details
+        add_header_detail_row(grid, ref row, _("Mail program"), mailer);
+        // Translators: Label in the message header details
+        add_header_detail_row(
+            grid, ref row, _("Authentication"),
+            summarise_authentication(
+                header.get_header("Authentication-Results")
+            )
+        );
+
+        // Full header
+        var raw_label = new Gtk.Label(raw.strip());
+        raw_label.xalign = 0;
+        raw_label.yalign = 0;
+        raw_label.selectable = true;
+        raw_label.wrap = true;
+        raw_label.wrap_mode = Pango.WrapMode.CHAR;
+        raw_label.get_style_context().add_class("monospace");
+        raw_label.margin = 6;
+
+        var scrolled = new Gtk.ScrolledWindow(null, null);
+        scrolled.hscrollbar_policy = Gtk.PolicyType.NEVER;
+        scrolled.min_content_height = 120;
+        scrolled.max_content_height = 300;
+        scrolled.propagate_natural_height = true;
+        scrolled.shadow_type = Gtk.ShadowType.IN;
+        scrolled.add(raw_label);
+
+        // Translators: Button copying the full message header
+        var copy = new Gtk.Button.with_label(_("Copy"));
+        copy.halign = Gtk.Align.START;
+        copy.clicked.connect(() => {
+            Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD).set_text(raw, -1);
+        });
+
+        // Translators: Expander showing the complete message header
+        var raw_expander = new Gtk.Expander(_("Full header"));
+        var raw_box = new Gtk.Box(Gtk.Orientation.VERTICAL, 6);
+        raw_box.margin_top = 6;
+        raw_box.pack_start(scrolled, true, true, 0);
+        raw_box.pack_start(copy, false, false, 0);
+        raw_expander.add(raw_box);
+        grid.attach(raw_expander, 0, row, 2, 1);
+
+        // Translators: Expander showing more information about a message
+        this.header_details = new Gtk.Expander(_("Header details"));
+        this.header_details.get_style_context().add_class(
+            "geary-header-details"
+        );
+        this.header_details.margin_top = 4;
+        this.header_details.add(grid);
+        this.header_details.show_all();
+        parent.attach(this.header_details, 0, 1);
     }
 
     private void update_unsubscribe_info_bar(Geary.RFC822.Message message) {

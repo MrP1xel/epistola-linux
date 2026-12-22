@@ -563,3 +563,8 @@ dialog.geary-upgrade label {
 .geary-smart-mailboxes row:hover .geary-smart-mailbox-remove {
   opacity: 1;
 }
+
+/* Local patch (geary-customized): header details */
+.geary-header-details > title {
+  opacity: 0.7;
+}

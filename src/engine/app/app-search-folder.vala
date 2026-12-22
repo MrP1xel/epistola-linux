@@ -130,6 +130,7 @@ public class Geary.App.SearchFolder :
         account.email_locally_complete.connect(on_email_locally_complete);
         account.email_removed.connect(on_account_email_removed);
         account.email_locally_removed.connect(on_account_email_removed);
+        account.email_flags_changed.connect(on_account_email_flags_changed);
 
         this.entries = new_entry_set();
         this.ids = new_id_map();
@@ -145,6 +146,7 @@ public class Geary.App.SearchFolder :
         account.email_locally_complete.disconnect(on_email_locally_complete);
         account.email_removed.disconnect(on_account_email_removed);
         account.email_locally_removed.disconnect(on_account_email_removed);
+        account.email_flags_changed.disconnect(on_account_email_flags_changed);
     }
 
     /**
@@ -438,6 +440,81 @@ public class Geary.App.SearchFolder :
             // all good
         } catch (GLib.Error mutex_err) {
             warning("Error acquiring lock: %s", mutex_err.message);
+        }
+    }
+
+    /**
+     * Re-checks the given email against the current query.
+     *
+     * Local patch (geary-customized): when a flag changes (for
+     * example an email is un-starred while the "is:starred" search is
+     * shown), email that no longer match are removed from the
+     * results, and email that now match are added, without waiting
+     * for the search to be run again.
+     */
+    private async void refresh(Gee.Collection<EmailIdentifier> changed) {
+        var cancellable = this.executing;
+        if (this.query == null) {
+            return;
+        }
+
+        debug("Waiting to refresh search results");
+        try {
+            int result_mutex_token = yield this.result_mutex.claim_async(
+                cancellable
+            );
+            try {
+                Gee.Collection<EmailIdentifier>? matching =
+                    yield this.account.local_search_async(
+                        this.query,
+                        MAX_RESULT_EMAILS,
+                        0,
+                        this.exclude_folders,
+                        changed,
+                        cancellable
+                    );
+                var still_matching = new Gee.HashSet<EmailIdentifier>();
+                if (matching != null) {
+                    still_matching.add_all(matching);
+                }
+
+                var to_remove = new Gee.LinkedList<EmailIdentifier>();
+                foreach (var id in changed) {
+                    if (this.ids.has_key(id) && !still_matching.contains(id)) {
+                        to_remove.add(id);
+                    }
+                }
+                if (!to_remove.is_empty) {
+                    yield do_search_async(null, to_remove, cancellable);
+                }
+                if (!still_matching.is_empty) {
+                    yield do_search_async(still_matching, null, cancellable);
+                }
+            } catch (GLib.Error error) {
+                this.account.report_problem(
+                    new AccountProblemReport(this.account.information, error)
+                );
+            }
+
+            this.result_mutex.release(ref result_mutex_token);
+        } catch (GLib.IOError.CANCELLED mutex_err) {
+            // all good
+        } catch (GLib.Error mutex_err) {
+            warning("Error acquiring lock: %s", mutex_err.message);
+        }
+    }
+
+    private void on_account_email_flags_changed(
+        Folder folder,
+        Gee.Map<EmailIdentifier, EmailFlags> flag_map
+    ) {
+        if (this.query != null &&
+            !this.exclude_folders.contains(folder.path)) {
+            // Not check_ids(): email not yet in the results may now
+            // match, for example when starring one in "is:starred".
+            var changed = new Gee.LinkedList<EmailIdentifier>();
+            changed.add_all(flag_map.keys);
+            this.refresh.begin(changed);
         }
     }
 

@@ -9,6 +9,8 @@ Ce document décrit ce qui a été modifié par rapport au paquet officiel d'Ubu
 - [6. Archiver ou supprimer au survol](#6-archiver-ou-supprimer-au-survol)
 - [7. Boîtes intelligentes](#7-boîtes-intelligentes)
 - [8. Traductions](#8-traductions)
+- [9. Recherche : résultats corrects et mis à jour en temps réel](#9-recherche--résultats-corrects-et-mis-à-jour-en-temps-réel)
+- [10. Détails de l'en-tête](#10-détails-de-len-tête)
 - [4. Empaquetage](#4-empaquetage)
 - [Fichiers modifiés](#fichiers-modifiés)
 
@@ -230,6 +232,36 @@ Inspiré des « boîtes aux lettres intelligentes » d'Apple Mail.
 ## 8. Traductions
 
 Les nouveaux textes sont écrits en anglais dans le code, comme le reste de Geary, et traduits en français dans `po/fr.po` (section « Local patch (geary-customized) »). « Archive conversation » existait déjà dans Geary : sa traduction est réutilisée.
+
+---
+
+## 9. Recherche : résultats corrects et mis à jour en temps réel
+
+Fichier : `src/engine/app/app-search-folder.vala`, classe `Geary.App.SearchFolder`.
+
+**Bug corrigé : une recherche sans résultat gardait l'ancienne liste.** `do_search_async()` ne retirait les anciens résultats que si la nouvelle recherche trouvait au moins un email (`if (id_results != null)`). Quand on passait d'une recherche qui trouvait des emails à une recherche qui n'en trouvait aucun, la liste continuait d'afficher les anciens. Ce bug est présent dans Geary 44.1 d'origine, aussi pour la barre de recherche normale. Le retrait des anciens résultats est maintenant fait dans tous les cas, avec un ensemble vide si rien n'est trouvé.
+
+**Mise à jour en temps réel.** Le dossier de recherche écoutait les emails ajoutés et supprimés, mais pas les changements de drapeaux. Il écoute maintenant `Account.email_flags_changed` :
+
+- `on_account_email_flags_changed()` transmet à `refresh()` **tous** les emails modifiés, pas seulement ceux déjà dans les résultats, pour qu'un email qui se met à correspondre puisse être ajouté ;
+- `refresh()` relance la requête limitée à ces emails (`local_search_async(..., search_ids)`) ;
+- les emails affichés qui ne correspondent plus sont retirés, et ceux qui correspondent désormais sont ajoutés ;
+- comme les autres mises à jour, le tout est protégé par `result_mutex` et annulé si la recherche change entre-temps.
+
+**Requêtes normalisées.** Dans les boîtes intelligentes, `normalize_query()` supprime l'espace tapée après un opérateur (`from: alice` devient `from:alice`). Sans ça, la barre de recherche lit `from:` comme un mot ordinaire.
+
+---
+
+## 10. Détails de l'en-tête
+
+Inspiré du menu « Afficher › Message › Tous les en-têtes » d'Apple Mail.
+
+Fichier : `src/client/conversation-viewer/conversation-message.vala`.
+
+- `add_header_details()`, appelée dans `load_message_body()`, ajoute un `Gtk.Expander` **Détails de l'en-tête** sous la grille des en-têtes, dans `header_revealer`. Il n'est donc visible que lorsque l'email est déplié.
+- Le dépliant contient une grille de champs sélectionnables (copiables) : date complète (`%c`, heure locale), `Return-Path`, `Message-ID`, `X-Mailer` ou `User-Agent`, et le résumé de l'authentification. Un champ absent n'est pas affiché.
+- `summarise_authentication()` lit l'en-tête `Authentication-Results` et en extrait le premier résultat de chaque méthode (`spf=`, `dkim=`, `dmarc=`, `arc=`). Exemple : `DKIM : pass · SPF : pass · DMARC : pass`.
+- Un second dépliant, **En-tête complet**, affiche l'en-tête brut (`RFC822.Message.get_header()`) en police à chasse fixe, dans une zone défilante de 300 px au maximum, avec un bouton **Copier**.
 
 ---
 

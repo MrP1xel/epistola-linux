@@ -187,6 +187,18 @@ Sous la liste des dossiers, la section **Boîtes intelligentes** contient des re
   Les opérateurs se combinent, par exemple `is:unread from:banque`.
 - **Supprimer** : survolez la boîte et cliquez sur la croix.
 - **Replier la section** : cliquez sur son titre.
+- **Mise à jour en temps réel** : si vous retirez l'étoile d'un email affiché dans « Suivis », ou si vous marquez comme lu un email de « Non lus », il disparaît aussitôt de la liste. À l'inverse, un email qui se met à correspondre à la recherche y apparaît tout de suite.
+
+### Détails de l'en-tête
+
+Sous l'expéditeur et les destinataires d'un email ouvert, cliquez sur **Détails de l'en-tête** pour afficher :
+
+- la **date complète**, avec les secondes ;
+- l'**adresse de retour** (`Return-Path`), c'est-à-dire l'adresse réelle d'envoi ;
+- l'**identifiant du message** (`Message-ID`) ;
+- le **logiciel d'envoi** (`X-Mailer` ou `User-Agent`) ;
+- le résultat de l'**authentification** SPF, DKIM et DMARC, qui aide à repérer les emails usurpés ;
+- l'**en-tête complet**, dans un second dépliant, avec un bouton **Copier**.
 
 ---
 
