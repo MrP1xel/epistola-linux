@@ -27,6 +27,18 @@
         <description>Width in pixels of the conversation list pane, set by dragging its handle.</description>
     </key>
 
+    <key name="smart-mailboxes" type="a(ss)">
+        <default>[]</default>
+        <summary>Smart mailboxes</summary>
+        <description>Saved searches shown below the folder list, as (name, search query) pairs.</description>
+    </key>
+
+    <key name="smart-mailboxes-initialized" type="b">
+        <default>false</default>
+        <summary>Smart mailboxes initialized</summary>
+        <description>True once the default smart mailboxes have been added.</description>
+    </key>
+
     <key name="window-height" type="i">
         <default>768</default>
         <summary>Height of window</summary>

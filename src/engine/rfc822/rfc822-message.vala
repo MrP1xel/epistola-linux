@@ -124,6 +124,21 @@ public class Geary.RFC822.Message : BaseObject, EmailHeaderSet {
     /** Value of the X-Mailer header. */
     public string? mailer { get; protected set; default = null; }
 
+    /**
+     * Raw value of the List-Unsubscribe header (RFC 2369), if any.
+     *
+     * Local patch (geary-customized): used to offer an unsubscribe
+     * button for mailing lists.
+     */
+    public string? list_unsubscribe {
+        owned get { return this.message.get_header("List-Unsubscribe"); }
+    }
+
+    /** Raw value of the List-Unsubscribe-Post header (RFC 8058), if any. */
+    public string? list_unsubscribe_post {
+        owned get { return this.message.get_header("List-Unsubscribe-Post"); }
+    }
+
     // The backing store for this message. Used to access body parts.
     private GMime.Message message;
 

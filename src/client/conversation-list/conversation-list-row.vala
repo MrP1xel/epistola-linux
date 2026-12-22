@@ -29,6 +29,7 @@ internal class ConversationList.Row : Gtk.ListBoxRow {
     [GtkChild] unowned Gtk.Image read_icon;
     [GtkChild] unowned Gtk.Image flagged_icon;
 
+    [GtkChild] unowned Gtk.Box container;
     [GtkChild] unowned Gtk.Stack stack;
     [GtkChild] unowned Gtk.CheckButton selected_button;
 
@@ -40,6 +41,10 @@ internal class ConversationList.Row : Gtk.ListBoxRow {
                                      Geary.NamedFlag flag);
     internal signal void toggle_selection(ConversationList.Row row,
                                           bool active);
+
+    // Local patch (geary-customized): archive/trash buttons on hover
+    internal signal void move_requested(ConversationList.Row row,
+                                        Geary.Folder.SpecialUse destination);
 
     internal Row(Application.Configuration config,
                  Geary.App.Conversation conversation,
@@ -56,7 +61,46 @@ internal class ConversationList.Row : Gtk.ListBoxRow {
             set_selection_enabled(true);
         }
 
+        add_hover_actions();
         update();
+    }
+
+    private Gtk.Button new_hover_button(string icon_name, string tooltip) {
+        var button = new Gtk.Button.from_icon_name(
+            icon_name, Gtk.IconSize.BUTTON
+        );
+        button.can_focus = false;
+        button.relief = Gtk.ReliefStyle.NONE;
+        button.valign = Gtk.Align.CENTER;
+        button.tooltip_text = tooltip;
+        button.get_style_context().add_class("conversation-ephemeral-button");
+        button.show();
+        return button;
+    }
+
+    private void add_hover_actions() {
+        var box = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
+        box.homogeneous = true;
+        box.valign = Gtk.Align.CENTER;
+
+        Geary.Folder folder = this.conversation.base_folder;
+        if (folder is Geary.FolderSupport.Archive) {
+            // Translators: Tooltip for a button in the conversation list
+            var archive = new_hover_button("mail-archive-symbolic", _("Archive conversation"));
+            archive.clicked.connect(() => { move_requested(this, ARCHIVE); });
+            box.pack_start(archive, false, true, 0);
+        }
+        if (Application.Controller.does_folder_support_trash(folder)) {
+            // Translators: Tooltip for a button in the conversation list
+            var trash = new_hover_button("user-trash-symbolic", _("Move to Trash"));
+            trash.clicked.connect(() => { move_requested(this, TRASH); });
+            box.pack_start(trash, false, true, 0);
+        }
+
+        if (box.get_children().length() > 0) {
+            box.show();
+            this.container.pack_end(box, false, false, 0);
+        }
     }
 
     internal void update() {

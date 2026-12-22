@@ -555,3 +555,11 @@ dialog.geary-upgrade label {
   padding-left: 4px;
   padding-right: 4px;
 }
+
+/* Local patch (geary-customized): smart mailboxes */
+.geary-smart-mailboxes row .geary-smart-mailbox-remove {
+  opacity: 0;
+}
+.geary-smart-mailboxes row:hover .geary-smart-mailbox-remove {
+  opacity: 1;
+}

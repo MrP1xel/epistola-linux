@@ -187,6 +187,7 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
         var row = new Row(config, convo, this.selection_mode_enabled);
         row.toggle_flag.connect(on_toggle_flags);
         row.toggle_selection.connect(on_toggle_selection);
+        row.move_requested.connect(on_move_requested);
         return row;
     }
 
@@ -417,6 +418,26 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
             mark_conversations(this.selected, flag);
         } else {
             mark_conversations(Geary.Collection.single(row.conversation), flag);
+        }
+    }
+
+    /**
+     * Emitted when the user asks to move conversations to a special
+     * folder (archive or trash) from a row's hover buttons.
+     */
+    public signal void move_conversations_special(
+        Gee.Collection<Geary.App.Conversation> conversations,
+        Geary.Folder.SpecialUse destination
+    );
+
+    private void on_move_requested(ConversationList.Row row,
+                                   Geary.Folder.SpecialUse destination) {
+        if (row.is_selected()) {
+            move_conversations_special(this.selected, destination);
+        } else {
+            move_conversations_special(
+                Geary.Collection.single(row.conversation), destination
+            );
         }
     }
 

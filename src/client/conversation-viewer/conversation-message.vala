@@ -366,6 +366,9 @@ public class ConversationMessage : Gtk.Grid, Geary.BaseInterface {
 
     private Components.InfoBar? remote_images_info_bar = null;
 
+    // Local patch (geary-customized): unsubscribe from mailing lists
+    private Components.InfoBar? unsubscribe_info_bar = null;
+
     private Gtk.Widget? body_placeholder = null;
 
     private string empty_from_label;
@@ -902,6 +905,7 @@ public class ConversationMessage : Gtk.Grid, Geary.BaseInterface {
         }
 
         show_placeholder_pane(null);
+        update_unsubscribe_info_bar(message);
 
         string? body_text = null;
         try {
@@ -914,6 +918,65 @@ public class ConversationMessage : Gtk.Grid, Geary.BaseInterface {
 
         load_cancelled.cancelled.connect(() => { web_view.stop_loading(); });
         this.web_view.load_html(body_text ?? "");
+    }
+
+    /**
+     * Returns the best URI from a List-Unsubscribe header value.
+     *
+     * The header holds a comma-separated list of URIs in angle
+     * brackets, for example `<mailto:x@y>, <https://y/unsub>`. A web
+     * link is preferred since it works without sending an email.
+     */
+    internal static string? get_unsubscribe_uri(string? header) {
+        if (header == null) {
+            return null;
+        }
+        string? mailto = null;
+        string? web = null;
+        try {
+            var regex = new GLib.Regex("<([^>]+)>");
+            GLib.MatchInfo info;
+            regex.match(header, 0, out info);
+            while (info.matches()) {
+                string uri = info.fetch(1).strip();
+                string lower = uri.down();
+                if (web == null &&
+                    (lower.has_prefix("https://") || lower.has_prefix("http://"))) {
+                    web = uri;
+                } else if (mailto == null && lower.has_prefix("mailto:")) {
+                    mailto = uri;
+                }
+                info.next();
+            }
+        } catch (GLib.RegexError err) {
+            debug("Could not parse List-Unsubscribe: %s", err.message);
+        }
+        return web ?? mailto;
+    }
+
+    private void update_unsubscribe_info_bar(Geary.RFC822.Message message) {
+        string? uri = get_unsubscribe_uri(message.list_unsubscribe);
+        if (uri == null || this.unsubscribe_info_bar != null) {
+            return;
+        }
+
+        this.unsubscribe_info_bar = new Components.InfoBar(
+            // Translators: Info bar status message
+            _("This message is from a mailing list"),
+            // Translators: Info bar description
+            _("You can stop receiving these messages.")
+        );
+        this.unsubscribe_info_bar.message_type = Gtk.MessageType.OTHER;
+        this.unsubscribe_info_bar.show_close_button = true;
+        // Translators: Info bar button label
+        this.unsubscribe_info_bar.add_button(_("Unsubscribe"), 1);
+        this.unsubscribe_info_bar.response.connect((response) => {
+            if (response == 1) {
+                on_link_activated(new GLib.Variant.string(uri));
+            }
+            this.info_bars.remove(this.unsubscribe_info_bar);
+        });
+        this.info_bars.add(this.unsubscribe_info_bar);
     }
 
     /**

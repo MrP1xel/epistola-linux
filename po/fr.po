@@ -4350,3 +4350,47 @@ msgstr "_Authentification"
 #~ msgstr ""
 #~ "Copier les détails technique vers le presse-papiers pour les coller dans "
 #~ "un courriel ou un rapport d’anomalie"
+
+#. Local patch (geary-customized)
+msgid "This message is from a mailing list"
+msgstr "Ce message provient d’une liste de diffusion"
+
+msgid "You can stop receiving these messages."
+msgstr "Vous pouvez arrêter de recevoir ces messages."
+
+msgid "Unsubscribe"
+msgstr "Se désabonner"
+
+msgid "Move to Trash"
+msgstr "Mettre à la corbeille"
+
+msgid "Smart Mailboxes"
+msgstr "Boîtes intelligentes"
+
+msgid "Save a search as a smart mailbox"
+msgstr "Enregistrer une recherche comme boîte intelligente"
+
+msgid "Unread messages"
+msgstr "Non lus"
+
+msgid "Starred messages"
+msgstr "Suivis"
+
+msgid "Remove this smart mailbox"
+msgstr "Supprimer cette boîte intelligente"
+
+msgid "New Smart Mailbox"
+msgstr "Nouvelle boîte intelligente"
+
+msgid "_Name"
+msgstr "_Nom"
+
+msgid "_Search"
+msgstr "_Recherche"
+
+msgid ""
+"Use the same syntax as the search bar, for example: is:unread, is:starred, "
+"from:, to:, subject:, attachment:"
+msgstr ""
+"Utilisez la même syntaxe que la barre de recherche, par exemple : is:unread, "
+"is:starred, from:, to:, subject:, attachment:"

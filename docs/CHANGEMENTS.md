@@ -5,6 +5,10 @@ Ce document décrit ce qui a été modifié par rapport au paquet officiel d'Ubu
 - [1. Afficher les trois panneaux sur un écran étroit](#1-afficher-les-trois-panneaux-sur-un-écran-étroit)
 - [2. Redimensionner les panneaux par glisser-déposer](#2-redimensionner-les-panneaux-par-glisser-déposer)
 - [3. Emails vides : le correctif des polices](#3-emails-vides--le-correctif-des-polices)
+- [5. Bouton « Se désabonner »](#5-bouton--se-désabonner-)
+- [6. Archiver ou supprimer au survol](#6-archiver-ou-supprimer-au-survol)
+- [7. Boîtes intelligentes](#7-boîtes-intelligentes)
+- [8. Traductions](#8-traductions)
 - [4. Empaquetage](#4-empaquetage)
 - [Fichiers modifiés](#fichiers-modifiés)
 
@@ -148,6 +152,84 @@ Une règle fontconfig propre à l'utilisateur rejette ces fichiers :
 ```
 
 Le motif avec le chemin complet (`/usr/share/fonts/woff/*`) est nécessaire : dans nos tests, `*.woff` seul ne suffisait pas. Rien n'est perdu, car le paquet fournit aussi les mêmes polices au format OTF, qui restent utilisées.
+
+---
+
+## 5. Bouton « Se désabonner »
+
+Inspiré de la bannière d'Apple Mail pour les listes de diffusion.
+
+**Principe** : presque toutes les newsletters contiennent l'en-tête standard `List-Unsubscribe` ([RFC 2369](https://www.rfc-editor.org/rfc/rfc2369)). Il donne une ou plusieurs adresses de désinscription entre chevrons :
+
+```
+List-Unsubscribe: <mailto:unsub@liste.exemple?subject=unsubscribe>, <https://exemple.com/u/abc>
+```
+
+**Modifications** :
+
+- `src/engine/rfc822/rfc822-message.vala` : deux nouvelles propriétés en lecture seule, `list_unsubscribe` et `list_unsubscribe_post`. Elles lisent les en-têtes du message GMime.
+- `src/client/conversation-viewer/conversation-message.vala` :
+  - `get_unsubscribe_uri()` extrait les adresses entre chevrons et préfère un lien **web** (`https://` ou `http://`) à un `mailto:`, parce qu'il fonctionne sans envoyer d'email ;
+  - `update_unsubscribe_info_bar()`, appelée dans `load_message_body()`, ajoute une `Components.InfoBar` avec un bouton « Se désabonner » et une croix de fermeture ;
+  - le bouton passe l'adresse à `on_link_activated()`, comme un lien cliqué dans le message. Un lien web s'ouvre alors dans le navigateur et un `mailto:` ouvre le compositeur de Geary, déjà rempli.
+
+**Limite** : la désinscription « en un clic » ([RFC 8058](https://www.rfc-editor.org/rfc/rfc8058), en-tête `List-Unsubscribe-Post`), qui envoie une requête POST sans ouvrir de page, n'est pas encore utilisée. L'en-tête est déjà lu pour le permettre plus tard.
+
+---
+
+## 6. Archiver ou supprimer au survol
+
+Inspiré des boutons qu'Apple Mail affiche au survol des messages.
+
+Geary 44 affiche déjà, au survol d'une ligne, deux boutons à gauche : « lu / non lu » et « suivi ». Ils utilisent la classe CSS `conversation-ephemeral-button`, invisible sauf au survol.
+
+**Modifications** :
+
+- `src/client/conversation-list/conversation-list-row.vala` : `add_hover_actions()` ajoute une colonne à droite de la ligne, avec les mêmes styles :
+  - **Archiver** (`mail-archive-symbolic`), seulement si le dossier implémente `Geary.FolderSupport.Archive`. C'est la même règle que celle qui active l'action Archiver de la fenêtre ;
+  - **Mettre à la corbeille** (`user-trash-symbolic`), seulement si `Application.Controller.does_folder_support_trash()` l'autorise ;
+  - un clic émet le nouveau signal `move_requested(row, ARCHIVE | TRASH)`.
+- `src/client/conversation-list/conversation-list-view.vala` : nouveau signal `move_conversations_special(conversations, destination)`. Si la ligne survolée fait partie de la sélection, l'action porte sur toute la sélection, sinon sur cette seule conversation. C'est le même comportement que les boutons existants.
+- `src/client/application/application-main-window.vala` : `on_move_conversations_special()` appelle `controller.move_conversations_special()`. C'est la même fonction que les actions Archiver et Corbeille de la barre d'outils, donc l'annulation (Ctrl+Z) fonctionne aussi.
+
+---
+
+## 7. Boîtes intelligentes
+
+Inspiré des « boîtes aux lettres intelligentes » d'Apple Mail.
+
+**Principe** : une boîte intelligente est une **recherche enregistrée**, avec un nom et une requête dans la syntaxe de la barre de recherche de Geary. On a choisi de ne pas en faire de vrais dossiers virtuels dans l'arbre des dossiers : l'arbre (`FolderList.Tree`) ne manipule que des `Geary.Folder` du moteur, et y ajouter un nouveau type aurait demandé de modifier beaucoup de code. Un clic remplit simplement la barre de recherche, ce qui réutilise tout le moteur de recherche existant.
+
+**Modifications** :
+
+- Nouveau fichier `src/client/components/components-smart-mailboxes.vala`, classe `Components.SmartMailboxes` :
+  - un en-tête repliable « Boîtes intelligentes » avec un bouton **+** ;
+  - une `Gtk.ListBox` avec une ligne par boîte : une icône, le nom, et une croix de suppression visible au survol ;
+  - un clic émet `search_requested(query)` ;
+  - le bouton **+** ouvre une boîte de dialogue avec deux champs, Nom et Recherche. Le second est pré-rempli avec la recherche en cours ;
+  - au premier lancement, deux boîtes sont créées : « Non lus » (`is:unread`) et « Suivis » (`is:starred`).
+- `desktop/org.gnome.Geary.gschema.xml` : deux nouvelles clés.
+
+  | Clé | Type | Rôle |
+  |---|---|---|
+  | `smart-mailboxes` | `a(ss)` | Liste de paires (nom, requête) |
+  | `smart-mailboxes-initialized` | booléen | Vrai une fois les boîtes par défaut créées, pour ne pas les recréer si vous les supprimez |
+
+  On peut aussi les modifier en ligne de commande :
+
+  ```bash
+  gsettings get org.gnome.Geary smart-mailboxes
+  gsettings set org.gnome.Geary smart-mailboxes "[('Banque', 'from:banque'), ('Factures', 'subject:facture')]"
+  ```
+
+- `src/client/application/application-main-window.vala` : la section est ajoutée sous la liste des dossiers (`folder_box`), au-dessus de la barre d'état. Un clic appelle `show_search_bar(query)`.
+- `ui/geary.css` : la croix de suppression n'apparaît qu'au survol d'une ligne.
+
+---
+
+## 8. Traductions
+
+Les nouveaux textes sont écrits en anglais dans le code, comme le reste de Geary, et traduits en français dans `po/fr.po` (section « Local patch (geary-customized) »). « Archive conversation » existait déjà dans Geary : sa traduction est réutilisée.
 
 ---
 

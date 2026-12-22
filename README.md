@@ -154,6 +154,40 @@ sudo apt autoremove   # retire les outils de développement
 
 - **Fenêtre étroite** : Geary repasse en un seul panneau à la fois, comme la version d'origine.
 
+### Se désabonner d'une newsletter
+
+Quand un email provient d'une liste de diffusion, une barre « Ce message provient d'une liste de diffusion » apparaît en haut, avec un bouton **Se désabonner** :
+
+- si la liste propose un lien web, il s'ouvre dans votre navigateur pour confirmer la désinscription ;
+- sinon, Geary prépare l'email de désinscription. Il ne reste qu'à l'envoyer.
+
+La croix ferme la barre sans rien faire.
+
+### Archiver ou supprimer depuis la liste
+
+Au survol d'un email dans la liste, deux boutons apparaissent à droite : **Archiver** et **Mettre à la corbeille**. Ils agissent sur cet email sans avoir besoin de l'ouvrir. Si plusieurs emails sont sélectionnés et que vous survolez l'un d'eux, ils agissent sur toute la sélection.
+
+Le bouton Archiver n'apparaît que si le compte a un dossier d'archives.
+
+### Boîtes intelligentes
+
+Sous la liste des dossiers, la section **Boîtes intelligentes** contient des recherches enregistrées. Un clic lance la recherche dans le compte en cours. Deux boîtes sont créées au premier lancement : **Non lus** (`is:unread`) et **Suivis** (`is:starred`).
+
+- **Ajouter** : cliquez sur **+**. Le champ « Recherche » est pré-rempli avec la recherche en cours. Il utilise la même syntaxe que la barre de recherche :
+
+  | Opérateur | Exemple | Trouve |
+  |---|---|---|
+  | `is:unread`, `is:read`, `is:starred` | `is:unread` | Les emails non lus, lus, suivis |
+  | `from:` | `from:banque` | Les emails d'un expéditeur |
+  | `to:`, `cc:`, `bcc:` | `to:moi@exemple.fr` | Les emails envoyés à une adresse |
+  | `subject:` | `subject:facture` | Un mot dans l'objet |
+  | `attachment:` | `attachment:pdf` | Un nom de pièce jointe |
+  | `body:` | `body:rendez-vous` | Un mot dans le texte |
+
+  Les opérateurs se combinent, par exemple `is:unread from:banque`.
+- **Supprimer** : survolez la boîte et cliquez sur la croix.
+- **Replier la section** : cliquez sur son titre.
+
 ---
 
 ## Les emails s'affichent vides

@@ -55,6 +55,7 @@ client_vala_sources = files(
   'components/components-info-bar-stack.vala',
   'components/components-info-bar.vala',
   'components/components-pane-bin.vala',
+  'components/components-smart-mailboxes.vala',
   'components/components-inspector.vala',
   'components/components-in-app-notification.vala',
   'components/components-inspector-error-view.vala',

@@ -406,6 +406,7 @@ public class Application.MainWindow :
     // Folds the folder list and the conversation list
     [GtkChild] private unowned Hdy.Leaflet inner_leaflet;
 
+    private Components.SmartMailboxes smart_mailboxes;
     [GtkChild] private unowned Components.PaneBin folder_pane;
     [GtkChild] private unowned Components.PaneHandle folder_pane_handle;
     [GtkChild] private unowned Components.PaneBin conversation_list_pane;
@@ -1394,6 +1395,9 @@ public class Application.MainWindow :
 
         this.conversation_list_view = new ConversationList.View(this.application.config);
         this.conversation_list_view.mark_conversations.connect(on_mark_conversations);
+        this.conversation_list_view.move_conversations_special.connect(
+            on_move_conversations_special
+        );
         this.conversation_list_view.conversations_selected.connect(on_conversations_selected);
         this.conversation_list_view.conversation_activated.connect(on_conversation_activated);
         this.conversation_list_view.visible_conversations.notify.connect(on_visible_conversations_changed);
@@ -1447,6 +1451,16 @@ public class Application.MainWindow :
         );
 
         setup_pane_resizing(config);
+
+        // Local patch (geary-customized): smart mailboxes
+        this.smart_mailboxes = new Components.SmartMailboxes(
+            config.settings, this.search_bar.entry
+        );
+        this.smart_mailboxes.search_requested.connect((query) => {
+            show_search_bar(query);
+        });
+        this.folder_box.pack_start(this.smart_mailboxes, false, false, 0);
+        this.folder_box.reorder_child(this.smart_mailboxes, 2);
 
         // Status bar
         this.status_bar.set_size_request(-1, STATUS_BAR_HEIGHT);
@@ -2723,6 +2737,28 @@ public class Application.MainWindow :
 
         }
         this.conversation_list_view.selection_mode_enabled = false;
+    }
+
+    // Local patch (geary-customized): hover buttons in the list
+    private void on_move_conversations_special(
+        Gee.Collection<Geary.App.Conversation> conversations,
+        Geary.Folder.SpecialUse destination
+    ) {
+        Geary.Folder? source = this.selected_folder;
+        if (source != null) {
+            this.controller.move_conversations_special.begin(
+                source,
+                destination,
+                conversations,
+                (obj, res) => {
+                    try {
+                        this.controller.move_conversations_special.end(res);
+                    } catch (GLib.Error err) {
+                        handle_error(source.account.information, err);
+                    }
+                }
+            );
+        }
     }
 
     private void on_archive_conversation() {
