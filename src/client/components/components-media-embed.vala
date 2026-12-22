@@ -19,8 +19,8 @@ public class Components.MediaEmbed : Gtk.Box {
     /** Largest width of a video, in pixels. */
     private const int MAX_VIDEO_WIDTH = 640;
     private const int MAP_HEIGHT = 320;
-    /** Origin the player is loaded from: YouTube refuses embeds
-     * without a referrer. */
+    /** Referrer of the player and origin of the map page: YouTube
+     * refuses embeds without a referrer ("error 153"). */
     private const string BASE_URI = "https://localhost/";
 
     private static WebKit.WebContext? context = null;
@@ -190,7 +190,16 @@ referrerpolicy="strict-origin-when-cross-origin"></iframe></body></html>""".prin
             GLib.Markup.escape_text(embed),
             allow
         );
-        this.view.load_html(html, BASE_URI);
+        if (is_video) {
+            // WebKit sends no referrer for the frame of a page loaded
+            // from a string, so the player is loaded directly, with
+            // the referrer YouTube requires
+            var request = new WebKit.URIRequest(embed);
+            request.get_http_headers().append("Referer", BASE_URI);
+            this.view.load_request(request);
+        } else {
+            this.view.load_html(html, BASE_URI);
+        }
 
         var frame = new Gtk.Frame(null);
         frame.add(this.view);

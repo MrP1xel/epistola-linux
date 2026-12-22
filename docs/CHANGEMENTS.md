@@ -370,7 +370,7 @@ Nouveau fichier : `src/client/components/components-font-settings.vala`, classe 
 
 - Un titre (« Vidéo YouTube » ou « Carte Google Maps ») et un lien **Ouvrir dans le navigateur**.
 - Un `WebKit.WebView` à part, pas celui de l'email, avec un contexte web **éphémère** partagé par tous les lecteurs : aucun cookie ni stockage n'est conservé. JavaScript y est activé (le lecteur en a besoin), le stockage local HTML5 désactivé, la lecture ne démarre qu'au clic.
-- Le lecteur est chargé dans un `<iframe>` d'une petite page HTML d'origine `https://localhost/` : YouTube refuse les intégrations sans référent (erreur 153).
+- La vidéo est chargée directement, avec l'en-tête `Referer: https://localhost/` : YouTube refuse les intégrations sans référent (« erreur 153 »), et WebKit n'envoie pas de référent au cadre d'une page chargée depuis une chaîne. La carte, elle, est chargée dans un `<iframe>` d'une petite page HTML d'origine `https://localhost/`.
 - `decide_policy` : une ouverture de fenêtre, ou un clic qui remplacerait la page, est ignoré et ouvert dans le navigateur.
 - La molette est transmise à la fenêtre défilante de la conversation, sauf avec Ctrl.
 - Taille : vidéo au format 16:9 sur 640 pixels de large au maximum, carte de 320 pixels de haut sur toute la largeur.
