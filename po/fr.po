@@ -4448,3 +4448,61 @@ msgstr "Suivis"
 
 msgid "Important conversations"
 msgstr "Importants"
+
+msgid "_Font"
+msgstr "_Police"
+
+msgid "Desktop size"
+msgstr "Taille du bureau"
+
+msgid "_Size"
+msgstr "_Taille"
+
+msgid "Font name, e.g. Poppins"
+msgstr "Nom de la police, ex. Poppins"
+
+msgid "Download"
+msgstr "Télécharger"
+
+msgid "Download from _Google Fonts"
+msgstr "Télécharger depuis _Google Fonts"
+
+msgid "Font"
+msgstr "Police d’écriture"
+
+msgid "Used by the interface and by emails that don't choose their own font."
+msgstr "Utilisée par l’interface et par les emails qui n’imposent pas leur propre police."
+
+msgid "Any font of fonts.google.com, by its name. Only Google Fonts is contacted, when you click."
+msgstr "N’importe quelle police de fonts.google.com, par son nom. Seul Google Fonts est contacté, quand vous cliquez."
+
+msgid "Desktop font"
+msgstr "Police du bureau"
+
+#, c-format
+msgid "%s (download)"
+msgstr "%s (à télécharger)"
+
+msgid "Other installed font…"
+msgstr "Autre police installée…"
+
+msgid "The font of the desktop"
+msgstr "La police du bureau"
+
+msgid "Choose a font"
+msgstr "Choisir une police"
+
+#, c-format
+msgid "Downloading “%s”…"
+msgstr "Téléchargement de « %s »…"
+
+msgid "No font name"
+msgstr "Aucun nom de police"
+
+#, c-format
+msgid "“%s” was not found on Google Fonts"
+msgstr "« %s » est introuvable sur Google Fonts"
+
+#, c-format
+msgid "No TrueType file for “%s” could be downloaded"
+msgstr "Aucun fichier TrueType n’a pu être téléchargé pour « %s »"

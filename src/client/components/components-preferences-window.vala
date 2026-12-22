@@ -190,6 +190,8 @@ public class Components.PreferencesWindow : Hdy.PreferencesWindow {
         page.title = _("Preferences");
         page.icon_name = "preferences-other-symbolic";
         page.add(group);
+        // Local patch (geary-customized): font
+        page.add(new_font_group());
         page.show_all();
 
         add(page);
@@ -229,6 +231,219 @@ public class Components.PreferencesWindow : Hdy.PreferencesWindow {
                 (GLib.SettingsBindSetMappingShared) settings_trust_images_setter
             );
         }
+    }
+
+    // ---------------------------------------------------------------
+    //  Local patch (geary-customized): font
+    // ---------------------------------------------------------------
+
+    private const string OTHER_FONT_ID = "\x01other";
+
+    private Gtk.ComboBoxText font_combo;
+    private Hdy.ActionRow font_row;
+    private Hdy.ActionRow download_row;
+    private Gtk.Entry download_entry;
+    private Gtk.Button download_button;
+    private bool updating_font_combo = false;
+
+    private Hdy.PreferencesGroup new_font_group() {
+        var fonts = FontSettings.get_default();
+
+        // Family
+        this.font_combo = new Gtk.ComboBoxText();
+        this.font_combo.valign = CENTER;
+        this.font_combo.changed.connect(on_font_combo_changed);
+        fill_font_combo();
+
+        this.font_row = new Hdy.ActionRow();
+        /// Translators: Preferences label
+        this.font_row.title = _("_Font");
+        this.font_row.use_underline = true;
+        this.font_row.activatable_widget = this.font_combo;
+        this.font_row.add(this.font_combo);
+        update_font_row_subtitle();
+
+        // Size
+        var size_combo = new Gtk.ComboBoxText();
+        size_combo.valign = CENTER;
+        /// Translators: Preferences choice, the font size of the desktop
+        size_combo.append("0", _("Desktop size"));
+        foreach (int points in new int[] { 9, 10, 11, 12, 13, 14, 16, 18, 20 }) {
+            size_combo.append(points.to_string(), points.to_string());
+        }
+        if (!size_combo.set_active_id(fonts.size.to_string())) {
+            size_combo.append(fonts.size.to_string(), fonts.size.to_string());
+            size_combo.set_active_id(fonts.size.to_string());
+        }
+        size_combo.changed.connect(() => {
+            fonts.size = int.parse(size_combo.get_active_id() ?? "0");
+        });
+
+        var size_row = new Hdy.ActionRow();
+        /// Translators: Preferences label
+        size_row.title = _("_Size");
+        size_row.use_underline = true;
+        size_row.activatable_widget = size_combo;
+        size_row.add(size_combo);
+
+        // Download any font from Google Fonts
+        this.download_entry = new Gtk.Entry();
+        this.download_entry.valign = CENTER;
+        /// Translators: Placeholder of the font download field
+        this.download_entry.placeholder_text = _("Font name, e.g. Poppins");
+        this.download_entry.activate.connect(on_download_clicked);
+
+        /// Translators: Button downloading a font
+        this.download_button = new Gtk.Button.with_label(_("Download"));
+        this.download_button.valign = CENTER;
+        this.download_button.clicked.connect(on_download_clicked);
+
+        this.download_row = new Hdy.ActionRow();
+        /// Translators: Preferences label
+        this.download_row.title = _("Download from _Google Fonts");
+        this.download_row.use_underline = true;
+        reset_download_subtitle();
+        this.download_row.activatable_widget = this.download_entry;
+        this.download_row.add(this.download_entry);
+        this.download_row.add(this.download_button);
+
+        var group = new Hdy.PreferencesGroup();
+        /// Translators: Preferences group title
+        group.title = _("Font");
+        /// Translators: Preferences group description
+        group.description = _(
+            "Used by the interface and by emails that don't choose their own font."
+        );
+        group.add(this.font_row);
+        group.add(size_row);
+        group.add(this.download_row);
+        return group;
+    }
+
+    private void reset_download_subtitle() {
+        /// Translators: Preferences row description
+        this.download_row.subtitle = _(
+            "Any font of fonts.google.com, by its name. Only Google Fonts is contacted, when you click."
+        );
+    }
+
+    private void fill_font_combo() {
+        var fonts = FontSettings.get_default();
+        this.updating_font_combo = true;
+        this.font_combo.remove_all();
+        /// Translators: Preferences choice, the font of the desktop
+        this.font_combo.append("", _("Desktop font"));
+        string current = fonts.family;
+        bool current_listed = (current == "");
+        foreach (string name in FontSettings.SUGGESTED) {
+            string label = name;
+            if (!fonts.is_installed(name)) {
+                /// Translators: Font choice not yet installed, %s is its name
+                label = _("%s (download)").printf(name);
+            }
+            this.font_combo.append(name, label);
+            if (name == current) {
+                current_listed = true;
+            }
+        }
+        if (!current_listed) {
+            this.font_combo.append(current, current);
+        }
+        /// Translators: Preferences choice opening the font chooser
+        this.font_combo.append(OTHER_FONT_ID, _("Other installed font…"));
+        this.font_combo.set_active_id(current);
+        this.updating_font_combo = false;
+    }
+
+    private void update_font_row_subtitle() {
+        string current = FontSettings.get_default().family;
+        if (current == "") {
+            /// Translators: Preferences row description
+            this.font_row.subtitle = _("The font of the desktop");
+        } else {
+            this.font_row.subtitle = current;
+        }
+    }
+
+    private void on_font_combo_changed() {
+        if (this.updating_font_combo) {
+            return;
+        }
+        var fonts = FontSettings.get_default();
+        string? id = this.font_combo.get_active_id();
+        if (id == null) {
+            return;
+        }
+        if (id == OTHER_FONT_ID) {
+            choose_installed_font();
+        } else if (id == "" || fonts.is_installed(id)) {
+            set_font(id);
+        } else {
+            download_font(id);
+        }
+    }
+
+    private void set_font(string family) {
+        FontSettings.get_default().family = family;
+        fill_font_combo();
+        update_font_row_subtitle();
+    }
+
+    private void choose_installed_font() {
+        /// Translators: Title of the font chooser dialog
+        var dialog = new Gtk.FontChooserDialog(_("Choose a font"), this);
+        dialog.level = Gtk.FontChooserLevel.FAMILY;
+        string current = FontSettings.get_default().family;
+        if (current != "") {
+            dialog.font = current;
+        }
+        dialog.response.connect((response) => {
+            Pango.FontFamily? chosen = dialog.get_font_family();
+            if (response == Gtk.ResponseType.OK && chosen != null) {
+                set_font(chosen.get_name());
+            } else {
+                fill_font_combo();
+            }
+            dialog.destroy();
+        });
+        dialog.show();
+    }
+
+    private void on_download_clicked() {
+        string name = this.download_entry.text.strip();
+        if (name != "") {
+            download_font(name);
+        }
+    }
+
+    private void download_font(string family) {
+        this.font_combo.sensitive = false;
+        this.download_entry.sensitive = false;
+        this.download_button.sensitive = false;
+        /// Translators: Shown while a font downloads, %s is its name
+        this.download_row.subtitle = _("Downloading “%s”…").printf(family);
+
+        FontSettings.get_default().download.begin(
+            family, null,
+            (obj, res) => {
+                try {
+                    FontSettings.get_default().download.end(res);
+                    this.download_entry.text = "";
+                    reset_download_subtitle();
+                    // Fontconfig may take a moment to list it
+                    GLib.Timeout.add(500, () => {
+                        set_font(family);
+                        return GLib.Source.REMOVE;
+                    });
+                } catch (GLib.Error err) {
+                    this.download_row.subtitle = err.message;
+                    fill_font_combo();
+                }
+                this.font_combo.sensitive = true;
+                this.download_entry.sensitive = true;
+                this.download_button.sensitive = true;
+            }
+        );
     }
 
     private void add_plugin_pane() {

@@ -39,6 +39,19 @@
         <description>Show the company logo of authenticated senders in place of their initials. Logos are downloaded from the sender's own domain and cached.</description>
     </key>
 
+    <key name="custom-font-family" type="s">
+        <default>""</default>
+        <summary>Font family</summary>
+        <description>Font family of the interface and of emails without a font of their own. Empty to use the desktop font.</description>
+    </key>
+
+    <key name="custom-font-size" type="i">
+        <range min="0" max="32"/>
+        <default>0</default>
+        <summary>Font size</summary>
+        <description>Font size in points. 0 to use the desktop font size.</description>
+    </key>
+
     <key name="folder-colors" type="a{ss}">
         <default>{}</default>
         <summary>Folder colors</summary>

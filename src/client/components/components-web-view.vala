@@ -266,7 +266,10 @@ public abstract class Components.WebView : WebKit.WebView, Geary.BaseInterface {
         }
         set {
             _document_font = value;
-            Pango.FontDescription font = Pango.FontDescription.from_string(value);
+            // Local patch (geary-customized): chosen font
+            Pango.FontDescription font = Pango.FontDescription.from_string(
+                Components.FontSettings.get_default().combine(value)
+            );
             WebKit.Settings settings = get_settings();
             settings.default_font_family = font.get_family();
             settings.default_font_size = to_wk2_font_size(font);
@@ -388,6 +391,9 @@ public abstract class Components.WebView : WebKit.WebView, Geary.BaseInterface {
     }
 
     public override void destroy() {
+        Components.FontSettings.get_default().changed.disconnect(
+            on_custom_font_changed
+        );
         this.message_handlers.clear();
         base.destroy();
     }
@@ -632,6 +638,17 @@ public abstract class Components.WebView : WebKit.WebView, Geary.BaseInterface {
                              "document-font", SettingsBindFlags.DEFAULT);
         system_settings.bind("monospace-font-name", this,
                              "monospace-font", SettingsBindFlags.DEFAULT);
+
+        // Local patch (geary-customized): follow the chosen font
+        Components.FontSettings.get_default().changed.connect(
+            on_custom_font_changed
+        );
+    }
+
+    private void on_custom_font_changed() {
+        if (this._document_font != null) {
+            this.document_font = this._document_font;
+        }
     }
 
     private async WebKit.UserMessage? call_impl(Util.JS.Callable target,

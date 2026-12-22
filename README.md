@@ -231,6 +231,18 @@ Dans un email ouvert, la bulle avec les initiales de l'expéditeur est remplacé
   gsettings set org.gnome.Geary load-sender-logos false
   ```
 
+### Police d'écriture
+
+Dans **Menu → Préférences**, la section **Police d'écriture** change la police de l'interface et des emails qui n'imposent pas la leur. Les emails HTML qui choisissent leur propre police la gardent.
+
+- **Police** : la police du bureau, une liste de polices proposées, ou **Autre police installée…** pour choisir parmi toutes celles de l'ordinateur. Les polices proposées qui ne sont pas encore installées sont marquées **(à télécharger)** : il suffit de les choisir pour qu'elles soient téléchargées et appliquées.
+- **Taille** : la taille du bureau, ou de 9 à 20 points.
+- **Télécharger depuis Google Fonts** : tapez le nom de n'importe quelle police de [fonts.google.com](https://fonts.google.com), par exemple `Poppins`, puis **Télécharger**. Elle est installée et appliquée.
+
+Les polices téléchargées vont dans `~/.local/share/fonts/geary/`, au format TrueType uniquement : le format WOFF bloque l'affichage des emails (voir plus bas). Google Fonts n'est contacté que quand vous lancez un téléchargement. Si une police nouvellement téléchargée ne s'applique pas tout de suite aux emails, relancez Geary.
+
+Polices proposées : Cantarell, Ubuntu, Noto Sans, DejaVu Sans, Inter, Roboto, Open Sans, Lato, Source Sans 3, Nunito, IBM Plex Sans, Fira Sans, Atkinson Hyperlegible (très lisible), Lexend, OpenDyslexic (pour la dyslexie), Merriweather et Lora (avec empattements).
+
 ## Les emails s'affichent vides
 
 **Symptôme** : la liste des emails s'affiche, mais la zone de lecture reste blanche quand on clique sur un email. Le processus `WebKitWebProcess` tourne à 100 % du processeur.

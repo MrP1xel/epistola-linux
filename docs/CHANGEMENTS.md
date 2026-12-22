@@ -15,6 +15,7 @@ Ce document décrit ce qui a été modifié par rapport au paquet officiel d'Ubu
 - [12. Tag « Important » et filtre de la liste](#12-tag--important--et-filtre-de-la-liste)
 - [13. Couleur des dossiers et des boîtes intelligentes](#13-couleur-des-dossiers-et-des-boîtes-intelligentes)
 - [14. Logo de l'expéditeur](#14-logo-de-lexpéditeur)
+- [15. Police d'écriture](#15-police-décriture)
 - [4. Empaquetage](#4-empaquetage)
 - [Fichiers modifiés](#fichiers-modifiés)
 
@@ -335,6 +336,21 @@ Nouveau fichier : `src/client/components/components-sender-logos.vala`, classe `
 - **Sécurité** : `is_authenticated()` lit **tous** les en-têtes `Authentication-Results` (un serveur peut en ajouter un par vérification), réunis par `RFC822.Message.get_all_header_values()`. Les commentaires entre parenthèses sont retirés d'abord : celui de Cloudflare, `(2048-bit key; secure)`, contient un point-virgule qui coupait le résultat en deux. Le logo n'est affiché que si `dmarc=pass` (avec `header.from` du même domaine), ou à défaut `dkim=pass` signé par le même domaine. `is_own_domain()` accepte aussi le domaine de l'adresse du compte et celui de son serveur IMAP : le courrier interne du fournisseur n'a souvent pas ces en-têtes.
 - `conversation-message.vala` : `update_sender_logo()`, appelée quand le corps du message est chargé, remplace l'image de l'avatar (`Hdy.Avatar.loadable_icon`) si le contact n'a pas de photo. `load_contacts()` réapplique le logo si les contacts se chargent après.
 - Réglage GSettings `load-sender-logos` (activé par défaut).
+
+---
+
+## 15. Police d'écriture
+
+Nouveau fichier : `src/client/components/components-font-settings.vala`, classe `Components.FontSettings`, partagée par l'application.
+
+- **Réglages** : clés GSettings `custom-font-family` (vide = police du bureau) et `custom-font-size` (0 = taille du bureau). `combine()` remplace la famille et la taille dans une description de police du bureau.
+- **Interface** : `apply_to_interface()`, appelée au démarrage dans `application-client.vala`, règle `Gtk.Settings.gtk-font-name`. Si le bureau la réécrit (quand sa propre police change), elle est réappliquée.
+- **Emails** : dans `components-web-view.vala`, la propriété `document_font`, liée à la police de document du bureau, passe par `combine()` avant de régler la police par défaut de WebKit. Les vues se mettent à jour quand le choix change. Le compositeur, qui est aussi une `WebView`, suit le même réglage.
+- **Téléchargement** : `download()` interroge l'API CSS de Google Fonts (`fonts.googleapis.com/css2`) pour les graisses 400 et 700, en italique quand il existe, avec un agent utilisateur simple qui obtient des fichiers TrueType et non WOFF. Seuls les fichiers de `fonts.gstatic.com` sont téléchargés (8 Mo au maximum chacun), dans `~/.local/share/fonts/geary/<police>/`. Ensuite `fc-cache` est lancé, et `gtk-fontconfig-timestamp` est mis à jour pour que GTK et Pango voient la police sans redémarrer.
+- **Préférences** : `components-preferences-window.vala` ajoute un groupe **Police d'écriture** à la page Préférences, avec trois lignes :
+  - **Police** : liste déroulante avec la police du bureau, `FontSettings.SUGGESTED` (marquées « à télécharger » si absentes, téléchargées quand on les choisit) et **Autre police installée…** (`Gtk.FontChooserDialog` limité aux familles) ;
+  - **Taille** ;
+  - **Télécharger depuis Google Fonts** : champ de saisie et bouton. Le résultat ou l'erreur s'affiche sous le titre.
 
 ---
 
