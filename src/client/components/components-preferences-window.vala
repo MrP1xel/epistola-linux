@@ -190,8 +190,9 @@ public class Components.PreferencesWindow : Hdy.PreferencesWindow {
         page.title = _("Preferences");
         page.icon_name = "preferences-other-symbolic";
         page.add(group);
-        // Local patch (geary-customized): font
+        // Local patch (geary-customized): font, videos and maps
         page.add(new_font_group());
+        page.add(new_media_group());
         page.show_all();
 
         add(page);
@@ -245,6 +246,45 @@ public class Components.PreferencesWindow : Hdy.PreferencesWindow {
     private Gtk.Entry download_entry;
     private Gtk.Button download_button;
     private bool updating_font_combo = false;
+
+    private Hdy.PreferencesGroup new_media_group() {
+        var embed = new Gtk.Switch();
+        embed.valign = CENTER;
+        var embed_row = new Hdy.ActionRow();
+        /// Translators: Preferences label
+        embed_row.title = _("Show _videos and maps in emails");
+        /// Translators: Preferences row description
+        embed_row.subtitle = _("YouTube videos and Google Maps maps linked from an email appear under its text.");
+        embed_row.use_underline = true;
+        embed_row.activatable_widget = embed;
+        embed_row.add(embed);
+
+        var autoload = new Gtk.Switch();
+        autoload.valign = CENTER;
+        var autoload_row = new Hdy.ActionRow();
+        /// Translators: Preferences label
+        autoload_row.title = _("_Load them when the email opens");
+        /// Translators: Preferences row description
+        autoload_row.subtitle = _("Otherwise a button loads each one. Loading contacts YouTube or Google, like remote images do.");
+        autoload_row.use_underline = true;
+        autoload_row.activatable_widget = autoload;
+        autoload_row.add(autoload);
+
+        Application.Client? app = this.application;
+        if (app != null) {
+            var settings = app.config.settings;
+            settings.bind("embed-media", embed, "active", DEFAULT);
+            settings.bind("embed-media-autoload", autoload, "active", DEFAULT);
+        }
+        embed.bind_property("active", autoload_row, "sensitive", SYNC_CREATE);
+
+        var group = new Hdy.PreferencesGroup();
+        /// Translators: Preferences group title
+        group.title = _("Videos and Maps");
+        group.add(embed_row);
+        group.add(autoload_row);
+        return group;
+    }
 
     private Hdy.PreferencesGroup new_font_group() {
         var fonts = FontSettings.get_default();

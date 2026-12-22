@@ -375,6 +375,10 @@ public class ConversationMessage : Gtk.Grid, Geary.BaseInterface {
     // Local patch (geary-customized): company logo of the sender
     private GLib.LoadableIcon? sender_logo = null;
 
+    // Local patch (geary-customized): embedded videos and maps
+    private Gtk.Box? media_embeds = null;
+    private const int MAX_MEDIA_EMBEDS = 3;
+
     private Gtk.Widget? body_placeholder = null;
 
     private string empty_from_label;
@@ -932,6 +936,7 @@ public class ConversationMessage : Gtk.Grid, Geary.BaseInterface {
 
         load_cancelled.cancelled.connect(() => { web_view.stop_loading(); });
         this.web_view.load_html(body_text ?? "");
+        add_media_embeds(body_text);
     }
 
     /**
@@ -1110,6 +1115,32 @@ public class ConversationMessage : Gtk.Grid, Geary.BaseInterface {
         this.header_details.add(grid);
         this.header_details.show_all();
         parent.attach(this.header_details, 0, 1);
+    }
+
+    private void add_media_embeds(string? body_text) {
+        if (this.media_embeds != null || body_text == null ||
+            !this.config.settings.get_boolean("embed-media")) {
+            return;
+        }
+        Gee.List<Components.MediaLinks.Link> links =
+            Components.MediaLinks.find(body_text, MAX_MEDIA_EMBEDS);
+        if (links.is_empty) {
+            return;
+        }
+        bool load_now = this.config.settings.get_boolean("embed-media-autoload");
+        this.media_embeds = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
+        this.media_embeds.margin_start = 12;
+        this.media_embeds.margin_end = 12;
+        this.media_embeds.margin_bottom = 12;
+        foreach (var link in links) {
+            this.media_embeds.pack_start(
+                new Components.MediaEmbed(link, load_now), false, false, 0
+            );
+        }
+        this.media_embeds.show();
+        this.body_container.attach_next_to(
+            this.media_embeds, this.web_view, Gtk.PositionType.BOTTOM
+        );
     }
 
     private void update_sender_logo(Geary.RFC822.Message message) {

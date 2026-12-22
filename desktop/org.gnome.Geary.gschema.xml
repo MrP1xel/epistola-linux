@@ -52,6 +52,18 @@
         <description>Font size in points. 0 to use the desktop font size.</description>
     </key>
 
+    <key name="embed-media" type="b">
+        <default>true</default>
+        <summary>Show videos and maps</summary>
+        <description>Show YouTube videos and Google Maps maps linked from an email under its text.</description>
+    </key>
+
+    <key name="embed-media-autoload" type="b">
+        <default>true</default>
+        <summary>Load videos and maps automatically</summary>
+        <description>Load embedded videos and maps when an email is opened. When false, a button loads each of them.</description>
+    </key>
+
     <key name="folder-colors" type="a{ss}">
         <default>{}</default>
         <summary>Folder colors</summary>

@@ -4506,3 +4506,42 @@ msgstr "« %s » est introuvable sur Google Fonts"
 #, c-format
 msgid "No TrueType file for “%s” could be downloaded"
 msgstr "Aucun fichier TrueType n’a pu être téléchargé pour « %s »"
+
+msgid "YouTube video"
+msgstr "Vidéo YouTube"
+
+msgid "Google Maps map"
+msgstr "Carte Google Maps"
+
+msgid "Open in browser"
+msgstr "Ouvrir dans le navigateur"
+
+msgid "Show the video"
+msgstr "Afficher la vidéo"
+
+msgid "Show the map"
+msgstr "Afficher la carte"
+
+msgid "Contacts YouTube"
+msgstr "Contacte YouTube"
+
+msgid "Contacts Google Maps"
+msgstr "Contacte Google Maps"
+
+msgid "This map can't be shown here."
+msgstr "Cette carte ne peut pas être affichée ici."
+
+msgid "Show _videos and maps in emails"
+msgstr "Afficher les _vidéos et les cartes dans les emails"
+
+msgid "YouTube videos and Google Maps maps linked from an email appear under its text."
+msgstr "Les vidéos YouTube et les cartes Google Maps dont un email contient le lien s’affichent sous son texte."
+
+msgid "_Load them when the email opens"
+msgstr "Les _charger à l’ouverture de l’email"
+
+msgid "Otherwise a button loads each one. Loading contacts YouTube or Google, like remote images do."
+msgstr "Sinon, un bouton charge chacune d’elles. Le chargement contacte YouTube ou Google, comme les images distantes."
+
+msgid "Videos and Maps"
+msgstr "Vidéos et cartes"

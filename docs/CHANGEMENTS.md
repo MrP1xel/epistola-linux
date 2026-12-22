@@ -16,6 +16,7 @@ Ce document décrit ce qui a été modifié par rapport au paquet officiel d'Ubu
 - [13. Couleur des dossiers et des boîtes intelligentes](#13-couleur-des-dossiers-et-des-boîtes-intelligentes)
 - [14. Logo de l'expéditeur](#14-logo-de-lexpéditeur)
 - [15. Police d'écriture](#15-police-décriture)
+- [16. Vidéos YouTube et cartes Google Maps](#16-vidéos-youtube-et-cartes-google-maps)
 - [4. Empaquetage](#4-empaquetage)
 - [Fichiers modifiés](#fichiers-modifiés)
 
@@ -352,6 +353,32 @@ Nouveau fichier : `src/client/components/components-font-settings.vala`, classe 
   - **Police** : liste déroulante avec la police du bureau, `FontSettings.SUGGESTED` (marquées « à télécharger » si absentes, téléchargées quand on les choisit) et **Autre police installée…** (`Gtk.FontChooserDialog` limité aux familles) ;
   - **Taille** ;
   - **Télécharger depuis Google Fonts** : champ de saisie et bouton. Le résultat ou l'erreur s'affiche sous le titre.
+
+---
+
+## 16. Vidéos YouTube et cartes Google Maps
+
+**Détection** : nouveau fichier `src/client/components/components-media-links.vala`, espace de noms `Components.MediaLinks`.
+
+- `find()` parcourt le corps de l'email (HTML ou texte) à la recherche d'adresses web, retire la ponctuation finale, et garde les vidéos et cartes sans doublon, 3 au maximum.
+- `classify()` reconnaît :
+  - YouTube : `youtube.com/watch?v=`, `youtu.be/`, `/shorts/`, `/embed/`, `/live/`, `/v/`, sur `youtube.com`, `m.`, `music.` et `youtube-nocookie.com`. L'identifiant doit faire 11 caractères. Le départ `t=` ou `start=` (`90`, `90s`, `1m30s`) est repris. Le lecteur est `https://www.youtube-nocookie.com/embed/<id>?rel=0&start=…` ;
+  - Google Maps : paramètre `q=` ou `query=`, chemins `/maps/place/<lieu>`, `/maps/search/<recherche>` et `/@lat,lng,zoomz`. La carte est `https://maps.google.com/maps?q=…&z=…&output=embed`, que Google redirige vers sa page d'intégration officielle. Les itinéraires `/maps/dir/` sont ignorés ;
+  - les liens courts `maps.app.goo.gl` et `goo.gl/maps`, résolus au moment de l'affichage.
+
+**Affichage** : nouveau fichier `src/client/components/components-media-embed.vala`, classe `Components.MediaEmbed`.
+
+- Un titre (« Vidéo YouTube » ou « Carte Google Maps ») et un lien **Ouvrir dans le navigateur**.
+- Un `WebKit.WebView` à part, pas celui de l'email, avec un contexte web **éphémère** partagé par tous les lecteurs : aucun cookie ni stockage n'est conservé. JavaScript y est activé (le lecteur en a besoin), le stockage local HTML5 désactivé, la lecture ne démarre qu'au clic.
+- Le lecteur est chargé dans un `<iframe>` d'une petite page HTML d'origine `https://localhost/` : YouTube refuse les intégrations sans référent (erreur 153).
+- `decide_policy` : une ouverture de fenêtre, ou un clic qui remplacerait la page, est ignoré et ouvert dans le navigateur.
+- La molette est transmise à la fenêtre défilante de la conversation, sauf avec Ctrl.
+- Taille : vidéo au format 16:9 sur 640 pixels de large au maximum, carte de 320 pixels de haut sur toute la largeur.
+- Liens courts : suivis sans redirection automatique (5 sauts au plus) jusqu'à une adresse Google Maps complète. Sinon, un message indique que la carte ne peut pas être affichée.
+
+**Intégration** : `conversation-message.vala`, `add_media_embeds()`, appelée après le chargement du corps, place les lecteurs sous la vue web de l'email.
+
+**Réglages** : clés GSettings `embed-media` et `embed-media-autoload`, toutes deux activées par défaut. Elles apparaissent dans un groupe **Vidéos et cartes** de la page Préférences. Sans chargement automatique, un bouton **Afficher la vidéo** ou **Afficher la carte** charge chaque lecteur.
 
 ---
 
