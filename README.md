@@ -231,6 +231,10 @@ Dans un email ouvert, la bulle avec les initiales de l'expéditeur est remplacé
   gsettings set org.gnome.Geary load-sender-logos false
   ```
 
+### Liste des emails façon Apple Mail
+
+La liste des conversations reprend la présentation d'Apple Mail : expéditeur toujours en gras, objet en demi-gras, aperçu gris sur 2 lignes, un petit point pour le non-lu, et une ligne sélectionnée en carte arrondie dans la couleur du thème. La pièce jointe n'a pas d'icône dédiée : Geary ne garde pas cette information à moindre coût pour chaque message de la liste.
+
 ### Boîte unifiée « Tous les non lus »
 
 En tête de la section **Boîtes intelligentes**, l'entrée **Tous les non lus** réunit les emails non lus de **tous vos comptes** dans une seule liste. Chaque email y porte une **barre de couleur** et une **étiquette au nom de son compte** ; passez la souris sur l'étiquette pour voir l'adresse. Répondre, archiver ou supprimer agit toujours sur le compte de l'email.

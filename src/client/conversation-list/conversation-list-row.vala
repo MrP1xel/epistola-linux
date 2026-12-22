@@ -233,12 +233,17 @@ internal class ConversationList.Row : Gtk.ListBoxRow {
     }
 
     private void update_flags(Geary.Email? email) {
+        // Local patch (geary-customized): a small filled dot for
+        // unread, like Apple Mail, instead of an envelope icon
         if (conversation.is_unread()) {
             get_style_context().add_class("unread");
-            read_icon.set_from_icon_name("mail-unread-symbolic", Gtk.IconSize.BUTTON);
+            read_icon.set_from_icon_name("media-record-symbolic", Gtk.IconSize.BUTTON);
+            read_icon.set_pixel_size(10);
+            read_icon.tooltip_text = _("Mark as read");
         } else {
             get_style_context().remove_class("unread");
             read_icon.set_from_icon_name("mail-read-symbolic", Gtk.IconSize.BUTTON);
+            read_icon.tooltip_text = _("Mark as unread");
         }
 
         if (conversation.is_important()) {

@@ -20,6 +20,8 @@ Ce document décrit ce qui a été modifié par rapport au paquet officiel d'Ubu
 - [17. Ajout d'un compte Gmail ou Outlook](#17-ajout-dun-compte-gmail-ou-outlook)
 - [18. Nouvel email dans sa propre fenêtre](#18-nouvel-email-dans-sa-propre-fenêtre)
 - [19. Boîte unifiée « Tous les non lus »](#19-boîte-unifiée--tous-les-non-lus-)
+- [20. Correction de la boîte unifiée](#20-correction-de-la-boîte-unifiée)
+- [21. Liste des emails à la Apple Mail](#21-liste-des-emails-à-la-apple-mail)
 - [4. Empaquetage](#4-empaquetage)
 - [Fichiers modifiés](#fichiers-modifiés)
 
@@ -413,6 +415,28 @@ Une entrée fixe **Tous les non lus**, en tête de la section Boîtes intelligen
 - **Le bon compte pour chaque action** : à l'ouverture d'un email, la fenêtre bascule sur le compte de cet email, pour que les réponses partent du bon compte. Les boutons au survol (archiver, corbeille, étoile, Important) agissent sur le dossier du compte de chaque conversation (`group_by_folder()`).
 - **Titre** : « Tous les non lus », sous-titre « Tous les comptes ». Choisir un dossier quitte la boîte unifiée et libère ses recherches (`stop_unified()`).
 - Sa couleur se change d'un clic droit, comme les autres boîtes.
+
+---
+
+## 20. Correction de la boîte unifiée
+
+La boîte « Tous les non lus » (section 19) cherchait `is:unread` sur **tout le compte**, hors Brouillons/Spam/Corbeille. Sur un compte Gmail, cela remonte aussi les libellés que la personne ne regarde jamais : une règle de filtrage peut classer et archiver automatiquement des emails (ici un libellé « no reply », 934 messages non lus), et Gmail recopie le même message, avec le même indicateur non lu, dans « Tous les messages » et « Important ». La boîte de réception, elle, restait bien vide.
+
+`application-main-window.vala`, `show_unified_unread()` : au lieu d'une recherche `is:unread` par compte, un `ConversationMonitor` est ouvert sur la **vraie boîte de réception** de chaque compte (`AccountContext.inbox`), et le filtre **Non lus** déjà existant (section « Liste filtrée », l'icône au-dessus de la liste) s'applique dessus. La personne peut encore choisir un autre filtre (Suivis, Important) ou revenir à Tous une fois dans la boîte unifiée ; `Components.ConversationListFilterBar.set_active_mode()` met l'icône correspondante en surbrillance sans qu'un clic soit nécessaire.
+
+---
+
+## 21. Liste des emails à la Apple Mail
+
+Présentation de la liste des conversations inspirée d'Apple Mail (fichiers `ui/geary.css` et `conversation-list-row.vala`, `conversation-list-row.ui`) :
+
+- **Expéditeur toujours en gras** ; l'objet est toujours en demi-gras ; seul un **petit point** (`media-record-symbolic`, 10px, coloré dans la couleur d'accentuation du thème) distingue un message non lu, au lieu d'un objet en gras conditionnel et d'une icône d'enveloppe.
+- **Aperçu sur 2 lignes**, toujours affiché à la même opacité adoucie (0,65), au lieu d'une ligne qui s'assombrissait seulement si non lu.
+- **Ligne sélectionnée** : un fond plein et arrondi (`border-radius: 10px`, marge de 1px/6px) rempli de la couleur d'accentuation du thème (`@theme_selected_bg_color`), texte en blanc — la « carte » bleue d'Apple Mail, dans la couleur du thème choisi par la personne (testé avec le thème Zorin Green : la carte est verte, pas bleue, ce qui est voulu).
+- Une **ligne de séparation fine** entre les messages (`alpha(currentColor, 0.08)`), au lieu de s'en remettre entièrement au thème système.
+- La colonne des icônes de gauche passe de 36 à 22 pixels, l'étoile (déjà jaune) et le point ne restent visibles que non lu/suivi/survol, comme avant.
+- **Non fait** : l'icône de pièce jointe. Geary ne garde pas, pour chaque message de la liste, une information bon marché « a une pièce jointe » : il faudrait récupérer la structure du message (IMAP BODYSTRUCTURE) pour chaque email de chaque conversation affichée, un changement du moteur bien plus large que cosmétique. Je ne l'ai pas fait ici.
+- Vérifié avec une maquette hors écran, chargeant le CSS réel sur une mise en page équivalente, avant de livrer le paquet.
 
 ---
 

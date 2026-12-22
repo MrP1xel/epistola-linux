@@ -15,6 +15,21 @@ public class Components.ConversationListFilterBar : Gtk.Box {
     /** Emitted when another filter is chosen. */
     public signal void filter_changed(ConversationList.View.FilterMode mode);
 
+    private Gee.Map<ConversationList.View.FilterMode,Gtk.RadioButton> buttons =
+        new Gee.HashMap<ConversationList.View.FilterMode,Gtk.RadioButton>();
+
+    /**
+     * Local patch (geary-customized): sets the active icon without
+     * requiring a click, for example when the unified mailbox
+     * selects the "Unread" filter on its own.
+     */
+    public void set_active_mode(ConversationList.View.FilterMode mode) {
+        Gtk.RadioButton? button = this.buttons.get(mode);
+        if (button != null) {
+            button.active = true;
+        }
+    }
+
 
     public ConversationListFilterBar() {
         Object(orientation: Gtk.Orientation.HORIZONTAL, spacing: 0);
@@ -74,6 +89,7 @@ public class Components.ConversationListFilterBar : Gtk.Box {
             }
         });
         pack_start(button, false, false, 0);
+        this.buttons.set(mode, button);
         return button;
     }
 }

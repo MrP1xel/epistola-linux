@@ -419,6 +419,7 @@ public class Application.MainWindow :
         new Gee.ArrayList<Geary.App.ConversationMonitor>();
     private bool unified_active = false;
     private GLib.Cancellable unified_cancellable = new GLib.Cancellable();
+    private Components.ConversationListFilterBar filter_bar;
     [GtkChild] private unowned Components.PaneBin folder_pane;
     [GtkChild] private unowned Components.PaneHandle folder_pane_handle;
     [GtkChild] private unowned Components.PaneBin conversation_list_pane;
@@ -901,29 +902,21 @@ public class Application.MainWindow :
         }
         yield select_folder(null, true);
 
+        // Local patch (geary-customized): merges each account's real
+        // Inbox, not an is:unread search across every folder. Gmail
+        // accounts in particular keep unread messages in labels the
+        // person never looks at (archived by a filter, "All Mail",
+        // "Important"…), which made the unified view show email that
+        // was never visible as unread anywhere the person checks.
         var cancellable = this.unified_cancellable = new GLib.Cancellable();
         Geary.Folder? first = null;
         foreach (AccountContext context in this.controller.get_account_contexts()) {
-            Geary.Account account = context.account;
-            var folder = new Geary.App.SearchFolder(
-                account, account.local_folder_root
-            );
-            try {
-                var expr_factory = new Util.Email.SearchExpressionFactory(
-                    this.application.config.get_search_strategy(),
-                    account.information
-                );
-                folder.update_query(
-                    account.new_search_query(
-                        expr_factory.parse_query("is:unread"), "is:unread"
-                    )
-                );
-            } catch (GLib.Error err) {
-                handle_error(account.information, err);
+            Geary.Folder? inbox = context.inbox;
+            if (inbox == null) {
                 continue;
             }
             var monitor = new Geary.App.ConversationMonitor(
-                folder,
+                inbox,
                 ConversationList.View.REQUIRED_FIELDS |
                 ConversationListBox.REQUIRED_FIELDS |
                 ConversationEmail.REQUIRED_FOR_CONSTRUCT,
@@ -932,7 +925,7 @@ public class Application.MainWindow :
             this.unified_monitors.add(monitor);
             this.progress_monitor.add(monitor.progress_monitor);
             if (first == null) {
-                first = folder;
+                first = inbox;
             }
         }
         if (first == null) {
@@ -943,6 +936,11 @@ public class Application.MainWindow :
         this.selected_folder = first;
         select_account(first.account);
         this.conversation_list_view.set_monitors(this.unified_monitors, true);
+        // Only the unread conversations are shown, using the same
+        // filter as the icons above the list; the person can still
+        // switch to another one (Starred, Important) or back to All.
+        this.conversation_list_view.set_filter_mode(UNREAD);
+        this.filter_bar.set_active_mode(UNREAD);
         update_headerbar();
         this.conversation_viewer.show_none_selected();
 
@@ -963,6 +961,7 @@ public class Application.MainWindow :
         this.conversation_list_view.set_monitors(
             Gee.Collection.empty<Geary.App.ConversationMonitor>(), false
         );
+        this.conversation_list_view.set_filter_mode(ALL);
     }
 
     /**
@@ -1513,11 +1512,11 @@ public class Application.MainWindow :
         this.conversation_list_view = new ConversationList.View(this.application.config);
         this.conversation_list_view.mark_conversations.connect(on_mark_conversations);
         // Local patch (geary-customized): list filter icons
-        var filter_bar = new Components.ConversationListFilterBar();
-        filter_bar.filter_changed.connect((mode) => {
+        this.filter_bar = new Components.ConversationListFilterBar();
+        this.filter_bar.filter_changed.connect((mode) => {
             this.conversation_list_view.set_filter_mode(mode);
         });
-        this.conversation_list_box.pack_start(filter_bar, false, false, 0);
+        this.conversation_list_box.pack_start(this.filter_bar, false, false, 0);
         this.conversation_list_view.move_conversations_special.connect(
             on_move_conversations_special
         );

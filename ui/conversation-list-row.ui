@@ -23,7 +23,7 @@
                 <property name="visible">True</property>
                 <child>
                   <object class="GtkBox" id="buttons">
-                    <property name="width-request">36</property>
+                    <property name="width-request">22</property>
                     <property name="visible">True</property>
                     <property name="vexpand">True</property>
                     <property name="orientation">vertical</property>
@@ -151,11 +151,12 @@
                       <object class="GtkLabel" id="preview">
                         <property name="visible">True</property>
                         <property name="halign">start</property>
+                        <property name="valign">start</property>
                         <property name="hexpand">True</property>
                         <property name="wrap">True</property>
                         <property name="wrap-mode">word-char</property>
                         <property name="ellipsize">end</property>
-                        <property name="lines">1</property>
+                        <property name="lines">2</property>
                         <property name="xalign">0</property>
                         <style>
                           <class name="preview"/>

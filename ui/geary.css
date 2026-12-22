@@ -43,10 +43,25 @@ revealer components-conversation-actions {
 
 
 /* Conversation List */
+/* Local patch (geary-customized): Apple Mail-like presentation —
+   bold sender, semi-bold subject, a 2-line grey preview always
+   shown, a small blue dot for unread, and a rounded, inset
+   selection "card" instead of a flat full-width highlight. */
+list.conversation-list {
+  background: transparent;
+}
+
 row.conversation-list {
-  padding-top: 0.5em;
-  padding-bottom: 0.5em;
-  padding-right: 0.5em;
+  padding-top: 0.6em;
+  padding-bottom: 0.6em;
+  padding-right: 0.6em;
+  margin: 1px 6px;
+  border-radius: 10px;
+  border-bottom: 1px solid alpha(currentColor, 0.08);
+}
+
+row.conversation-list:last-child {
+  border-bottom: none;
 }
 
 row.conversation-list.drag-n-drop {
@@ -56,37 +71,56 @@ row.conversation-list.drag-n-drop {
 }
 
 row.conversation-list label {
-  margin-bottom: .4em;
+  margin-bottom: .25em;
 }
 
 row.conversation-list .tertiary {
-  opacity: 0.7;
-  font-size: 0.8em;
+  opacity: 0.65;
+  font-size: 0.85em;
+}
+
+row.conversation-list .participants {
+  font-weight: bold;
 }
 
 row.conversation-list .subject {
-  font-size: 0.9em;
+  font-size: 0.92em;
+  font-weight: 600;
+}
+
+row.conversation-list .preview {
+  opacity: 0.65;
 }
 
 row.conversation-list .date {
   margin-left: 1em;
 }
 
-/* Unread styling */
-row.conversation-list.unread .preview {
-  opacity: 1;
+/* Selected row: a flat colour fills the rounded card, and its text
+   switches to white, like Apple Mail's blue highlight. */
+row.conversation-list:selected {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+  box-shadow: none;
 }
 
-row.conversation-list.unread .subject {
-  font-weight: bold;
+row.conversation-list:selected label {
+  color: @theme_selected_fg_color;
 }
 
-row.conversation-list.unread .participants {
-  font-weight: bold;
+row.conversation-list:selected .tertiary,
+row.conversation-list:selected .preview {
+  opacity: 0.85;
 }
 
-row.conversation-list.unread .unread-button {
-  opacity: 1;
+/* Unread styling: a small blue dot, not a bold subject (the subject
+   is always semi-bold; only the dot marks the message unread) */
+row.conversation-list .unread-button image {
+  color: @theme_selected_bg_color;
+}
+
+row.conversation-list:selected .unread-button image {
+  color: @theme_selected_fg_color;
 }
 
 /* Hover buttons */
@@ -95,9 +129,15 @@ row.conversation-list .conversation-ephemeral-button {
   margin: 2px;
   border-radius: 50%;
   border: none;
+  min-width: 22px;
+  min-height: 22px;
 }
 
 row.conversation-list:hover .conversation-ephemeral-button {
+  opacity: 1;
+}
+
+row.conversation-list.unread .unread-button {
   opacity: 1;
 }
 
