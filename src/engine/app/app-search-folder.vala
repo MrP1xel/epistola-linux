@@ -546,6 +546,31 @@ public class Geary.App.SearchFolder :
                     cancellable
                 );
 
+            if (add_ids == null) {
+                // Not appending new email, so remove any not found
+                // in the results. Add to a set first to avoid O(N^2)
+                // lookup complexity.
+                //
+                // Local patch (geary-customized): this used to be
+                // done only when the search found something, so a
+                // search with no results kept showing the results of
+                // the previous search.
+                var hashed_results = new Gee.HashSet<EmailIdentifier>();
+                if (id_results != null) {
+                    hashed_results.add_all(id_results);
+                }
+
+                var existing = ids.map_iterator();
+                while (existing.next()) {
+                    if (!hashed_results.contains(existing.get_key())) {
+                        var entry = existing.get_value();
+                        existing.unset();
+                        entries.remove(entry);
+                        removed.add(entry.id);
+                    }
+                }
+            }
+
             if (id_results != null) {
                 // Fetch email to get the received date for
                 // correct ordering in the search folder
@@ -555,24 +580,6 @@ public class Geary.App.SearchFolder :
                         PROPERTIES,
                         cancellable
                     );
-
-                if (add_ids == null) {
-                    // Not appending new email, so remove any not
-                    // found in the results. Add to a set first to
-                    // avoid O(N^2) lookup complexity.
-                    var hashed_results = new Gee.HashSet<EmailIdentifier>();
-                    hashed_results.add_all(id_results);
-
-                    var existing = ids.map_iterator();
-                    while (existing.next()) {
-                        if (!hashed_results.contains(existing.get_key())) {
-                            var entry = existing.get_value();
-                            existing.unset();
-                            entries.remove(entry);
-                            removed.add(entry.id);
-                        }
-                    }
-                }
 
                 foreach (var email in email_results) {
                     if (!ids.has_key(email.id)) {

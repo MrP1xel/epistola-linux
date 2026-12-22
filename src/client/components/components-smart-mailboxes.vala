@@ -81,7 +81,7 @@ public class Components.SmartMailboxes : Gtk.Box {
         this.list.row_activated.connect((row) => {
             string? query = row.get_data<string>("query");
             if (query != null) {
-                search_requested(query);
+                search_requested(normalize_query(query));
             }
         });
         this.list.get_style_context().add_class("sidebar");
@@ -92,6 +92,20 @@ public class Components.SmartMailboxes : Gtk.Box {
         this.settings.changed[SMART_MAILBOXES_KEY].connect(reload);
         reload();
         show_all();
+    }
+
+    /**
+     * Removes spaces typed after an operator, so that `from: alice`
+     * becomes `from:alice`. With the space, the search bar treats
+     * `from:` and `alice` as two plain words.
+     */
+    internal static string normalize_query(string query) {
+        try {
+            var regex = new GLib.Regex("\\b([A-Za-z_-]+):\\s+(?=\\S)");
+            return regex.replace(query.strip(), -1, 0, "\\1:");
+        } catch (GLib.RegexError err) {
+            return query.strip();
+        }
     }
 
     private void add_defaults_once() {
@@ -260,7 +274,9 @@ public class Components.SmartMailboxes : Gtk.Box {
             if (response == Gtk.ResponseType.OK) {
                 GLib.Variant[] items = load();
                 items += new GLib.Variant(
-                    "(ss)", name_entry.text.strip(), query_entry.text.strip()
+                    "(ss)",
+                    name_entry.text.strip(),
+                    normalize_query(query_entry.text)
                 );
                 save(items);
             }
