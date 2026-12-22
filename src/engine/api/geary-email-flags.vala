@@ -23,6 +23,16 @@ public class Geary.EmailFlags : Geary.NamedFlags {
         return new NamedFlag("FLAGGED");
     } }
 
+    /**
+     * Local patch (geary-customized): the "Important" tag.
+     *
+     * Stored on the server as the IMAP keyword `$label1`, which
+     * Thunderbird also uses for its "Important" tag.
+     */
+    public static NamedFlag IMPORTANT { owned get {
+        return new NamedFlag("IMPORTANT");
+    } }
+
     public static NamedFlag LOAD_REMOTE_IMAGES { owned get {
         return new NamedFlag("LOADREMOTEIMAGES");
     } }
@@ -64,6 +74,10 @@ public class Geary.EmailFlags : Geary.NamedFlags {
 
     public inline bool is_flagged() {
         return contains(FLAGGED);
+    }
+
+    public inline bool is_important() {
+        return contains(IMPORTANT);
     }
 
     public inline bool load_remote_images() {

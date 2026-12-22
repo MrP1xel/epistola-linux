@@ -19,6 +19,9 @@ public class Geary.Imap.EmailFlags : Geary.EmailFlags {
         if (flags.contains(MessageFlag.LOAD_REMOTE_IMAGES))
             add(LOAD_REMOTE_IMAGES);
 
+        if (flags.contains(MessageFlag.IMPORTANT))
+            add(IMPORTANT);
+
         if (flags.contains(MessageFlag.DRAFT))
             add(DRAFT);
 
@@ -67,6 +70,9 @@ public class Geary.Imap.EmailFlags : Geary.EmailFlags {
             if (flag.equal_to(LOAD_REMOTE_IMAGES))
                 message_flags.add(MessageFlag.LOAD_REMOTE_IMAGES);
 
+            if (flag.equal_to(IMPORTANT))
+                message_flags.add(MessageFlag.IMPORTANT);
+
             if (flag.equal_to(DRAFT))
                 message_flags.add(MessageFlag.DRAFT);
 
@@ -87,6 +93,9 @@ public class Geary.Imap.EmailFlags : Geary.EmailFlags {
 
             if (flag.equal_to(LOAD_REMOTE_IMAGES))
                 message_flags.remove(MessageFlag.LOAD_REMOTE_IMAGES);
+
+            if (flag.equal_to(IMPORTANT))
+                message_flags.remove(MessageFlag.IMPORTANT);
 
             if (flag.equal_to(DRAFT))
                 message_flags.remove(MessageFlag.DRAFT);

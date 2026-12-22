@@ -525,6 +525,10 @@ internal class Application.Controller :
         } else if (flag.equal_to(Geary.EmailFlags.FLAGGED)) {
             selecting = selecting.filter(c => prefer_adding ^ c.is_flagged());
             flags.add(Geary.EmailFlags.FLAGGED);
+        } else if (flag.equal_to(Geary.EmailFlags.IMPORTANT)) {
+            // Local patch (geary-customized): "Important" tag
+            selecting = selecting.filter(c => prefer_adding ^ c.is_important());
+            flags.add(Geary.EmailFlags.IMPORTANT);
         } else {
             throw new Geary.EngineError.UNSUPPORTED(
                 "Marking as %s is not supported", flag.to_string()

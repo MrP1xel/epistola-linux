@@ -71,6 +71,15 @@ public class Geary.Imap.MessageFlag : Geary.Imap.Flag {
         return _allows_new;
     } }
 
+    // Local patch (geary-customized): Thunderbird's "Important" tag
+    private static MessageFlag? _important = null;
+    public static MessageFlag IMPORTANT { get {
+        if (_important == null)
+            _important = new MessageFlag("$label1");
+
+        return _important;
+    } }
+
     private static MessageFlag? _load_remote_images = null;
     public static MessageFlag LOAD_REMOTE_IMAGES { get {
         if (_load_remote_images == null)
@@ -96,6 +105,7 @@ public class Geary.Imap.MessageFlag : Geary.Imap.Flag {
         to_init = SEEN;
         to_init = ALLOWS_NEW;
         to_init = LOAD_REMOTE_IMAGES;
+        to_init = IMPORTANT;
     }
 
     // Converts a list of email flags to add and remove to a list of message
@@ -113,6 +123,8 @@ public class Geary.Imap.MessageFlag : Geary.Imap.Flag {
                 msg_flags_add.add(MessageFlag.FLAGGED);
             if (email_flags_add.contains(Geary.EmailFlags.LOAD_REMOTE_IMAGES))
                 msg_flags_add.add(MessageFlag.LOAD_REMOTE_IMAGES);
+            if (email_flags_add.contains(Geary.EmailFlags.IMPORTANT))
+                msg_flags_add.add(MessageFlag.IMPORTANT);
             if (email_flags_add.contains(Geary.EmailFlags.DRAFT))
                 msg_flags_add.add(MessageFlag.DRAFT);
             if (email_flags_add.contains(Geary.EmailFlags.DELETED))
@@ -126,6 +138,8 @@ public class Geary.Imap.MessageFlag : Geary.Imap.Flag {
                 msg_flags_remove.add(MessageFlag.FLAGGED);
             if (email_flags_remove.contains(Geary.EmailFlags.LOAD_REMOTE_IMAGES))
                 msg_flags_remove.add(MessageFlag.LOAD_REMOTE_IMAGES);
+            if (email_flags_remove.contains(Geary.EmailFlags.IMPORTANT))
+                msg_flags_remove.add(MessageFlag.IMPORTANT);
             if (email_flags_remove.contains(Geary.EmailFlags.DRAFT))
                 msg_flags_remove.add(MessageFlag.DRAFT);
             if (email_flags_remove.contains(Geary.EmailFlags.DELETED))

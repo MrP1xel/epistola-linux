@@ -202,6 +202,35 @@ Sous l'expéditeur et les destinataires d'un email ouvert, cliquez sur **Détail
 
 ---
 
+### Tag « Important » et filtre de la liste
+
+- **Marquer un email comme important** : survolez-le dans la liste et cliquez sur le **!**, sous l'étoile, ou faites un clic droit → **Marquer comme important**. Le **!** reste affiché en rouge sur les emails importants.
+- Le tag est enregistré **sur le serveur**, avec le mot-clé IMAP `$label1`. C'est celui du tag « Important » de Thunderbird : il est donc partagé avec Thunderbird et avec vos autres ordinateurs.
+- **Filtrer la liste** : le bouton en forme d'entonnoir, en haut de la liste des emails, propose **Toutes les conversations**, **Non lus**, **Marqués d'une étoile** et **Importants**. Le bouton reste coloré tant qu'un filtre est actif. L'email ouvert reste visible même s'il ne correspond plus au filtre, par exemple quand il vient d'être lu.
+- Dans la recherche et les boîtes intelligentes, `is:important` trouve les emails importants.
+
+### Étoile jaune
+
+L'étoile des emails suivis s'affiche en jaune, dans la liste et dans l'email ouvert.
+
+### Couleur des dossiers et des boîtes intelligentes
+
+Les icônes des dossiers et des boîtes intelligentes sont bleues par défaut. Pour en changer : **clic droit** sur le dossier ou la boîte → **Couleur…**. Le bouton **Par défaut** remet le bleu. L'icône du dossier sélectionné garde la couleur du thème, pour rester lisible sur le fond de sélection.
+
+### Logo de l'expéditeur
+
+Dans un email ouvert, la bulle avec les initiales de l'expéditeur est remplacée par le **logo de son entreprise** quand Geary en trouve un. Sinon, la bulle reste.
+
+- Le logo n'est affiché que si l'email est **authentifié** pour le domaine de l'expéditeur (DMARC ou DKIM valide, d'après l'en-tête `Authentication-Results` ajouté par votre serveur). Un email usurpé ne peut donc pas emprunter le logo d'une banque.
+- Les adresses personnelles (Gmail, Outlook, Orange, Free…) gardent leurs initiales : le logo du fournisseur ne dirait rien de l'expéditeur.
+- Une photo de contact, si vous en avez une, reste prioritaire.
+- **Vie privée** : pour trouver le logo, Geary contacte **le domaine de l'expéditeur lui-même**, jamais un service tiers. Il lit d'abord le logo BIMI officiel publié dans le DNS, puis l'icône du site web. Le résultat est gardé en cache dans `~/.cache/geary/sender-logos`, et chaque domaine est contacté au plus une fois par semaine. Le domaine voit donc votre adresse IP une fois, mais pas quel email vous avez ouvert.
+- Pour désactiver les logos :
+
+  ```bash
+  gsettings set org.gnome.Geary load-sender-logos false
+  ```
+
 ## Les emails s'affichent vides
 
 **Symptôme** : la liste des emails s'affiche, mais la zone de lecture reste blanche quand on clique sur un email. Le processus `WebKitWebProcess` tourne à 100 % du processeur.

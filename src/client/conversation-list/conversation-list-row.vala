@@ -28,6 +28,10 @@ internal class ConversationList.Row : Gtk.ListBoxRow {
 
     [GtkChild] unowned Gtk.Image read_icon;
     [GtkChild] unowned Gtk.Image flagged_icon;
+    [GtkChild] unowned Gtk.Box buttons;
+
+    // Local patch (geary-customized): "Important" tag
+    private Gtk.Button important_button;
 
     [GtkChild] unowned Gtk.Box container;
     [GtkChild] unowned Gtk.Stack stack;
@@ -62,6 +66,7 @@ internal class ConversationList.Row : Gtk.ListBoxRow {
         }
 
         add_hover_actions();
+        add_important_button();
         update();
     }
 
@@ -76,6 +81,19 @@ internal class ConversationList.Row : Gtk.ListBoxRow {
         button.get_style_context().add_class("conversation-ephemeral-button");
         button.show();
         return button;
+    }
+
+    private void add_important_button() {
+        this.important_button = new_hover_button(
+            "mail-mark-important-symbolic",
+            // Translators: Tooltip for a button in the conversation list
+            _("Mark as important")
+        );
+        this.important_button.get_style_context().add_class("important-button");
+        this.important_button.clicked.connect(() => {
+            toggle_flag(this, Geary.EmailFlags.IMPORTANT);
+        });
+        this.buttons.pack_start(this.important_button, false, true, 0);
     }
 
     private void add_hover_actions() {
@@ -189,6 +207,18 @@ internal class ConversationList.Row : Gtk.ListBoxRow {
             get_style_context().remove_class("unread");
             read_icon.set_from_icon_name("mail-read-symbolic", Gtk.IconSize.BUTTON);
         }
+
+        if (conversation.is_important()) {
+            get_style_context().add_class("important");
+            // Translators: Tooltip for a button in the conversation list
+            this.important_button.tooltip_text = _("Remove the Important tag");
+        } else {
+            get_style_context().remove_class("important");
+            this.important_button.tooltip_text = _("Mark as important");
+        }
+
+        // Re-run the list's filter for this row
+        this.changed();
 
         if (conversation.is_flagged()) {
             get_style_context().add_class("starred");

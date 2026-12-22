@@ -132,6 +132,11 @@ public class Geary.App.Conversation : BaseObject {
         return has_flag(Geary.EmailFlags.FLAGGED);
     }
 
+    /** Local patch (geary-customized): any message tagged Important. */
+    public bool is_important() {
+        return has_flag(Geary.EmailFlags.IMPORTANT);
+    }
+
     /**
      * Determines if the conversation contains un-deleted email messages.
      */

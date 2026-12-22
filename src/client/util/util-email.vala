@@ -772,6 +772,12 @@ public class Util.Email.SearchExpressionFactory : Geary.BaseObject {
             this.new_boolean_starred_operator
         );
         this.boolean_operators.set("is:starred", is_starred);
+
+        // Local patch (geary-customized): "Important" tag
+        FactoryContext is_important = new FactoryContext(
+            this.new_boolean_important_operator
+        );
+        this.boolean_operators.set("is:important", is_important);
         this.boolean_operators.set(
             OPERATOR_TEMPLATE.printf(
                 bool_is_name, bool_is_starred_value
@@ -890,6 +896,16 @@ public class Util.Email.SearchExpressionFactory : Geary.BaseObject {
         if (!is_quoted) {
             op = new Geary.SearchQuery.EmailFlagTerm(Geary.EmailFlags.UNREAD);
             op.is_negated = true;
+        }
+        return op;
+    }
+
+    private Geary.SearchQuery.Term? new_boolean_important_operator(
+        string value, bool is_quoted
+    ) {
+        Geary.SearchQuery.Term? op = null;
+        if (!is_quoted) {
+            op = new Geary.SearchQuery.EmailFlagTerm(Geary.EmailFlags.IMPORTANT);
         }
         return op;
     }

@@ -33,6 +33,18 @@
         <description>Saved searches shown below the folder list, as (name, search query) pairs.</description>
     </key>
 
+    <key name="load-sender-logos" type="b">
+        <default>true</default>
+        <summary>Load sender logos</summary>
+        <description>Show the company logo of authenticated senders in place of their initials. Logos are downloaded from the sender's own domain and cached.</description>
+    </key>
+
+    <key name="folder-colors" type="a{ss}">
+        <default>{}</default>
+        <summary>Folder colors</summary>
+        <description>Colors of folder and smart mailbox icons, keyed by folder or smart mailbox. Others use the default blue.</description>
+    </key>
+
     <key name="smart-mailboxes-initialized" type="b">
         <default>false</default>
         <summary>Smart mailboxes initialized</summary>

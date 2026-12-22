@@ -22,6 +22,9 @@ public class Application.MainWindow :
     public const string ACTION_MARK_AS_STARRED = "mark-conversation-starred";
     public const string ACTION_MARK_AS_UNREAD = "mark-conversation-unread";
     public const string ACTION_MARK_AS_UNSTARRED = "mark-conversation-unstarred";
+    // Local patch (geary-customized): "Important" tag
+    public const string ACTION_MARK_AS_IMPORTANT = "mark-conversation-important";
+    public const string ACTION_MARK_AS_UNIMPORTANT = "mark-conversation-unimportant";
     public const string ACTION_REPLY_ALL_CONVERSATION = "reply-all-conversation";
     public const string ACTION_REPLY_CONVERSATION = "reply-conversation";
     public const string ACTION_SEARCH = "search";
@@ -62,6 +65,8 @@ public class Application.MainWindow :
         { ACTION_MARK_AS_UNREAD, on_mark_as_unread },
         { ACTION_MARK_AS_STARRED, on_mark_as_starred },
         { ACTION_MARK_AS_UNSTARRED, on_mark_as_unstarred },
+        { ACTION_MARK_AS_IMPORTANT, on_mark_as_important },
+        { ACTION_MARK_AS_UNIMPORTANT, on_mark_as_unimportant },
         { ACTION_TOGGLE_JUNK, on_mark_as_junk_toggle },
         // Message viewer
         { ACTION_ZOOM, on_zoom, "s" },
@@ -1395,6 +1400,10 @@ public class Application.MainWindow :
 
         this.conversation_list_view = new ConversationList.View(this.application.config);
         this.conversation_list_view.mark_conversations.connect(on_mark_conversations);
+        // Local patch (geary-customized): list filter
+        this.conversation_list_headerbar.filter_changed.connect((mode) => {
+            this.conversation_list_view.set_filter_mode(mode);
+        });
         this.conversation_list_view.move_conversations_special.connect(
             on_move_conversations_special
         );
@@ -2539,6 +2548,8 @@ public class Application.MainWindow :
         bool read_selected = false;
         bool starred_selected = false;
         bool unstarred_selected = false;
+        bool important_selected = false;
+        bool unimportant_selected = false;
         foreach (Geary.App.Conversation conversation in
                  this.conversation_list_view.selected) {
             if (conversation.is_unread())
@@ -2559,11 +2570,19 @@ public class Application.MainWindow :
             } else {
                 unstarred_selected = true;
             }
+
+            if (conversation.is_important()) {
+                important_selected = true;
+            } else {
+                unimportant_selected = true;
+            }
         }
         get_window_action(ACTION_MARK_AS_READ).set_enabled(unread_selected);
         get_window_action(ACTION_MARK_AS_UNREAD).set_enabled(read_selected);
         get_window_action(ACTION_MARK_AS_STARRED).set_enabled(unstarred_selected);
         get_window_action(ACTION_MARK_AS_UNSTARRED).set_enabled(starred_selected);
+        get_window_action(ACTION_MARK_AS_IMPORTANT).set_enabled(unimportant_selected);
+        get_window_action(ACTION_MARK_AS_UNIMPORTANT).set_enabled(important_selected);
 
         // If we're in Drafts/Outbox, we also shouldn't set a message as junk
         bool in_junk_folder = (selected_folder.used_as == JUNK);
@@ -2672,6 +2691,34 @@ public class Application.MainWindow :
             );
         }
         this.conversation_list_view.selection_mode_enabled = false;
+    }
+
+    private void mark_selected_important(bool important) {
+        Geary.Folder? location = this.selected_folder;
+        if (location != null) {
+            this.controller.mark_conversations.begin(
+                location,
+                this.conversation_list_view.selected,
+                Geary.EmailFlags.IMPORTANT,
+                important,
+                (obj, res) => {
+                    try {
+                        this.controller.mark_conversations.end(res);
+                    } catch (GLib.Error err) {
+                        handle_error(location.account.information, err);
+                    }
+                }
+            );
+        }
+        this.conversation_list_view.selection_mode_enabled = false;
+    }
+
+    private void on_mark_as_important() {
+        mark_selected_important(true);
+    }
+
+    private void on_mark_as_unimportant() {
+        mark_selected_important(false);
     }
 
     private void on_mark_as_junk_toggle() {

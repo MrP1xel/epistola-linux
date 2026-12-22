@@ -161,6 +161,25 @@ public class Sidebar.Tree : Gtk.TreeView {
             return;
         }
         renderer.visible = !(wrapper.entry is Sidebar.Header);
+
+        // Local patch (geary-customized): coloured folder icons. The
+        // selected row keeps the theme's colour, which stays readable
+        // on the selection background.
+        var folder_entry = wrapper.entry as FolderList.AbstractFolderEntry;
+        if (folder_entry != null && !get_selection().iter_is_selected(iter)) {
+            string? icon_name = folder_entry.get_sidebar_icon();
+            if (icon_name != null) {
+                Gdk.Pixbuf? pixbuf =
+                    Components.FolderColors.get_default().get_icon(
+                        icon_name,
+                        Components.FolderColors.folder_key(folder_entry.folder),
+                        ICON_SIZE
+                    );
+                if (pixbuf != null) {
+                    ((Gtk.CellRendererPixbuf) renderer).pixbuf = pixbuf;
+                }
+            }
+        }
     }
 
     public void counter_renderer_function(Gtk.CellLayout layout, Gtk.CellRenderer renderer, Gtk.TreeModel model, Gtk.TreeIter iter) {

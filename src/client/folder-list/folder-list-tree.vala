@@ -41,10 +41,18 @@ public class FolderList.Tree : Sidebar.Tree, Geary.BaseInterface {
         assert(binding_set != null);
         Gtk.BindingEntry.remove(binding_set, Gdk.Key.N, Gdk.ModifierType.CONTROL_MASK);
 
+        // Local patch (geary-customized): redraw when a colour changes
+        Components.FolderColors.get_default().changed.connect(on_colors_changed);
+
         this.visible = true;
     }
 
+    private void on_colors_changed() {
+        queue_draw();
+    }
+
     ~Tree() {
+        Components.FolderColors.get_default().changed.disconnect(on_colors_changed);
         base_unref();
     }
 

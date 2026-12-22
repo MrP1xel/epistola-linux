@@ -22,6 +22,7 @@ icon_files = files(
   'mail-sent-symbolic-rtl.svg',
   'tag-symbolic.svg',
   'tag-symbolic-rtl.svg',
+  'geary-funnel-symbolic.svg',
 )
 
 colour_app_icon_dirs = [

@@ -163,10 +163,26 @@ public class Components.SmartMailboxes : Gtk.Box {
         box.margin_top = 2;
         box.margin_bottom = 2;
 
-        var icon = new Gtk.Image.from_icon_name(
-            "folder-saved-search-symbolic", Gtk.IconSize.MENU
-        );
+        var icon = new Gtk.Image();
+        update_row_icon(icon, name);
+        var colors = FolderColors.get_default();
+        ulong handler = colors.changed.connect(() => {
+            update_row_icon(icon, name);
+        });
+        icon.destroy.connect(() => { colors.disconnect(handler); });
         box.pack_start(icon, false, false, 0);
+
+        // Right-click: choose the colour
+        var press = new Gtk.GestureMultiPress(row);
+        press.button = Gdk.BUTTON_SECONDARY;
+        press.pressed.connect(() => {
+            var menu = colors.new_menu(
+                this, FolderColors.smart_mailbox_key(name), name
+            );
+            menu.attach_to_widget(row, null);
+            menu.popup_at_pointer(null);
+        });
+        row.set_data<Gtk.GestureMultiPress>("press-gesture", press);
 
         var label = new Gtk.Label(name);
         label.xalign = 0;
@@ -186,6 +202,21 @@ public class Components.SmartMailboxes : Gtk.Box {
 
         row.add(box);
         return row;
+    }
+
+    private void update_row_icon(Gtk.Image icon, string name) {
+        Gdk.Pixbuf? pixbuf = FolderColors.get_default().get_icon(
+            "folder-saved-search-symbolic",
+            FolderColors.smart_mailbox_key(name),
+            16
+        );
+        if (pixbuf != null) {
+            icon.set_from_pixbuf(pixbuf);
+        } else {
+            icon.set_from_icon_name(
+                "folder-saved-search-symbolic", Gtk.IconSize.MENU
+            );
+        }
     }
 
     private void remove_at(int index) {

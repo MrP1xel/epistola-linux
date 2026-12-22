@@ -568,3 +568,17 @@ dialog.geary-upgrade label {
 .geary-header-details > title {
   opacity: 0.7;
 }
+
+/* Local patch (geary-customized): yellow star */
+row.conversation-list.starred .flagged-button image,
+.geary-starred-button image {
+  color: #f5c211;
+}
+
+/* Local patch (geary-customized): "Important" tag */
+row.conversation-list.important .important-button {
+  opacity: 1;
+}
+row.conversation-list.important .important-button image {
+  color: #e01b24;
+}

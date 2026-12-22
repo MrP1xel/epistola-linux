@@ -4418,3 +4418,30 @@ msgstr "En-tête complet"
 
 msgid "Header details"
 msgstr "Détails de l’en-tête"
+
+msgid "Mark as _Important"
+msgstr "Marquer comme _important"
+
+msgid "Remove the _Important tag"
+msgstr "Retirer le tag _Important"
+
+msgid "Mark as important"
+msgstr "Marquer comme important"
+
+msgid "Remove the Important tag"
+msgstr "Retirer le tag Important"
+
+msgid "Filter conversations"
+msgstr "Filtrer les conversations"
+
+msgid "All conversations"
+msgstr "Toutes les conversations"
+
+msgid "Unread"
+msgstr "Non lus"
+
+msgid "_Color…"
+msgstr "_Couleur…"
+
+msgid "_Default"
+msgstr "Par _défaut"

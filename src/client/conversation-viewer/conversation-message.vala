@@ -372,6 +372,9 @@ public class ConversationMessage : Gtk.Grid, Geary.BaseInterface {
     // Local patch (geary-customized): expandable header details
     private Gtk.Expander? header_details = null;
 
+    // Local patch (geary-customized): company logo of the sender
+    private GLib.LoadableIcon? sender_logo = null;
+
     private Gtk.Widget? body_placeholder = null;
 
     private string empty_from_label;
@@ -853,6 +856,12 @@ public class ConversationMessage : Gtk.Grid, Geary.BaseInterface {
                                                        this.avatar,
                                                        "loadable-icon",
                                                        BindingFlags.SYNC_CREATE);
+                    // Local patch (geary-customized): keep the logo
+                    // when the contact has no picture of its own
+                    if (this.primary_contact.avatar == null &&
+                        this.sender_logo != null) {
+                        this.avatar.loadable_icon = this.sender_logo;
+                    }
                 }
             }
 
@@ -910,6 +919,7 @@ public class ConversationMessage : Gtk.Grid, Geary.BaseInterface {
         show_placeholder_pane(null);
         update_unsubscribe_info_bar(message);
         add_header_details(message);
+        update_sender_logo(message);
 
         string? body_text = null;
         try {
@@ -1100,6 +1110,35 @@ public class ConversationMessage : Gtk.Grid, Geary.BaseInterface {
         this.header_details.add(grid);
         this.header_details.show_all();
         parent.attach(this.header_details, 0, 1);
+    }
+
+    private void update_sender_logo(Geary.RFC822.Message message) {
+        if (this.sender_logo != null ||
+            this.primary_originator == null ||
+            !this.config.settings.get_boolean("load-sender-logos")) {
+            return;
+        }
+        string domain = this.primary_originator.domain;
+        string? results = message.get_header().get_header(
+            "Authentication-Results"
+        );
+        if (!Components.SenderLogos.is_authenticated(results, domain)) {
+            return;
+        }
+        Components.SenderLogos.get_default().lookup.begin(
+            domain, null,
+            (obj, res) => {
+                GLib.LoadableIcon? logo =
+                    Components.SenderLogos.get_default().lookup.end(res);
+                if (logo != null) {
+                    this.sender_logo = logo;
+                    if (this.primary_contact == null ||
+                        this.primary_contact.avatar == null) {
+                        this.avatar.loadable_icon = logo;
+                    }
+                }
+            }
+        );
     }
 
     private void update_unsubscribe_info_bar(Geary.RFC822.Message message) {

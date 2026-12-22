@@ -72,6 +72,9 @@
             <property name="icon_name">starred-symbolic</property>
           </object>
         </child>
+        <style>
+          <class name="geary-starred-button"/>
+        </style>
       </object>
       <packing>
         <property name="left_attach">2</property>

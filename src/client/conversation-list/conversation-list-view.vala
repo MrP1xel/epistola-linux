@@ -137,6 +137,8 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
      * Set the conversation monitor which the listview is displaying
      */
     public void set_monitor(Geary.App.ConversationMonitor? monitor) {
+        this.filter_loaded_count = 0;
+        this.filter_loading = false;
         if (this.model != null) {
             this.model.conversations_loaded.disconnect(on_conversations_loaded);
             this.model.conversations_removed.disconnect(on_conversations_removed);
@@ -270,6 +272,23 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
                 _("_Star"),
                 Action.Window.prefix(
                     Application.MainWindow.ACTION_MARK_AS_STARRED
+                )
+            );
+        }
+
+        // Local patch (geary-customized): "Important" tag
+        if (row.conversation.is_important()) {
+            context_menu_model.append(
+                _("Remove the _Important tag"),
+                Action.Window.prefix(
+                    Application.MainWindow.ACTION_MARK_AS_UNIMPORTANT
+                )
+            );
+        } else {
+            context_menu_model.append(
+                _("Mark as _Important"),
+                Action.Window.prefix(
+                    Application.MainWindow.ACTION_MARK_AS_IMPORTANT
                 )
             );
         }
@@ -560,7 +579,87 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
         return row != null || !asc ? row : get_next_conversation(false);
     }
 
+    // ---------------------------------------------------------------
+    //  Local patch (geary-customized): filter the list (unread,
+    //  starred, important)
+    // ---------------------------------------------------------------
+
+    public enum FilterMode {
+        ALL, UNREAD, STARRED, IMPORTANT;
+    }
+
+    /** Smallest number of rows to show before loading more. */
+    private const int FILTER_MIN_VISIBLE = 25;
+    /** Stop loading more conversations past this number. */
+    private const uint FILTER_MAX_LOADED = 2000;
+
+    private FilterMode filter_mode = FilterMode.ALL;
+    private uint filter_loaded_count = 0;
+    private bool filter_loading = false;
+
+    public void set_filter_mode(FilterMode mode) {
+        this.filter_mode = mode;
+        this.filter_loaded_count = 0;
+        this.filter_loading = false;
+        if (mode == FilterMode.ALL) {
+            this.list.set_filter_func(null);
+        } else {
+            this.list.set_filter_func(filter_func);
+        }
+        this.list.invalidate_filter();
+        maybe_load_more_filtered();
+    }
+
+    private bool filter_func(Gtk.ListBoxRow widget) {
+        var row = widget as Row;
+        if (row == null) {
+            return true;
+        }
+        // Keep the open conversation visible, for example while an
+        // email is being read with the "Unread" filter on.
+        if (row.is_selected()) {
+            return true;
+        }
+        switch (this.filter_mode) {
+        case FilterMode.UNREAD:
+            return row.conversation.is_unread();
+        case FilterMode.STARRED:
+            return row.conversation.is_flagged();
+        case FilterMode.IMPORTANT:
+            return row.conversation.is_important();
+        default:
+            return true;
+        }
+    }
+
+    /**
+     * Loads more conversations while the filter leaves too few rows
+     * on screen, since scrolling can't trigger it then.
+     */
+    private void maybe_load_more_filtered() {
+        if (this.filter_mode == FilterMode.ALL || this.model == null) {
+            return;
+        }
+        uint loaded = this.model.get_n_items();
+        if (this.filter_loading && loaded == this.filter_loaded_count) {
+            // The last request brought nothing new: all loaded
+            return;
+        }
+        int visible = 0;
+        foreach (var child in this.list.get_children()) {
+            if (child.get_child_visible()) {
+                visible++;
+            }
+        }
+        if (visible < FILTER_MIN_VISIBLE && loaded < FILTER_MAX_LOADED) {
+            this.filter_loaded_count = loaded;
+            this.filter_loading = true;
+            load_more(LOAD_MORE_COUNT);
+        }
+    }
+
     private void on_conversations_loaded() {
+        maybe_load_more_filtered();
         if (this.config.autoselect &&
             !this.should_inhibit_autoactivate &&
             this.list.get_selected_rows().length() == 0) {
@@ -698,6 +797,10 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
     }
 
     private void on_selected_rows_changed() {
+        if (this.filter_mode != FilterMode.ALL) {
+            // Hide a row that no longer matches once it is unselected
+            this.list.invalidate_filter();
+        }
         var selected = get_selected_conversations();
 
         if (!selection_changed(selected)) {

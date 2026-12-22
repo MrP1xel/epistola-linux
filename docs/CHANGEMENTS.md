@@ -11,6 +11,10 @@ Ce document décrit ce qui a été modifié par rapport au paquet officiel d'Ubu
 - [8. Traductions](#8-traductions)
 - [9. Recherche : résultats corrects et mis à jour en temps réel](#9-recherche--résultats-corrects-et-mis-à-jour-en-temps-réel)
 - [10. Détails de l'en-tête](#10-détails-de-len-tête)
+- [11. Étoile jaune](#11-étoile-jaune)
+- [12. Tag « Important » et filtre de la liste](#12-tag--important--et-filtre-de-la-liste)
+- [13. Couleur des dossiers et des boîtes intelligentes](#13-couleur-des-dossiers-et-des-boîtes-intelligentes)
+- [14. Logo de l'expéditeur](#14-logo-de-lexpéditeur)
 - [4. Empaquetage](#4-empaquetage)
 - [Fichiers modifiés](#fichiers-modifiés)
 
@@ -263,6 +267,73 @@ Fichier : `src/client/conversation-viewer/conversation-message.vala`.
 - Le dépliant contient une grille de champs sélectionnables (copiables) : date complète (`%c`, heure locale), `Return-Path`, `Message-ID`, `X-Mailer` ou `User-Agent`, et le résumé de l'authentification. Un champ absent n'est pas affiché.
 - `summarise_authentication()` lit l'en-tête `Authentication-Results` et en extrait le premier résultat de chaque méthode (`spf=`, `dkim=`, `dmarc=`, `arc=`). Exemple : `DKIM : pass · SPF : pass · DMARC : pass`.
 - Un second dépliant, **En-tête complet**, affiche l'en-tête brut (`RFC822.Message.get_header()`) en police à chasse fixe, dans une zone défilante de 300 px au maximum, avec un bouton **Copier**.
+
+---
+
+## 11. Étoile jaune
+
+- `ui/geary.css` : l'étoile des lignes marquées (`row.conversation-list.starred .flagged-button`) et celle de l'email ouvert sont dessinées en `#f5c211`, le jaune de la palette GNOME.
+- `ui/conversation-email.ui` : classe CSS `geary-starred-button` ajoutée au bouton « Retirer l'étoile » de l'email ouvert, pour pouvoir le colorer.
+
+---
+
+## 12. Tag « Important » et filtre de la liste
+
+**Le drapeau.** Geary ne connaissait que quelques drapeaux (non lu, étoile, brouillon…).
+
+- `src/engine/api/geary-email-flags.vala` : nouveau drapeau `EmailFlags.IMPORTANT` et `is_important()`.
+- `src/engine/imap/message/imap-message-flag.vala` et `src/engine/imap/api/imap-email-flags.vala` : il correspond au mot-clé IMAP `$label1`, dans les deux sens (lecture des drapeaux du serveur, envoi des modifications). C'est le mot-clé du tag « Important » de Thunderbird, pour que les deux logiciels se comprennent.
+- `src/engine/app/app-conversation.vala` : `Conversation.is_important()`.
+- `src/client/util/util-email.vala` : opérateur de recherche `is:important`.
+- `src/client/application/application-controller.vala` : `mark_conversations()` accepte le nouveau drapeau.
+
+**L'interface.**
+
+- `application-main-window.vala` : actions `mark-conversation-important` et `mark-conversation-unimportant`, activées selon la sélection comme pour l'étoile.
+- `conversation-list-view.vala` : entrée « Marquer comme important » ou « Retirer le tag Important » dans le menu contextuel.
+- `conversation-list-row.vala` : bouton **!** (`mail-mark-important-symbolic`) sous l'étoile, dans la colonne de gauche. Il apparaît au survol, et reste visible en rouge (`#e01b24`) sur les lignes importantes (classe `important`).
+
+**Le filtre.**
+
+- `components-headerbar-conversation-list.vala` : bouton entonnoir (`icons/geary-funnel-symbolic.svg`, Adwaita n'en a pas) avec un menu de quatre choix. Il prend le style `suggested-action` quand un filtre est actif, et émet `filter_changed`.
+- `conversation-list-view.vala` : `set_filter_mode()` pose une fonction de filtre sur la `Gtk.ListBox`.
+  - La ligne sélectionnée passe toujours le filtre, pour ne pas disparaître pendant la lecture. Le filtre est réévalué quand la sélection change.
+  - Chaque ligne appelle `changed()` quand ses drapeaux changent, pour être réévaluée aussitôt.
+  - Geary charge les conversations au fil du défilement. Quand le filtre laisse moins de 25 lignes visibles, `maybe_load_more_filtered()` demande les conversations suivantes, jusqu'à 2000, et s'arrête quand plus rien n'arrive.
+
+---
+
+## 13. Couleur des dossiers et des boîtes intelligentes
+
+- Nouveau fichier `src/client/components/components-folder-colors.vala`, classe `Components.FolderColors`, partagée par toute l'application.
+  - Les couleurs sont enregistrées dans la clé GSettings `folder-colors` (`a{ss}`), par dossier (`folder:<compte>:<chemin>`) et par boîte intelligente (`smart:<nom>`). Le bleu par défaut, `#3584e4`, n'est pas enregistré.
+  - `get_icon()` dessine l'icône symbolique dans la couleur voulue (`Gtk.IconInfo.load_symbolic`), avec un cache.
+  - `choose()` ouvre un `Gtk.ColorChooserDialog`, avec un bouton **Par défaut**.
+- `src/client/sidebar/sidebar-tree.vala` : la fonction de rendu des icônes remplace l'icône d'un dossier par sa version colorée, sauf sur la ligne sélectionnée.
+- `folder-list-abstract-folder-entry.vala` : les dossiers implémentent `Sidebar.Contextable`, pour le menu contextuel **Couleur…**.
+- `folder-list-tree.vala` : la liste est redessinée quand une couleur change.
+- `components-smart-mailboxes.vala` : icône colorée et clic droit **Couleur…** sur chaque boîte.
+
+---
+
+## 14. Logo de l'expéditeur
+
+Inspiré d'Apple Mail, qui affiche les logos BIMI.
+
+Nouveau fichier : `src/client/components/components-sender-logos.vala`, classe `Components.SenderLogos`.
+
+- **Domaine** : `base_domain()` prend le domaine enregistrable (`Soup.tld_get_base_domain`), donc `news.example.co.uk` donne `example.co.uk`. Les fournisseurs d'adresses personnelles sont ignorés (`PERSONAL_DOMAINS`).
+- **Recherche**, sur le seul domaine de l'expéditeur :
+  1. enregistrement DNS BIMI `default._bimi.<domaine>`, qui donne l'adresse du logo SVG officiel ;
+  2. `https://<domaine>/apple-touch-icon.png`, puis la même adresse avec `www.` ;
+  3. `https://<domaine>/favicon.ico`.
+
+  La première image d'au moins 32 × 32 pixels est retenue. Les téléchargements sont limités à 512 Ko et 6 secondes, et une réponse qui n'est pas une image est ignorée.
+- **Image** : le logo est centré sur un carré blanc de 96 pixels, avec une marge pour ne pas être coupé par l'avatar rond.
+- **Cache** : `~/.cache/geary/sender-logos/<domaine>.png`, ou `<domaine>.none` si rien n'a été trouvé, réessayé après 7 jours. Deux emails du même domaine ouverts en même temps ne font qu'une recherche.
+- **Sécurité** : `is_authenticated()` lit l'en-tête `Authentication-Results`. Le logo n'est affiché que si `dmarc=pass` (avec `header.from` du même domaine), ou à défaut `dkim=pass` signé par le même domaine.
+- `conversation-message.vala` : `update_sender_logo()`, appelée quand le corps du message est chargé, remplace l'image de l'avatar (`Hdy.Avatar.loadable_icon`) si le contact n'a pas de photo. `load_contacts()` réapplique le logo si les contacts se chargent après.
+- Réglage GSettings `load-sender-logos` (activé par défaut).
 
 ---
 
