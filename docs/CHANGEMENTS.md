@@ -17,6 +17,7 @@ Ce document décrit ce qui a été modifié par rapport au paquet officiel d'Ubu
 - [14. Logo de l'expéditeur](#14-logo-de-lexpéditeur)
 - [15. Police d'écriture](#15-police-décriture)
 - [16. Vidéos YouTube et cartes Google Maps](#16-vidéos-youtube-et-cartes-google-maps)
+- [17. Ajout d'un compte Gmail ou Outlook](#17-ajout-dun-compte-gmail-ou-outlook)
 - [4. Empaquetage](#4-empaquetage)
 - [Fichiers modifiés](#fichiers-modifiés)
 
@@ -379,6 +380,14 @@ Nouveau fichier : `src/client/components/components-font-settings.vala`, classe 
 **Intégration** : `conversation-message.vala`, `add_media_embeds()`, appelée après le chargement du corps, place les lecteurs sous la vue web de l'email.
 
 **Réglages** : clés GSettings `embed-media` et `embed-media-autoload`, toutes deux activées par défaut. Elles apparaissent dans un groupe **Vidéos et cartes** de la page Préférences. Sans chargement automatique, un bouton **Afficher la vidéo** ou **Afficher la carte** charge chaque lecteur.
+
+---
+
+## 17. Ajout d'un compte Gmail ou Outlook
+
+Geary ajoute les comptes Gmail et Outlook via les « Comptes en ligne » de GNOME. Il demandait aux Paramètres d'ouvrir directement « ajouter un compte Google » (commande `launch-panel` avec les arguments `add`, `google`). Les Paramètres de GNOME 46 fournis avec Zorin OS 18 se ferment aussitôt avec cette commande : rien ne s'affichait.
+
+`accounts-manager.vala` : `add_goa_account()` ouvre maintenant le panneau **Comptes en ligne** sans argument, et c'est vous qui y choisissez **Google** ou **Microsoft**. `open_goa_settings()` accepte une action nulle pour cela. Une fois le compte ajouté dans GNOME, Geary le détecte tout seul.
 
 ---
 

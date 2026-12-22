@@ -404,13 +404,14 @@ public class Accounts.Manager : GLib.Object {
     public async void add_goa_account(Geary.ServiceProvider type,
                                       GLib.Cancellable? cancellable)
         throws GLib.Error {
+        // Local patch (geary-customized): the "add <provider>" command
+        // makes GNOME Settings 46 (Zorin OS 18) quit at once, so the
+        // Online Accounts panel is opened as is, and the person picks
+        // the provider there.
         switch (type) {
         case Geary.ServiceProvider.GMAIL:
-            yield open_goa_settings("add", "google", cancellable);
-            break;
-
         case Geary.ServiceProvider.OUTLOOK:
-            yield open_goa_settings("add", "windows_live", cancellable);
+            yield open_goa_settings(null, null, cancellable);
             break;
 
         default:
@@ -849,7 +850,7 @@ public class Accounts.Manager : GLib.Object {
     }
 
 
-    private async void open_goa_settings(string action,
+    private async void open_goa_settings(string? action,
                                          string? param,
                                          GLib.Cancellable? cancellable)
         throws GLib.Error {
@@ -870,9 +871,10 @@ public class Accounts.Manager : GLib.Object {
         // @av [<@(sav) ("online-accounts", [<@s "add">, <@s "google">])>]
         // @a{sv} {}
 
-        GLib.Variant[] args = new GLib.Variant[] {
-            new GLib.Variant.variant(new GLib.Variant.string(action))
-        };
+        GLib.Variant[] args = new GLib.Variant[0];
+        if (action != null) {
+            args += new GLib.Variant.variant(new GLib.Variant.string(action));
+        }
         if (param != null) {
             args += new GLib.Variant.variant(new GLib.Variant.string(param));
         }
