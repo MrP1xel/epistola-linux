@@ -62,6 +62,7 @@ client_vala_sources = files(
   'components/components-font-settings.vala',
   'components/components-media-links.vala',
   'components/components-media-embed.vala',
+  'components/components-account-colors.vala',
   'components/components-inspector.vala',
   'components/components-in-app-notification.vala',
   'components/components-inspector-error-view.vala',

@@ -588,3 +588,19 @@ row.conversation-list.important .important-button {
 row.conversation-list.important .important-button image {
   color: #e01b24;
 }
+
+/* Local patch (geary-customized): unified mailbox */
+.geary-account-badge {
+  border-radius: 9px;
+  padding: 0 7px;
+  font-size: 0.8em;
+  font-weight: bold;
+  margin-right: 6px;
+}
+.geary-account-bar {
+  min-width: 4px;
+  margin-right: 4px;
+}
+.geary-unified-mailbox {
+  font-weight: bold;
+}

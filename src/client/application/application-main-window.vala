@@ -412,6 +412,13 @@ public class Application.MainWindow :
     [GtkChild] private unowned Hdy.Leaflet inner_leaflet;
 
     private Components.SmartMailboxes smart_mailboxes;
+
+    // Local patch (geary-customized): unified mailbox of the unread
+    // email of all accounts, one search folder and monitor each
+    private Gee.List<Geary.App.ConversationMonitor> unified_monitors =
+        new Gee.ArrayList<Geary.App.ConversationMonitor>();
+    private bool unified_active = false;
+    private GLib.Cancellable unified_cancellable = new GLib.Cancellable();
     [GtkChild] private unowned Components.PaneBin folder_pane;
     [GtkChild] private unowned Components.PaneHandle folder_pane_handle;
     [GtkChild] private unowned Components.PaneBin conversation_list_pane;
@@ -790,6 +797,11 @@ public class Application.MainWindow :
                                     bool is_interactive,
                                     bool inhibit_autoselect = false) {
         if (this.selected_folder != to_select) {
+            // Local patch (geary-customized): leave the unified mailbox
+            if (this.unified_active) {
+                stop_unified();
+            }
+
             // Cancel any existing folder loading
             this.folder_open.cancel();
             var cancellable = this.folder_open = new GLib.Cancellable();
@@ -875,6 +887,104 @@ public class Application.MainWindow :
         }
 
         update_headerbar();
+    }
+
+    /**
+     * Local patch (geary-customized): shows the unread email of every
+     * account in a single list. Each account gets its own search
+     * folder for "is:unread"; their conversations are merged, and
+     * each row shows which account it belongs to.
+     */
+    internal async void show_unified_unread() {
+        if (this.unified_active) {
+            return;
+        }
+        yield select_folder(null, true);
+
+        var cancellable = this.unified_cancellable = new GLib.Cancellable();
+        Geary.Folder? first = null;
+        foreach (AccountContext context in this.controller.get_account_contexts()) {
+            Geary.Account account = context.account;
+            var folder = new Geary.App.SearchFolder(
+                account, account.local_folder_root
+            );
+            try {
+                var expr_factory = new Util.Email.SearchExpressionFactory(
+                    this.application.config.get_search_strategy(),
+                    account.information
+                );
+                folder.update_query(
+                    account.new_search_query(
+                        expr_factory.parse_query("is:unread"), "is:unread"
+                    )
+                );
+            } catch (GLib.Error err) {
+                handle_error(account.information, err);
+                continue;
+            }
+            var monitor = new Geary.App.ConversationMonitor(
+                folder,
+                ConversationList.View.REQUIRED_FIELDS |
+                ConversationListBox.REQUIRED_FIELDS |
+                ConversationEmail.REQUIRED_FOR_CONSTRUCT,
+                MIN_CONVERSATION_COUNT
+            );
+            this.unified_monitors.add(monitor);
+            this.progress_monitor.add(monitor.progress_monitor);
+            if (first == null) {
+                first = folder;
+            }
+        }
+        if (first == null) {
+            return;
+        }
+
+        this.unified_active = true;
+        this.selected_folder = first;
+        select_account(first.account);
+        this.conversation_list_view.set_monitors(this.unified_monitors, true);
+        update_headerbar();
+        this.conversation_viewer.show_none_selected();
+
+        foreach (var monitor in this.unified_monitors) {
+            yield open_conversation_monitor(monitor, cancellable);
+        }
+    }
+
+    private void stop_unified() {
+        this.unified_cancellable.cancel();
+        foreach (var monitor in this.unified_monitors) {
+            this.progress_monitor.remove(monitor.progress_monitor);
+            close_conversation_monitor(monitor);
+        }
+        this.unified_monitors.clear();
+        this.unified_active = false;
+        this.selected_folder = null;
+        this.conversation_list_view.set_monitors(
+            Gee.Collection.empty<Geary.App.ConversationMonitor>(), false
+        );
+    }
+
+    /**
+     * Local patch (geary-customized): groups conversations by the
+     * folder to act on. In the unified mailbox, each conversation
+     * belongs to its own account's folder.
+     */
+    private Gee.Map<Geary.Folder,Gee.Collection<Geary.App.Conversation>>
+        group_by_folder(Gee.Collection<Geary.App.Conversation> conversations) {
+        var groups = new Gee.HashMap<Geary.Folder,Gee.Collection<Geary.App.Conversation>>();
+        foreach (var convo in conversations) {
+            Geary.Folder? folder = this.unified_active
+                ? convo.base_folder : this.selected_folder;
+            if (folder == null) {
+                continue;
+            }
+            if (!groups.has_key(folder)) {
+                groups.set(folder, new Gee.ArrayList<Geary.App.Conversation>());
+            }
+            groups.get(folder).add(convo);
+        }
+        return groups;
     }
 
     /** Selects the given account, folder and conversations. */
@@ -989,7 +1099,9 @@ public class Application.MainWindow :
      * Displays a composer in the window if possible, else in a new window.
      */
     internal void show_composer(Composer.Widget composer) {
-        if (this.has_composer) {
+        // Local patch (geary-customized): a new email, with no email
+        // it replies to or forwards, opens in its own window
+        if (this.has_composer || composer.context_type == NONE) {
             composer.detach(this.application);
         } else {
             // See if the currently displayed conversation contains
@@ -1470,6 +1582,9 @@ public class Application.MainWindow :
         this.smart_mailboxes.search_requested.connect((query) => {
             show_search_bar(query);
         });
+        this.smart_mailboxes.unified_requested.connect(() => {
+            this.show_unified_unread.begin();
+        });
         this.folder_box.pack_start(this.smart_mailboxes, false, false, 0);
         this.folder_box.reorder_child(this.smart_mailboxes, 2);
 
@@ -1692,6 +1807,17 @@ public class Application.MainWindow :
         this.conversation_headerbar.full_actions.selected_conversations = to_select.size;
         this.conversation_headerbar.compact_actions.selected_conversations = to_select.size;
 
+        // Local patch (geary-customized): in the unified mailbox,
+        // follow the account of the conversation being read, so that
+        // replies and actions use it
+        if (this.unified_active && to_select.size == 1) {
+            Geary.Folder target = Geary.Collection.first(to_select).base_folder;
+            if (target != this.selected_folder) {
+                this.selected_folder = target;
+                select_account(target.account);
+            }
+        }
+
         if (this.selected_folder != null && !this.has_composer) {
             switch(to_select.size) {
             case 0:
@@ -1908,7 +2034,11 @@ public class Application.MainWindow :
 
     private void update_headerbar() {
         update_title();
-        if (this.selected_folder != null) {
+        if (this.unified_active) {
+            // Translators: Title of the unified mailbox of unread email
+            this.conversation_list_headerbar.folder = _("All unread");
+            this.conversation_list_headerbar.account = _("All accounts");
+        } else if (this.selected_folder != null) {
             // Current folder's name followed by its unread count,
             // i.e. "Inbox (42)" except for Drafts and Outbox, where
             // we show total count
@@ -2595,10 +2725,11 @@ public class Application.MainWindow :
         );
     }
 
-    private void on_mark_conversations(Gee.Collection<Geary.App.Conversation> conversations,
+    private void on_mark_conversations(Gee.Collection<Geary.App.Conversation> all_conversations,
                                        Geary.NamedFlag flag) {
-        Geary.Folder? location = this.selected_folder;
-        if (location != null) {
+        var groups = group_by_folder(all_conversations);
+        foreach (Geary.Folder location in groups.keys) {
+            var conversations = groups.get(location);
             this.controller.mark_conversations.begin(
                 location,
                 conversations,
@@ -2790,11 +2921,12 @@ public class Application.MainWindow :
 
     // Local patch (geary-customized): hover buttons in the list
     private void on_move_conversations_special(
-        Gee.Collection<Geary.App.Conversation> conversations,
+        Gee.Collection<Geary.App.Conversation> all_conversations,
         Geary.Folder.SpecialUse destination
     ) {
-        Geary.Folder? source = this.selected_folder;
-        if (source != null) {
+        var groups = group_by_folder(all_conversations);
+        foreach (Geary.Folder source in groups.keys) {
+            var conversations = groups.get(source);
             this.controller.move_conversations_special.begin(
                 source,
                 destination,

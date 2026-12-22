@@ -65,8 +65,10 @@ public class Composer.Window : Gtk.ApplicationWindow, Container {
             return false;
         });
 
-        show();
+        // Local patch (geary-customized): centred on the screen,
+        // which needs the position set before the window is shown
         set_position(Gtk.WindowPosition.CENTER);
+        show();
     }
 
     /** {@inheritDoc} */

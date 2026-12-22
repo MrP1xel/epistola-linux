@@ -133,10 +133,28 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
      */
     private Model? model;
 
+    // Local patch (geary-customized): rows show their account
+    private bool show_account = false;
+
     /**
      * Set the conversation monitor which the listview is displaying
      */
     public void set_monitor(Geary.App.ConversationMonitor? monitor) {
+        var monitors = new Gee.ArrayList<Geary.App.ConversationMonitor>();
+        if (monitor != null) {
+            monitors.add(monitor);
+        }
+        set_monitors(monitors, false);
+    }
+
+    /**
+     * Local patch (geary-customized): shows the conversations of
+     * several monitors, one per account, merged in one list. With
+     * show_account, each row shows the account it belongs to.
+     */
+    public void set_monitors(Gee.Collection<Geary.App.ConversationMonitor> monitors,
+                             bool show_account) {
+        this.show_account = show_account;
         this.filter_loaded_count = 0;
         this.filter_loading = false;
         if (this.model != null) {
@@ -144,11 +162,11 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
             this.model.conversations_removed.disconnect(on_conversations_removed);
             this.model.conversation_updated.disconnect(on_conversation_updated);
         }
-        if (monitor == null) {
+        if (monitors.is_empty) {
             this.model = null;
             this.list.bind_model(null, row_factory);
         } else {
-            this.model = new Model(monitor);
+            this.model = new Model.merged(monitors);
             this.list.bind_model(this.model, row_factory);
             this.model.conversations_loaded.connect(on_conversations_loaded);
             this.model.conversations_removed.connect(on_conversations_removed);
@@ -187,6 +205,9 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
     private Gtk.Widget row_factory(Object convo_obj) {
         var convo = (Geary.App.Conversation) convo_obj;
         var row = new Row(config, convo, this.selection_mode_enabled);
+        if (this.show_account) {
+            row.show_account();
+        }
         row.toggle_flag.connect(on_toggle_flags);
         row.toggle_selection.connect(on_toggle_selection);
         row.move_requested.connect(on_move_requested);

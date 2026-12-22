@@ -231,6 +231,14 @@ Dans un email ouvert, la bulle avec les initiales de l'expéditeur est remplacé
   gsettings set org.gnome.Geary load-sender-logos false
   ```
 
+### Boîte unifiée « Tous les non lus »
+
+En tête de la section **Boîtes intelligentes**, l'entrée **Tous les non lus** réunit les emails non lus de **tous vos comptes** dans une seule liste. Chaque email y porte une **barre de couleur** et une **étiquette au nom de son compte** ; passez la souris sur l'étiquette pour voir l'adresse. Répondre, archiver ou supprimer agit toujours sur le compte de l'email.
+
+### Nouvel email dans sa propre fenêtre
+
+Un nouvel email s'ouvre dans une **fenêtre indépendante, au milieu de l'écran**. Les réponses et les transferts restent intégrés à la conversation.
+
 ### Vidéos YouTube et cartes Google Maps
 
 Quand un email contient un lien vers une vidéo YouTube ou une carte Google Maps, le lecteur ou la carte s'affiche **sous le texte de l'email**, jusqu'à 3 par email. Un lien **Ouvrir dans le navigateur** est toujours disponible.

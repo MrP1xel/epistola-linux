@@ -21,6 +21,11 @@ public class Components.SmartMailboxes : Gtk.Box {
     /** Fired when a smart mailbox is clicked. */
     public signal void search_requested(string query);
 
+    /** The unified mailbox of all unread email was chosen. */
+    public signal void unified_requested();
+
+    private const string UNIFIED_COLOR_KEY = "__unified_unread__";
+
     private GLib.Settings settings;
     private Gtk.ListBox list = new Gtk.ListBox();
     private Gtk.Revealer list_revealer = new Gtk.Revealer();
@@ -79,6 +84,10 @@ public class Components.SmartMailboxes : Gtk.Box {
         this.list.selection_mode = Gtk.SelectionMode.NONE;
         this.list.activate_on_single_click = true;
         this.list.row_activated.connect((row) => {
+            if (row.get_data<bool>("unified")) {
+                unified_requested();
+                return;
+            }
             string? query = row.get_data<string>("query");
             if (query != null) {
                 search_requested(normalize_query(query));
@@ -142,6 +151,7 @@ public class Components.SmartMailboxes : Gtk.Box {
         foreach (Gtk.Widget child in this.list.get_children()) {
             this.list.remove(child);
         }
+        this.list.add(new_unified_row());
         int index = 0;
         foreach (var item in load()) {
             string name, query;
@@ -150,6 +160,60 @@ public class Components.SmartMailboxes : Gtk.Box {
             index++;
         }
         this.list.show_all();
+    }
+
+    /** The fixed first row: unread email of every account. */
+    private Gtk.ListBoxRow new_unified_row() {
+        var row = new Gtk.ListBoxRow();
+        row.set_data<bool>("unified", true);
+        // Translators: Tooltip of the unified mailbox in the sidebar
+        row.tooltip_text = _("Unread email of all accounts together");
+
+        var box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
+        box.margin_start = 12;
+        box.margin_end = 6;
+        box.margin_top = 2;
+        box.margin_bottom = 2;
+
+        var icon = new Gtk.Image();
+        var colors = FolderColors.get_default();
+        update_icon(icon, "mail-unread-symbolic", UNIFIED_COLOR_KEY);
+        ulong handler = colors.changed.connect(() => {
+            update_icon(icon, "mail-unread-symbolic", UNIFIED_COLOR_KEY);
+        });
+        icon.destroy.connect(() => { colors.disconnect(handler); });
+        box.pack_start(icon, false, false, 0);
+
+        // Translators: Name of the unified mailbox in the sidebar
+        string name = _("All unread");
+        var press = new Gtk.GestureMultiPress(row);
+        press.button = Gdk.BUTTON_SECONDARY;
+        press.pressed.connect(() => {
+            var menu = colors.new_menu(this, UNIFIED_COLOR_KEY, name);
+            menu.attach_to_widget(row, null);
+            menu.popup_at_pointer(null);
+        });
+        row.set_data<Gtk.GestureMultiPress>("press-gesture", press);
+
+        var label = new Gtk.Label(name);
+        label.xalign = 0;
+        label.ellipsize = Pango.EllipsizeMode.END;
+        label.get_style_context().add_class("geary-unified-mailbox");
+        box.pack_start(label, true, true, 0);
+
+        row.add(box);
+        return row;
+    }
+
+    private void update_icon(Gtk.Image icon, string icon_name, string key) {
+        Gdk.Pixbuf? pixbuf = FolderColors.get_default().get_icon(
+            icon_name, key, 16
+        );
+        if (pixbuf != null) {
+            icon.set_from_pixbuf(pixbuf);
+        } else {
+            icon.set_from_icon_name(icon_name, Gtk.IconSize.MENU);
+        }
     }
 
     private Gtk.ListBoxRow new_row(string name, string query, int index) {

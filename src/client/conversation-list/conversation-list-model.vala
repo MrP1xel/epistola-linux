@@ -9,13 +9,28 @@
 // The whole goal of this class to wrap the ConversationMonitor with a view that presents a sorted list
 public class ConversationList.Model : Object, ListModel {
     internal GLib.GenericArray<Geary.App.Conversation> items = new GLib.GenericArray<Geary.App.Conversation>();
-    internal Geary.App.ConversationMonitor monitor { get; set; }
+    // Local patch (geary-customized): several monitors, one per
+    // account, for the unified mailbox; conversations of all of them
+    // are merged and sorted together
+    internal Gee.List<Geary.App.ConversationMonitor> monitors {
+        get; private set;
+        default = new Gee.ArrayList<Geary.App.ConversationMonitor>();
+    }
 
-    private bool scanning = false;
+    private int scanning = 0;
 
     internal Model(Geary.App.ConversationMonitor monitor) {
-        this.monitor = monitor;
+        add_monitor(monitor);
+    }
 
+    internal Model.merged(Gee.Collection<Geary.App.ConversationMonitor> monitors) {
+        foreach (var monitor in monitors) {
+            add_monitor(monitor);
+        }
+    }
+
+    private void add_monitor(Geary.App.ConversationMonitor monitor) {
+        this.monitors.add(monitor);
         monitor.conversations_added.connect(on_conversations_added);
         monitor.conversation_appended.connect(on_conversation_updated);
         monitor.conversation_trimmed.connect(on_conversation_updated);
@@ -25,12 +40,14 @@ public class ConversationList.Model : Object, ListModel {
     }
 
     ~Model() {
-        this.monitor.conversations_added.disconnect(on_conversations_added);
-        this.monitor.conversation_appended.disconnect(on_conversation_updated);
-        this.monitor.conversation_trimmed.disconnect(on_conversation_updated);
-        this.monitor.conversations_removed.disconnect(on_conversations_removed);
-        this.monitor.scan_started.disconnect(on_scan_started);
-        this.monitor.scan_completed.disconnect(on_scan_completed);
+        foreach (var monitor in this.monitors) {
+            monitor.conversations_added.disconnect(on_conversations_added);
+            monitor.conversation_appended.disconnect(on_conversation_updated);
+            monitor.conversation_trimmed.disconnect(on_conversation_updated);
+            monitor.conversations_removed.disconnect(on_conversations_removed);
+            monitor.scan_started.disconnect(on_scan_started);
+            monitor.scan_completed.disconnect(on_scan_completed);
+        }
     }
 
     public signal void conversations_added(bool start);
@@ -47,13 +64,13 @@ public class ConversationList.Model : Object, ListModel {
     // ------------------------
 
     private void on_scan_started(Geary.App.ConversationMonitor source) {
-        this.scanning = true;
+        this.scanning++;
     }
 
     private void on_scan_completed(Geary.App.ConversationMonitor source) {
-        this.scanning = false;
+        this.scanning = int.max(0, this.scanning - 1);
         GLib.Timeout.add(100, () => {
-            if (!this.scanning) {
+            if (this.scanning == 0) {
                 conversations_loaded();
             }
             return false;
@@ -61,11 +78,13 @@ public class ConversationList.Model : Object, ListModel {
     }
 
     public bool load_more(int amount) {
-        if (this.scanning) {
+        if (this.scanning > 0) {
             return false;
         }
 
-        this.monitor.min_window_count += amount;
+        foreach (var monitor in this.monitors) {
+            monitor.min_window_count += amount;
+        }
         return true;
     }
 

@@ -4545,3 +4545,12 @@ msgstr "Sinon, un bouton charge chacune d’elles. Le chargement contacte YouTub
 
 msgid "Videos and Maps"
 msgstr "Vidéos et cartes"
+
+msgid "Unread email of all accounts together"
+msgstr "Les emails non lus de tous les comptes, réunis"
+
+msgid "All unread"
+msgstr "Tous les non lus"
+
+msgid "All accounts"
+msgstr "Tous les comptes"

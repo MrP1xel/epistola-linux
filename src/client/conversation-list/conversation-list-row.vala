@@ -34,6 +34,7 @@ internal class ConversationList.Row : Gtk.ListBoxRow {
     private Gtk.Button important_button;
 
     [GtkChild] unowned Gtk.Box container;
+    [GtkChild (name = "Header")] unowned Gtk.Box header_box;
     [GtkChild] unowned Gtk.Stack stack;
     [GtkChild] unowned Gtk.CheckButton selected_button;
 
@@ -68,6 +69,38 @@ internal class ConversationList.Row : Gtk.ListBoxRow {
         add_hover_actions();
         add_important_button();
         update();
+    }
+
+    /**
+     * Local patch (geary-customized): shows which account the
+     * conversation belongs to, as a coloured bar on the left of the
+     * row and a label with the account's name before the sender.
+     */
+    internal void show_account() {
+        Geary.AccountInformation account =
+            this.conversation.base_folder.account.information;
+        string color = Components.AccountColors.get_color(account);
+
+        var bar = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
+        bar.width_request = 4;
+        bar.get_style_context().add_class("geary-account-bar");
+        Components.AccountColors.paint(bar, "background-color: %s;".printf(color));
+        this.container.pack_start(bar, false, false, 0);
+        this.container.reorder_child(bar, 0);
+        bar.show();
+
+        var label = new Gtk.Label(account.display_name);
+        label.ellipsize = Pango.EllipsizeMode.END;
+        label.max_width_chars = 14;
+        label.valign = Gtk.Align.CENTER;
+        label.tooltip_text = account.primary_mailbox.address;
+        label.get_style_context().add_class("geary-account-badge");
+        Components.AccountColors.paint(
+            label, "background-color: %s; color: #ffffff;".printf(color)
+        );
+        this.header_box.pack_start(label, false, false, 0);
+        this.header_box.reorder_child(label, 0);
+        label.show();
     }
 
     private Gtk.Button new_hover_button(string icon_name, string tooltip) {

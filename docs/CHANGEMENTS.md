@@ -18,6 +18,8 @@ Ce document décrit ce qui a été modifié par rapport au paquet officiel d'Ubu
 - [15. Police d'écriture](#15-police-décriture)
 - [16. Vidéos YouTube et cartes Google Maps](#16-vidéos-youtube-et-cartes-google-maps)
 - [17. Ajout d'un compte Gmail ou Outlook](#17-ajout-dun-compte-gmail-ou-outlook)
+- [18. Nouvel email dans sa propre fenêtre](#18-nouvel-email-dans-sa-propre-fenêtre)
+- [19. Boîte unifiée « Tous les non lus »](#19-boîte-unifiée--tous-les-non-lus-)
 - [4. Empaquetage](#4-empaquetage)
 - [Fichiers modifiés](#fichiers-modifiés)
 
@@ -388,6 +390,27 @@ Nouveau fichier : `src/client/components/components-font-settings.vala`, classe 
 Geary ajoute les comptes Gmail et Outlook via les « Comptes en ligne » de GNOME. Il demandait aux Paramètres d'ouvrir directement « ajouter un compte Google » (commande `launch-panel` avec les arguments `add`, `google`). Les Paramètres de GNOME 46 fournis avec Zorin OS 18 se ferment aussitôt avec cette commande : rien ne s'affichait.
 
 `accounts-manager.vala` : `add_goa_account()` ouvre maintenant le panneau **Comptes en ligne** sans argument, et c'est vous qui y choisissez **Google** ou **Microsoft**. `open_goa_settings()` accepte une action nulle pour cela. Une fois le compte ajouté dans GNOME, Geary le détecte tout seul.
+
+---
+
+## 18. Nouvel email dans sa propre fenêtre
+
+`application-main-window.vala`, `show_composer()` : un nouvel email, qui ne répond à aucun email et n'en transfère aucun (`context_type == NONE`), s'ouvre dans une fenêtre indépendante au lieu de prendre la place de la conversation. Les réponses et les transferts restent intégrés à la conversation.
+
+`composer-window.vala` : la position « centrée » est fixée **avant** l'affichage de la fenêtre. Fixée après, comme dans le code d'origine, elle était ignorée et la fenêtre s'ouvrait à un endroit quelconque.
+
+---
+
+## 19. Boîte unifiée « Tous les non lus »
+
+Une entrée fixe **Tous les non lus**, en tête de la section Boîtes intelligentes, réunit les emails non lus de tous les comptes dans une seule liste.
+
+- **Recherche** (`application-main-window.vala`, `show_unified_unread()`) : pour chaque compte, un dossier de recherche `Geary.App.SearchFolder` avec la requête `is:unread`, et son propre `ConversationMonitor`. Ils profitent des correctifs des boîtes intelligentes : mise à jour en temps réel, et l'email en cours de lecture reste affiché.
+- **Liste fusionnée** (`conversation-list-model.vala`, `conversation-list-view.vala`) : le modèle de la liste accepte plusieurs moniteurs (`Model.merged`, `set_monitors`) et trie ensemble leurs conversations par date. « Charger plus » s'applique à tous.
+- **Identification du compte** (`conversation-list-row.vala`, `show_account()`) : chaque ligne a une **barre de couleur** à gauche et une **étiquette** au nom du compte avant l'expéditeur ; l'adresse du compte s'affiche au survol de l'étiquette. Les couleurs viennent de `components-account-colors.vala` : une palette de 8 couleurs, attribuées dans l'ordre d'ajout des comptes, pour que chaque compte garde la sienne.
+- **Le bon compte pour chaque action** : à l'ouverture d'un email, la fenêtre bascule sur le compte de cet email, pour que les réponses partent du bon compte. Les boutons au survol (archiver, corbeille, étoile, Important) agissent sur le dossier du compte de chaque conversation (`group_by_folder()`).
+- **Titre** : « Tous les non lus », sous-titre « Tous les comptes ». Choisir un dossier quitte la boîte unifiée et libère ses recherches (`stop_unified()`).
+- Sa couleur se change d'un clic droit, comme les autres boîtes.
 
 ---
 
