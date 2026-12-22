@@ -2225,6 +2225,10 @@ public class Application.MainWindow :
         // counts are not tied to the selected folder, so they are
         // refreshed opportunistically whenever the headerbar is
         update_unified_mailbox_counts();
+        this.smart_mailboxes.set_active(
+            this.unified_active ? this.merged_title : null,
+            this.unified_active && this.merged_title == null
+        );
         if (this.unified_active) {
             // Translators: Title of the unified mailbox of unread email
             this.conversation_list_headerbar.folder =

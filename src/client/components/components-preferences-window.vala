@@ -191,6 +191,7 @@ public class Components.PreferencesWindow : Hdy.PreferencesWindow {
         page.icon_name = "preferences-other-symbolic";
         page.add(group);
         // Local patch (geary-customized): font, videos and maps
+        page.add(new_theme_group());
         page.add(new_font_group());
         page.add(new_media_group());
         page.show_all();
@@ -232,6 +233,63 @@ public class Components.PreferencesWindow : Hdy.PreferencesWindow {
                 (GLib.SettingsBindSetMappingShared) settings_trust_images_setter
             );
         }
+    }
+
+    // ---------------------------------------------------------------
+    //  Local patch (geary-customized): colour theme
+    // ---------------------------------------------------------------
+
+    private Hdy.PreferencesGroup new_theme_group() {
+        var flow = new Gtk.FlowBox();
+        flow.selection_mode = NONE;
+        flow.homogeneous = true;
+        flow.min_children_per_line = 2;
+        flow.max_children_per_line = 5;
+        flow.row_spacing = 6;
+        flow.column_spacing = 6;
+
+        /// Translators: Colour theme choice, the theme of the desktop
+        var first = new_theme_button(null, "", _("Desktop theme"), null);
+        flow.add(first);
+        foreach (var palette in InterfaceTheme.PALETTES) {
+            flow.add(
+                new_theme_button(palette, palette.id, _(palette.name), first)
+            );
+        }
+        foreach (var child in flow.get_children()) {
+            child.can_focus = false;
+        }
+
+        var group = new Hdy.PreferencesGroup();
+        /// Translators: Preferences group title
+        group.title = _("Colour theme");
+        /// Translators: Preferences group description
+        group.description = _("Colours of Geary's interface, applied straight away.");
+        group.add(flow);
+        return group;
+    }
+
+    private Gtk.RadioButton new_theme_button(InterfaceTheme.Palette? palette,
+                                             string id,
+                                             string name,
+                                             Gtk.RadioButton? first) {
+        var themes = InterfaceTheme.get_default();
+        var box = new Gtk.Box(Gtk.Orientation.VERTICAL, 6);
+        box.add(new ThemePreview(palette));
+        box.add(new Gtk.Label(name));
+
+        var button = new Gtk.RadioButton.from_widget(first);
+        button.set_mode(false);
+        button.get_style_context().add_class("flat");
+        button.get_style_context().add_class("geary-theme-choice");
+        button.add(box);
+        button.active = (themes.chosen == id);
+        button.toggled.connect(() => {
+            if (button.active) {
+                themes.chosen = id;
+            }
+        });
+        return button;
     }
 
     // ---------------------------------------------------------------

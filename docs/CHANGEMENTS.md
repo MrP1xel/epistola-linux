@@ -490,6 +490,17 @@ Les dossiers de la colonne de gauche (dossiers spéciaux comme les dossiers et l
 
 ---
 
+## 26. Boîtes intelligentes modernisées, thèmes de couleurs
+
+- **Boîtes intelligentes** : lignes arrondies, alignées sur la liste des dossiers et de même style, icône selon la recherche (étoile, enveloppe, personne, loupe), nombres tous alignés à droite dans des pastilles. La boîte ouverte est surlignée (`SmartMailboxes.set_active()`). La croix de suppression au survol, qui décalait les nombres, est remplacée par **clic droit → Supprimer**. L'infobulle donne le nombre de messages et de non lus au lieu de la requête.
+- **Thèmes** : `components-interface-theme.vala` (palettes, application, aperçus) et `ui/interface-theme.css` (règles communes, écrites avec cinq couleurs). Clé GSettings `interface-theme`, vide pour suivre le bureau. Les couleurs sont posées sur Adwaita, présent partout, pour un résultat identique quel que soit le thème du bureau.
+- **Handy et le nom du thème** : libhandy remet le thème du bureau dès que `gtk-theme-name` change. Ses gestionnaires sont bloqués pendant le changement, et le thème est réappliqué s'il est remis plus tard.
+- **Compteur de « Tous les non lus »** : il disparaissait quand la liste était reconstruite (ajout, déplacement). Il est maintenant remis en place.
+- Pour ajouter un thème : une ligne dans `PALETTES`.
+- Vérifié dans Geary sur un serveur X séparé : changement en direct, démarrage avec un thème, retour au thème du bureau, préférences, menu, lecture et rédaction.
+
+---
+
 ## 4. Empaquetage
 
 - Le dépôt part du source Ubuntu `geary_44.1-2build2.dsc`, téléchargé depuis `archive.ubuntu.com` (sommes SHA-256 vérifiées).

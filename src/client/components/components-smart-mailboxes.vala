@@ -54,23 +54,22 @@ public class Components.SmartMailboxes : Gtk.Box {
 
         add_defaults_once();
 
-        // Header: expander + title + add button
-        var header = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 4);
-        header.margin_start = 6;
-        header.margin_end = 6;
-        header.margin_top = 6;
-        header.margin_bottom = 2;
+        // Header: expander + title + add button, in line with the
+        // titles of the folder list above
+        var header = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 0);
+        header.get_style_context().add_class("geary-smart-header");
 
         var toggle = new Gtk.Button();
         toggle.relief = Gtk.ReliefStyle.NONE;
         toggle.can_focus = false;
-        var toggle_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 4);
+        toggle.get_style_context().add_class("geary-smart-toggle");
+        var toggle_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
         this.expand_icon.icon_name = "pan-down-symbolic";
         toggle_box.pack_start(this.expand_icon, false, false, 0);
         // Translators: Title of the saved searches section
         var title = new Gtk.Label(_("Smart Mailboxes"));
         title.xalign = 0;
-        title.get_style_context().add_class("dim-label");
+        title.ellipsize = Pango.EllipsizeMode.END;
         toggle_box.pack_start(title, true, true, 0);
         toggle.add(toggle_box);
         toggle.clicked.connect(() => {
@@ -85,6 +84,8 @@ public class Components.SmartMailboxes : Gtk.Box {
             "list-add-symbolic", Gtk.IconSize.BUTTON
         );
         add_button.relief = Gtk.ReliefStyle.NONE;
+        add_button.valign = Gtk.Align.CENTER;
+        add_button.get_style_context().add_class("geary-smart-add");
         add_button.can_focus = false;
         // Translators: Tooltip of the button adding a smart mailbox
         add_button.tooltip_text = _("Save a search as a smart mailbox");
@@ -172,6 +173,9 @@ public class Components.SmartMailboxes : Gtk.Box {
             index++;
         }
         this.list.show_all();
+        set_active(this.active_name, this.active_unified);
+        // The unified row was rebuilt too: put its count back
+        set_unified_counts(this.unified_total, this.unified_unread);
         entries_changed();
     }
 
@@ -185,10 +189,40 @@ public class Components.SmartMailboxes : Gtk.Box {
 
     /** Sets the total and unread counts shown for the unified mailbox. */
     public void set_unified_counts(int total, int unread) {
+        this.unified_total = total;
+        this.unified_unread = unread;
         set_row_counts(this.unified_total_label, this.unified_unread_label, total, unread);
         // Only the unread count makes sense for this mailbox
         this.unified_total_label.hide();
     }
+
+    /**
+     * Highlights the mailbox being shown: a smart mailbox by name,
+     * the unified one, or none.
+     */
+    public void set_active(string? name, bool unified) {
+        // Compare with our own copy: the argument may be the previous
+        // value of the field, which this assignment frees
+        this.active_name = name;
+        this.active_unified = unified;
+        foreach (Gtk.Widget child in this.list.get_children()) {
+            bool active = child.get_data<bool>("unified")
+                ? unified
+                : (this.active_name != null &&
+                   child.get_data<string>("name") == this.active_name);
+            var style = child.get_style_context();
+            if (active) {
+                style.add_class("geary-active");
+            } else {
+                style.remove_class("geary-active");
+            }
+        }
+    }
+
+    private string? active_name = null;
+    private bool active_unified = false;
+    private int unified_total = -1;
+    private int unified_unread = -1;
 
     /** Clears every count, for example while no account is selected. */
     public void clear_mailbox_counts() {
@@ -213,6 +247,10 @@ public class Components.SmartMailboxes : Gtk.Box {
                     row.get_data<Gtk.Label>("total_label"),
                     row.get_data<Gtk.Label>("unread_label"),
                     total, unread
+                );
+                row.tooltip_text = _("%s, %s").printf(
+                    ngettext("%d message", "%d messages", total).printf(total),
+                    ngettext("%d unread", "%d unread", unread).printf(unread)
                 );
                 // A mailbox of unread email has only one number: its
                 // total is that same number, going down as email is read
@@ -259,11 +297,7 @@ public class Components.SmartMailboxes : Gtk.Box {
         // Translators: Tooltip of the unified mailbox in the sidebar
         row.tooltip_text = _("Unread email of all accounts together");
 
-        var box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
-        box.margin_start = 12;
-        box.margin_end = 6;
-        box.margin_top = 2;
-        box.margin_bottom = 2;
+        var box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 8);
 
         var icon = new Gtk.Image();
         var colors = FolderColors.get_default();
@@ -288,7 +322,6 @@ public class Components.SmartMailboxes : Gtk.Box {
         var label = new Gtk.Label(name);
         label.xalign = 0;
         label.ellipsize = Pango.EllipsizeMode.END;
-        label.get_style_context().add_class("geary-unified-mailbox");
         box.pack_start(label, true, true, 0);
 
         var counts = new_counts_box();
@@ -309,8 +342,8 @@ public class Components.SmartMailboxes : Gtk.Box {
         var counts = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 4);
 
         var total = new Gtk.Label(null);
-        total.get_style_context().add_class("dim-label");
         total.get_style_context().add_class("geary-smart-mailbox-total");
+        total.valign = Gtk.Align.CENTER;
         total.no_show_all = true;
         counts.pack_start(total, false, false, 0);
         counts.set_data<Gtk.Label>("total", total);
@@ -340,30 +373,32 @@ public class Components.SmartMailboxes : Gtk.Box {
         var row = new Gtk.ListBoxRow();
         row.set_data<string>("name", name);
         row.set_data<string>("query", query);
-        row.tooltip_text = query;
 
-        var box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
-        box.margin_start = 12;
-        box.margin_end = 6;
-        box.margin_top = 2;
-        box.margin_bottom = 2;
+        var box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 8);
 
         var icon = new Gtk.Image();
-        update_row_icon(icon, name);
+        update_icon(icon, icon_for(query), FolderColors.smart_mailbox_key(name));
         var colors = FolderColors.get_default();
         ulong handler = colors.changed.connect(() => {
-            update_row_icon(icon, name);
+            update_icon(icon, icon_for(query), FolderColors.smart_mailbox_key(name));
         });
         icon.destroy.connect(() => { colors.disconnect(handler); });
         box.pack_start(icon, false, false, 0);
 
-        // Right-click: choose the colour
+        // Right-click: choose the colour, or remove it
         var press = new Gtk.GestureMultiPress(row);
         press.button = Gdk.BUTTON_SECONDARY;
         press.pressed.connect(() => {
             var menu = colors.new_menu(
                 this, FolderColors.smart_mailbox_key(name), name
             );
+            var remove = new Gtk.MenuItem.with_label(
+                // Translators: Menu item removing a smart mailbox
+                _("Remove this smart mailbox")
+            );
+            remove.activate.connect(() => { remove_at(index); });
+            menu.append(remove);
+            menu.show_all();
             menu.attach_to_widget(row, null);
             menu.popup_at_pointer(null);
         });
@@ -373,17 +408,6 @@ public class Components.SmartMailboxes : Gtk.Box {
         label.xalign = 0;
         label.ellipsize = Pango.EllipsizeMode.END;
         box.pack_start(label, true, true, 0);
-
-        var remove = new Gtk.Button.from_icon_name(
-            "window-close-symbolic", Gtk.IconSize.MENU
-        );
-        remove.relief = Gtk.ReliefStyle.NONE;
-        remove.can_focus = false;
-        // Translators: Tooltip of the button removing a smart mailbox
-        remove.tooltip_text = _("Remove this smart mailbox");
-        remove.get_style_context().add_class("geary-smart-mailbox-remove");
-        remove.clicked.connect(() => { remove_at(index); });
-        box.pack_end(remove, false, false, 0);
 
         var counts = new_counts_box();
         row.set_data<Gtk.Label>("total_label", counts.get_data<Gtk.Label>("total"));
@@ -543,19 +567,19 @@ public class Components.SmartMailboxes : Gtk.Box {
         Gtk.drag_finish(context, true, false, time);
     }
 
-    private void update_row_icon(Gtk.Image icon, string name) {
-        Gdk.Pixbuf? pixbuf = FolderColors.get_default().get_icon(
-            "folder-saved-search-symbolic",
-            FolderColors.smart_mailbox_key(name),
-            16
-        );
-        if (pixbuf != null) {
-            icon.set_from_pixbuf(pixbuf);
-        } else {
-            icon.set_from_icon_name(
-                "folder-saved-search-symbolic", Gtk.IconSize.MENU
-            );
+    /** An icon telling what a smart mailbox looks for. */
+    private string icon_for(string query) {
+        string text = normalize_query(query).down();
+        if ("is:starred" in text) {
+            return "starred-symbolic";
         }
+        if ("is:unread" in text) {
+            return "mail-unread-symbolic";
+        }
+        if ("from:" in text) {
+            return "avatar-default-symbolic";
+        }
+        return "folder-saved-search-symbolic";
     }
 
     private void remove_at(int index) {

@@ -410,7 +410,8 @@ public class Application.Client : Gtk.Application {
         );
         load_css(provider,
                  "resource:///org/gnome/Geary/geary.css");
-        // Local patch (geary-customized): chosen font
+        // Local patch (geary-customized): chosen theme and font
+        Components.InterfaceTheme.get_default().apply();
         Components.FontSettings.get_default().apply_to_interface();
         load_css(this.single_key_shortcuts,
                  "resource:///org/gnome/Geary/single-key-shortcuts.css");

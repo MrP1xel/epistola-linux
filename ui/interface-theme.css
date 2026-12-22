@@ -1,0 +1,296 @@
+/*
+ * Local patch (geary-customized): colour themes of the interface.
+ *
+ * Loaded by Components.InterfaceTheme over Adwaita, after the
+ * definitions of geary_bg, geary_surface, geary_text, geary_accent
+ * and geary_on_accent.
+ */
+
+@define-color geary_line alpha(@geary_text, 0.14);
+@define-color geary_hover alpha(@geary_text, 0.07);
+
+/* Names used by Geary's style sheet and by GTK widgets */
+@define-color theme_bg_color @geary_bg;
+@define-color theme_fg_color @geary_text;
+@define-color theme_base_color @geary_surface;
+@define-color theme_text_color @geary_text;
+@define-color theme_selected_bg_color @geary_accent;
+@define-color theme_selected_fg_color @geary_on_accent;
+@define-color theme_unfocused_bg_color @geary_bg;
+@define-color theme_unfocused_fg_color @geary_text;
+@define-color theme_unfocused_base_color @geary_surface;
+@define-color theme_unfocused_text_color @geary_text;
+@define-color theme_unfocused_selected_bg_color @geary_accent;
+@define-color theme_unfocused_selected_fg_color @geary_on_accent;
+@define-color insensitive_bg_color @geary_bg;
+@define-color insensitive_fg_color alpha(@geary_text, 0.5);
+@define-color insensitive_base_color @geary_bg;
+@define-color borders @geary_line;
+@define-color unfocused_borders @geary_line;
+@define-color bg_color @geary_bg;
+@define-color fg_color @geary_text;
+
+/* Surfaces */
+window,
+.background,
+dialog,
+messagedialog,
+.sidebar,
+.geary-folder,
+treeview.view.sidebar,
+preferencespage,
+statusbar {
+  background-color: @geary_bg;
+  color: @geary_text;
+}
+.view,
+iconview,
+treeview.view,
+textview text,
+list,
+listview {
+  background-color: @geary_surface;
+  color: @geary_text;
+}
+list.conversation-list,
+.conversation-listbox,
+.geary-smart-mailboxes list {
+  background-color: transparent;
+}
+separator,
+paned > separator {
+  background-color: @geary_line;
+}
+scrolledwindow overshoot,
+scrolledwindow undershoot {
+  background-image: none;
+}
+
+/* Headers */
+headerbar,
+.titlebar:not(headerbar),
+headerbar:backdrop {
+  background-color: @geary_bg;
+  background-image: none;
+  border-color: @geary_line;
+  box-shadow: none;
+  color: @geary_text;
+}
+headerbar .title,
+headerbar .subtitle,
+headerbar:backdrop .title,
+headerbar:backdrop .subtitle {
+  color: @geary_text;
+}
+
+/* Buttons */
+button {
+  background-image: none;
+  background-color: @geary_surface;
+  border-color: @geary_line;
+  color: @geary_text;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}
+button:hover {
+  background-image: none;
+  background-color: mix(@geary_surface, @geary_text, 0.08);
+}
+button:active,
+button:checked {
+  background-image: none;
+  background-color: mix(@geary_surface, @geary_accent, 0.28);
+  color: @geary_text;
+}
+button:disabled {
+  background-color: transparent;
+  color: alpha(@geary_text, 0.4);
+}
+button.flat,
+headerbar button,
+button.flat:disabled,
+headerbar button:disabled {
+  background-color: transparent;
+  border-color: transparent;
+}
+button.flat:hover,
+headerbar button:hover {
+  background-color: @geary_hover;
+}
+button.flat:checked,
+headerbar button:checked {
+  background-color: alpha(@geary_accent, 0.25);
+}
+button.suggested-action,
+headerbar button.suggested-action {
+  background-color: @geary_accent;
+  border-color: @geary_accent;
+  color: @geary_on_accent;
+}
+button.suggested-action:hover,
+headerbar button.suggested-action:hover {
+  background-color: mix(@geary_accent, @geary_text, 0.15);
+}
+button.suggested-action:disabled {
+  background-color: alpha(@geary_accent, 0.35);
+  border-color: transparent;
+}
+button.destructive-action {
+  background-color: #c01c28;
+  border-color: #c01c28;
+  color: #ffffff;
+}
+button.link,
+button.link:hover {
+  background-color: transparent;
+  border-color: transparent;
+  color: @geary_accent;
+}
+*:link {
+  color: @geary_accent;
+}
+
+/* Fields */
+entry,
+spinbutton:not(.vertical) {
+  background-image: none;
+  background-color: @geary_surface;
+  border-color: @geary_line;
+  box-shadow: none;
+  color: @geary_text;
+}
+entry:focus {
+  border-color: @geary_accent;
+  box-shadow: inset 0 0 0 1px @geary_accent;
+}
+entry selection,
+textview text selection,
+label selection {
+  background-color: @geary_accent;
+  color: @geary_on_accent;
+}
+check,
+radio {
+  background-image: none;
+  background-color: @geary_surface;
+  border-color: alpha(@geary_text, 0.35);
+}
+check:checked,
+radio:checked,
+check:indeterminate {
+  background-image: none;
+  background-color: @geary_accent;
+  border-color: @geary_accent;
+  color: @geary_on_accent;
+}
+switch {
+  background-image: none;
+  background-color: alpha(@geary_text, 0.2);
+  border-color: transparent;
+  color: @geary_text;
+}
+switch slider {
+  border-color: @geary_line;
+}
+switch:checked {
+  background-color: @geary_accent;
+  color: @geary_on_accent;
+}
+progressbar progress {
+  background-image: none;
+  background-color: @geary_accent;
+  border-color: @geary_accent;
+}
+
+/* Lists */
+treeview.view:hover {
+  background-color: @geary_hover;
+}
+treeview.view:selected,
+.view:selected,
+list row:selected {
+  background-color: @geary_accent;
+  color: @geary_on_accent;
+}
+list row:selected label,
+list row:selected button {
+  color: @geary_on_accent;
+}
+/* Its colours come from the account */
+list row:selected label.geary-account-badge {
+  color: #ffffff;
+}
+treeview.view.sidebar:selected {
+  background-color: alpha(@geary_accent, 0.28);
+  color: @geary_text;
+}
+row.activatable:hover {
+  background-color: @geary_hover;
+}
+row.activatable:selected:hover {
+  background-color: @geary_accent;
+}
+list.content,
+list.content > row {
+  background-color: @geary_surface;
+  border-color: @geary_line;
+}
+list.content > row.activatable:hover {
+  background-color: mix(@geary_surface, @geary_text, 0.05);
+}
+
+/* Menus */
+popover.background,
+menu,
+.menu,
+.context-menu {
+  background-color: @geary_surface;
+  border-color: @geary_line;
+  color: @geary_text;
+}
+popover.background list,
+popover.background > * {
+  background-color: transparent;
+}
+menuitem,
+modelbutton.flat {
+  color: @geary_text;
+}
+menu menuitem:hover,
+.menu menuitem:hover {
+  background-color: @geary_accent;
+  color: @geary_on_accent;
+}
+modelbutton.flat:hover {
+  background-color: @geary_hover;
+}
+
+/* An open conversation: cards on the window's background */
+.conversation-listbox > row {
+  background-color: @geary_surface;
+  border-color: @geary_line;
+  color: @geary_text;
+}
+
+infobar.info > revealer > box,
+infobar.question > revealer > box {
+  background-color: mix(@geary_surface, @geary_accent, 0.18);
+  border-color: @geary_line;
+}
+infobar.info > revealer > box label,
+infobar.question > revealer > box label {
+  color: @geary_text;
+}
+
+tooltip,
+tooltip.background {
+  background-color: #26262b;
+  border: none;
+  box-shadow: none;
+}
+tooltip * {
+  background-color: transparent;
+  color: #ffffff;
+  text-shadow: none;
+}

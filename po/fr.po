@@ -4554,3 +4554,39 @@ msgstr "Tous les non lus"
 
 msgid "All accounts"
 msgstr "Tous les comptes"
+
+msgid "Azure"
+msgstr "Azur"
+
+msgid "Emerald"
+msgstr "Émeraude"
+
+msgid "Lavender"
+msgstr "Lavande"
+
+msgid "Coral"
+msgstr "Corail"
+
+msgid "Sand"
+msgstr "Sable"
+
+msgid "Graphite"
+msgstr "Graphite"
+
+msgid "Night"
+msgstr "Nuit"
+
+msgid "Forest"
+msgstr "Forêt"
+
+msgid "Aubergine"
+msgstr "Aubergine"
+
+msgid "Desktop theme"
+msgstr "Thème du bureau"
+
+msgid "Colour theme"
+msgstr "Thème de couleurs"
+
+msgid "Colours of Geary's interface, applied straight away."
+msgstr "Les couleurs de l’interface de Geary, appliquées tout de suite."

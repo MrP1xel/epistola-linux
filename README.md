@@ -171,7 +171,7 @@ Le bouton Archiver n'apparaît que si le compte a un dossier d'archives.
 
 ### Boîtes intelligentes
 
-Sous la liste des dossiers, la section **Boîtes intelligentes** contient des recherches enregistrées. Un clic lance la recherche dans le compte en cours. Deux boîtes sont créées au premier lancement : **Non lus** (`is:unread`) et **Suivis** (`is:starred`).
+Sous la liste des dossiers, la section **Boîtes intelligentes** contient des recherches enregistrées. Un clic affiche les emails trouvés dans tous vos comptes. Deux boîtes sont créées au premier lancement : **Non lus** (`is:unread`) et **Suivis** (`is:starred`).
 
 - **Ajouter** : cliquez sur **+**. Le champ « Recherche » est pré-rempli avec la recherche en cours. Il utilise la même syntaxe que la barre de recherche :
 
@@ -185,7 +185,7 @@ Sous la liste des dossiers, la section **Boîtes intelligentes** contient des re
   | `body:` | `body:rendez-vous` | Un mot dans le texte |
 
   Les opérateurs se combinent, par exemple `is:unread from:banque`.
-- **Supprimer** : survolez la boîte et cliquez sur la croix.
+- **Supprimer** : clic droit sur la boîte → **Supprimer cette boîte intelligente**. Les emails ne sont pas touchés.
 - **Replier la section** : cliquez sur son titre.
 - **Mise à jour en temps réel** : si vous retirez l'étoile d'un email affiché dans « Suivis », il disparaît aussitôt de la liste. À l'inverse, un email qui se met à correspondre à la recherche y apparaît tout de suite. Exception, comme dans Apple Mail : un email qui vient d'être **lu** reste affiché dans « Non lus » jusqu'à ce que vous rechangiez de boîte. Sinon, il disparaîtrait pendant que vous le lisez.
 
@@ -260,6 +260,16 @@ Quand un email contient un lien vers une vidéo YouTube ou une carte Google Maps
 - Faire défiler la molette au-dessus du lecteur fait défiler l'email ; **Ctrl + molette** agit sur la carte (zoom). Les liens cliqués dans le lecteur s'ouvrent dans le navigateur.
 - **Décodeur requis** : le lecteur YouTube a besoin du paquet `gstreamer1.0-libav` (décodage AAC et H.264). Sans lui, la vidéo reste un carré noir. Le paquet de Geary modifié le recommande : `apt` l'installe en même temps, sauf si vous avez désactivé les recommandations.
 - **Vie privée** : les vidéos passent par `youtube-nocookie.com`, et le lecteur tourne dans un moteur web séparé de l'email, sans cookies conservés. Mais afficher une vidéo ou une carte contacte YouTube ou Google, comme une image distante. Dans **Préférences → Vidéos et cartes**, vous pouvez désactiver la fonction, ou désactiver **Les charger à l'ouverture de l'email** : un bouton **Afficher la vidéo** ou **Afficher la carte** les charge alors à la demande.
+
+### Thème de couleurs
+
+Dans **Menu → Préférences**, la section **Thème de couleurs** change les couleurs de toute l'interface de Geary, tout de suite et sans toucher au reste du bureau. Chaque thème est présenté par un petit aperçu :
+
+- **Thème du bureau** (par défaut) : Geary suit le thème du système.
+- **Clairs** : Azur, Émeraude, Lavande, Corail, Sable.
+- **Sombres** : Graphite, Nuit, Forêt, Aubergine.
+
+Le contenu des emails garde ses propres couleurs, sur fond blanc, même avec un thème sombre.
 
 ### Police d'écriture
 

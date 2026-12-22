@@ -596,12 +596,59 @@ dialog.geary-upgrade label {
   padding-right: 4px;
 }
 
-/* Local patch (geary-customized): smart mailboxes */
-.geary-smart-mailboxes row .geary-smart-mailbox-remove {
-  opacity: 0;
+/* Local patch (geary-customized): smart mailboxes, matching the
+   folder list above them */
+.geary-smart-mailboxes {
+  border-top: 1px solid alpha(currentColor, 0.1);
+  padding: 6px 0;
 }
-.geary-smart-mailboxes row:hover .geary-smart-mailbox-remove {
-  opacity: 1;
+.geary-smart-mailboxes list {
+  border: none;
+  background: transparent;
+}
+.geary-smart-mailboxes row {
+  min-height: 34px;
+  margin: 1px 6px;
+  padding: 0 8px 0 32px;
+  border-radius: 8px;
+}
+.geary-smart-mailboxes row:hover {
+  background-color: alpha(currentColor, 0.06);
+}
+.geary-smart-mailboxes row.geary-active {
+  background-color: alpha(@theme_selected_bg_color, 0.28);
+}
+.geary-smart-header {
+  padding-right: 8px;
+}
+.geary-smart-header button {
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+.geary-smart-toggle {
+  padding: 6px 8px 6px 2px;
+  font-weight: bold;
+}
+.geary-smart-add {
+  min-width: 26px;
+  min-height: 26px;
+  padding: 0;
+  border-radius: 999px;
+}
+.geary-smart-header .geary-smart-add:hover {
+  background-color: alpha(currentColor, 0.1);
+}
+
+/* Local patch (geary-customized): choice of a colour theme */
+.geary-theme-choice {
+  padding: 8px;
+  border-radius: 10px;
+}
+.geary-theme-choice:checked {
+  background-image: none;
+  background-color: alpha(@theme_selected_bg_color, 0.2);
+  box-shadow: inset 0 0 0 2px @theme_selected_bg_color;
 }
 
 /* Local patch (geary-customized): header details */
@@ -641,13 +688,15 @@ row.conversation-list.important .important-button image {
   min-width: 4px;
   margin-right: 4px;
 }
-.geary-unified-mailbox {
-  font-weight: bold;
-}
 
 /* Local patch (geary-customized): smart mailbox counts */
 .geary-smart-mailbox-total {
-  font-size: 0.85em;
+  background-color: alpha(currentColor, 0.1);
+  border-radius: 999px;
+  min-width: 1.4em;
+  min-height: 1.4em;
+  padding: 1px 6px;
+  font-size: .8em;
 }
 
 /* Local patch (geary-customized): where a dragged smart mailbox will land */
