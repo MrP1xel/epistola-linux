@@ -2,6 +2,11 @@
 
 Les nouveautés de cette version modifiée de Geary, de la plus récente à la plus ancienne. Chaque section correspond à un paquet publié dans les [Releases](https://github.com/MrP1xel/geary-customized/releases). Le détail technique est dans [docs/CHANGEMENTS.md](docs/CHANGEMENTS.md).
 
+## À venir
+
+### Corrigé
+- Un email refusé par le serveur, par exemple avec une pièce jointe `.apk` vers Gmail, ne bloque plus les suivants dans la boîte d'envoi. Un message explique le refus.
+
 ## 22 décembre 2026 (soir) : signatures
 
 ### Ajouté

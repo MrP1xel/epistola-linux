@@ -4659,3 +4659,15 @@ msgstr "Italique"
 
 msgid "Underline"
 msgstr "Souligné"
+
+msgid "“%s” was not sent"
+msgstr "« %s » n’a pas été envoyé"
+
+msgid "An attachment is of a forbidden type, such as .apk or .exe. Send a link to the file instead."
+msgstr "Une pièce jointe est d’un type interdit, comme .apk ou .exe. Envoyez plutôt un lien vers le fichier."
+
+msgid "The server refused it: %s"
+msgstr "Le serveur l’a refusé : %s"
+
+msgid "It is still in the Outbox: delete it, or it will be tried again the next time Geary starts."
+msgstr "Il est toujours dans la boîte d’envoi : supprimez-le, sinon Geary réessaiera à son prochain lancement."

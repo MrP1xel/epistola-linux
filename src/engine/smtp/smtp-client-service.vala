@@ -56,6 +56,13 @@ public class Geary.Smtp.ClientService : Geary.ClientService {
     /** Emitted when the manager has sent an email. */
     public signal void email_sent(Geary.Email email);
 
+    /**
+     * Local patch (geary-customized): emitted when the server refused
+     * an email for good. It stays in the outbox, and is tried again
+     * the next time the service starts.
+     */
+    public signal void email_rejected(Geary.Email email, string reason);
+
     /** Emitted when an error occurred sending an email. */
     public signal void report_problem(Geary.ProblemReport problem);
 
@@ -265,7 +272,20 @@ public class Geary.Smtp.ClientService : Geary.ClientService {
             RFC822.Message message = email.get_message();
             debug("Outbox postie: Sending \"%s\" (ID:%s)...",
                   email_subject(message), email.id.to_string());
-            yield send_email_internal(message, cancellable);
+            try {
+                yield send_email_internal(message, cancellable);
+            } catch (SmtpError.MESSAGE_REJECTED err) {
+                // Don't let it hold up the rest of the queue
+                debug("Outbox postie: %s was refused: %s",
+                      email.id.to_string(), err.message);
+                email_rejected(email, err.message);
+                return;
+            } catch (SmtpError.REQUIRED_FIELD err) {
+                debug("Outbox postie: %s can't be sent: %s",
+                      email.id.to_string(), err.message);
+                email_rejected(email, err.message);
+                return;
+            }
             email_sent(email);
 
             // Mark as sent, so if there's a problem pushing up to

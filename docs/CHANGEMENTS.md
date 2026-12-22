@@ -29,6 +29,7 @@ Ce document décrit ce qui a été modifié par rapport au paquet officiel d'Ubu
 - [26. Boîtes intelligentes modernisées, thèmes de couleurs](#26-boîtes-intelligentes-modernisées-thèmes-de-couleurs)
 - [27. « Tous les non lus » vide malgré un compteur, emails anciens jamais chargés](#27--tous-les-non-lus--vide-malgré-un-compteur-emails-anciens-jamais-chargés)
 - [28. Signatures, comptes repliés au lancement](#28-signatures-comptes-repliés-au-lancement)
+- [29. Email refusé : ne plus bloquer la boîte d'envoi](#29-email-refusé--ne-plus-bloquer-la-boîte-denvoi)
 - [4. Empaquetage](#4-empaquetage)
 - [Fichiers modifiés](#fichiers-modifiés)
 
@@ -531,6 +532,14 @@ Les dossiers de la colonne de gauche (dossiers spéciaux comme les dossiers et l
 `Composer.Widget.update_signature()` prend, dans l'ordre : le choix de l'adresse, la signature réglée dans le compte (celle de Geary, qui fonctionne toujours), puis la signature commune. Le bouton *Signature* de `ui/composer-editor.ui` appelle la fonction `updateSignature` de `ui/composer-web-view.js`, qui remplace le bloc de signature. Elle crée ce bloc s'il manque, par exemple dans un brouillon écrit avec un autre logiciel. La signature d'un brouillon rouvert n'est plus écrasée.
 
 **Comptes repliés.** `Sidebar.Branch` a une nouvelle option, `START_COLLAPSED`, utilisée par `FolderList.AccountBranch` : le bloc reste fermé quand ses dossiers sont ajoutés. Un compte ouvert le reste quand on déplace les comptes.
+
+## 29. Email refusé : ne plus bloquer la boîte d'envoi
+
+Quand le serveur refusait un email, Geary considérait tout le service d'envoi en panne et s'arrêtait. Les emails suivants restaient dans la boîte d'envoi, et l'email refusé était réessayé en premier à chaque lancement.
+
+Un refus définitif (code 5xx) de l'expéditeur, d'un destinataire ou du contenu donne maintenant l'erreur `SmtpError.MESSAGE_REJECTED`, sauf les codes qui concernent la session ou l'authentification. `Smtp.ClientService` laisse alors l'email dans la boîte d'envoi, émet `email_rejected` et passe au suivant. `Application.Controller` affiche la raison dans la fenêtre et dans une notification. Un email sans destinataire est traité de la même façon.
+
+Les refus temporaires (4xx) et les problèmes de connexion se comportent comme avant.
 
 ## 4. Empaquetage
 

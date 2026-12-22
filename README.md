@@ -280,6 +280,10 @@ Pendant l'écriture d'un email, le bouton **Signature**, en bas à droite, rempl
 
 Un brouillon rouvert garde la signature avec laquelle il a été enregistré.
 
+### Email refusé par le serveur
+
+Si le serveur refuse un email, une barre en bas de la fenêtre explique pourquoi et les emails suivants partent normalement. Gmail refuse par exemple les pièces jointes `.apk` et `.exe` : envoyez plutôt un lien. L'email refusé reste dans la **Boîte d'envoi** ; supprimez-le, sinon Geary réessaiera à son prochain lancement.
+
 ### Comptes repliés au lancement
 
 Au lancement, les dossiers de chaque compte sont repliés. Cliquez sur le nom du compte ou sur sa flèche pour les afficher. La section *Boîtes de réception* reste ouverte.

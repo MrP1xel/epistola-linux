@@ -1005,6 +1005,7 @@ internal class Application.Controller :
         );
         if (smtp != null) {
             smtp.email_sent.connect(on_sent);
+            smtp.email_rejected.connect(on_rejected);
             smtp.sending_monitor.start.connect(on_sending_started);
             smtp.sending_monitor.finish.connect(on_sending_finished);
         }
@@ -1089,6 +1090,7 @@ internal class Application.Controller :
             );
             if (smtp != null) {
                 smtp.email_sent.disconnect(on_sent);
+                smtp.email_rejected.disconnect(on_rejected);
                 smtp.sending_monitor.start.disconnect(on_sending_started);
                 smtp.sending_monitor.finish.disconnect(on_sending_finished);
             }
@@ -1512,6 +1514,41 @@ internal class Application.Controller :
                   @"$(this.composer_widgets.size) composers remaining");
             composer_deregistered(composer);
         }
+    }
+
+    /** Local patch (geary-customized): tells why an email can't be sent. */
+    private void on_rejected(Geary.Smtp.ClientService service,
+                             Geary.Email refused,
+                             string reason) {
+        string subject = (refused.subject != null)
+            ? refused.subject.value.strip() : "";
+        if (subject == "") {
+            subject = _("(No subject)");
+        }
+        // Translators: Title when a server refused an email. The
+        // string substitution is its subject.
+        string title = _("“%s” was not sent").printf(subject);
+
+        // Servers' answers are in English and cryptic: explain the
+        // most common one
+        string lower = reason.down();
+        string text;
+        if (reason.has_prefix("552") && lower.contains("security issue")) {
+            // Translators: Explanation when a server refused an email
+            text = _("An attachment is of a forbidden type, such as .apk or .exe. Send a link to the file instead.");
+        } else {
+            // Translators: Explanation when a server refused an
+            // email. The string substitution is the server's answer.
+            text = _("The server refused it: %s").printf(reason);
+        }
+        // Translators: Follows the explanation of why an email was refused
+        text += " " + _("It is still in the Outbox: delete it, or it will be tried again the next time Geary starts.");
+
+        var info_bar = new Components.InfoBar(title, text);
+        info_bar.message_type = WARNING;
+        info_bar.show_close_button = true;
+        this.application.get_active_main_window().show_info_bar(info_bar);
+        this.application.send_error_notification(title, text);
     }
 
     private void on_sent(Geary.Smtp.ClientService service,

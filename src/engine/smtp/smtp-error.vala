@@ -32,5 +32,11 @@ public errordomain Geary.SmtpError {
     SERVER_ERROR,
 
     /** Establishing STARTTLS  was attempted, but failed. */
-    STARTTLS_FAILED
+    STARTTLS_FAILED,
+
+    /**
+     * Local patch (geary-customized): the server permanently refused
+     * this message, but would accept others.
+     */
+    MESSAGE_REJECTED
 }

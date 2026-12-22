@@ -200,7 +200,7 @@ public class Geary.Smtp.ClientSession : BaseObject, Logging.Source {
         MailRequest mail_request = new MailRequest(reverse_path);
         Response response = yield cx.transaction_async(mail_request, cancellable);
         if (!response.code.is_success_completed())
-            response.throw_error("\"%s\" failed".printf(mail_request.to_string()));
+            response.throw_message_error("\"%s\" failed".printf(mail_request.to_string()));
 
         // at this point in the session state machine, a RSET is required to start a new
         // transmission if this fails at any point
@@ -218,7 +218,7 @@ public class Geary.Smtp.ClientSession : BaseObject, Logging.Source {
             email.get_rfc822_buffer(SMTP_FORMAT), cancellable
         );
         if (!response.code.is_success_completed())
-            response.throw_error("Unable to send message");
+            response.throw_message_error("Unable to send message");
 
         // if message was transmitted successfully, the state machine resets automatically
         rset_required = false;
@@ -236,9 +236,9 @@ public class Geary.Smtp.ClientSession : BaseObject, Logging.Source {
 
             if (!response.code.is_success_completed()) {
                 if (response.code.is_denied()) {
-                    response.throw_error("recipient \"%s\" denied by smtp server".printf(rcpt_request.to_string()));
+                    response.throw_message_error("recipient \"%s\" denied by smtp server".printf(rcpt_request.to_string()));
                 } else {
-                    response.throw_error("\"%s\" failed".printf(rcpt_request.to_string()));
+                    response.throw_message_error("\"%s\" failed".printf(rcpt_request.to_string()));
                 }
             }
         }
