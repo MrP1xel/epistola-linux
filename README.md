@@ -206,7 +206,7 @@ Sous l'expéditeur et les destinataires d'un email ouvert, cliquez sur **Détail
 
 - **Marquer un email comme important** : survolez-le dans la liste et cliquez sur le **!**, sous l'étoile, ou faites un clic droit → **Marquer comme important**. Le **!** reste affiché en rouge sur les emails importants.
 - Le tag est enregistré **sur le serveur**, avec le mot-clé IMAP `$label1`. C'est celui du tag « Important » de Thunderbird : il est donc partagé avec Thunderbird et avec vos autres ordinateurs.
-- **Filtrer la liste** : une rangée de quatre icônes, en haut de la liste des emails, affiche **toutes** les conversations (liste), les **non lues** (enveloppe), les **suivies** (étoile jaune) ou les **importantes** (! rouge). L'icône active reste enfoncée. L'email ouvert reste visible même s'il ne correspond plus au filtre, par exemple quand il vient d'être lu.
+- **Filtrer la liste** : une rangée de quatre icônes, en haut de la liste des emails, affiche **toutes** les conversations (liste), les **non lues** (enveloppe), les **suivies** (étoile jaune) ou les **importantes** (! rouge). L'icône active reste enfoncée. Le filtre s'applique à tous les emails, y compris celui qui est ouvert : s'il ne correspond pas, il est masqué et fermé. Seule exception : l'email ouvert alors qu'il correspondait au filtre reste affiché pendant que vous le lisez, par exemple dans « Non lus », jusqu'à ce que vous en ouvriez un autre. L'email ouvert reste visible même s'il ne correspond plus au filtre, par exemple quand il vient d'être lu.
 - Dans la recherche et les boîtes intelligentes, `is:important` trouve les emails importants.
 
 ### Étoile jaune

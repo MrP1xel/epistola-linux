@@ -298,7 +298,8 @@ Fichier : `src/client/conversation-viewer/conversation-message.vala`.
 
 - Nouveau fichier `src/client/components/components-conversation-list-filter-bar.vala` : rangée de quatre boutons-icônes liés (`Gtk.RadioButton` en mode bouton), placée au-dessus de la liste dans `application-main-window.vala`. L'étoile est jaune et le ! rouge. Elle émet `filter_changed`.
 - `conversation-list-view.vala` : `set_filter_mode()` pose une fonction de filtre sur la `Gtk.ListBox`.
-  - La ligne sélectionnée passe toujours le filtre, pour ne pas disparaître pendant la lecture. Le filtre est réévalué quand la sélection change.
+  - Le filtre est strict, y compris pour la conversation ouverte. En changeant de filtre, une conversation ouverte qui ne correspond pas est masquée et désélectionnée.
+  - Exception : la conversation ouverte alors qu'elle correspondait au filtre (`filter_pinned`) reste visible pendant la lecture, par exemple quand l'ouvrir la marque comme lue avec le filtre « Non lus ». Elle est masquée dès qu'une autre est ouverte ou que le filtre change. Le filtre est réévalué quand la sélection change.
   - Chaque ligne appelle `changed()` quand ses drapeaux changent, pour être réévaluée aussitôt.
   - Geary charge les conversations au fil du défilement. Quand le filtre laisse moins de 25 lignes visibles, `maybe_load_more_filtered()` demande les conversations suivantes, jusqu'à 2000, et s'arrête quand plus rien n'arrive.
 

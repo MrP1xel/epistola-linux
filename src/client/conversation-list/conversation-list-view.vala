@@ -594,11 +594,15 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
     private const uint FILTER_MAX_LOADED = 2000;
 
     private FilterMode filter_mode = FilterMode.ALL;
+    // The conversation opened while it matched the filter: it stays
+    // visible until another one is opened or the filter changes.
+    private Geary.App.Conversation? filter_pinned = null;
     private uint filter_loaded_count = 0;
     private bool filter_loading = false;
 
     public void set_filter_mode(FilterMode mode) {
         this.filter_mode = mode;
+        this.filter_pinned = null;
         this.filter_loaded_count = 0;
         this.filter_loading = false;
         if (mode == FilterMode.ALL) {
@@ -607,7 +611,28 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
             this.list.set_filter_func(filter_func);
         }
         this.list.invalidate_filter();
+
+        // Close the open conversation if the new filter hides it,
+        // else keep it visible while it is read
+        foreach (var selected in this.list.get_selected_rows()) {
+            if (!selected.get_child_visible()) {
+                this.list.unselect_all();
+                break;
+            }
+        }
+        pin_selected_conversation();
         maybe_load_more_filtered();
+    }
+
+    private void pin_selected_conversation() {
+        this.filter_pinned = null;
+        var rows = this.list.get_selected_rows();
+        if (rows.length() == 1) {
+            var row = rows.data as Row;
+            if (row != null && matches_filter(row.conversation)) {
+                this.filter_pinned = row.conversation;
+            }
+        }
     }
 
     private bool filter_func(Gtk.ListBoxRow widget) {
@@ -615,18 +640,23 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
         if (row == null) {
             return true;
         }
-        // Keep the open conversation visible, for example while an
-        // email is being read with the "Unread" filter on.
-        if (row.is_selected()) {
+        // Keep the open conversation visible while it is read, for
+        // example with the "Unread" filter on, but only if it matched
+        // the filter when it was opened.
+        if (row.conversation == this.filter_pinned && row.is_selected()) {
             return true;
         }
+        return matches_filter(row.conversation);
+    }
+
+    private bool matches_filter(Geary.App.Conversation conversation) {
         switch (this.filter_mode) {
         case FilterMode.UNREAD:
-            return row.conversation.is_unread();
+            return conversation.is_unread();
         case FilterMode.STARRED:
-            return row.conversation.is_flagged();
+            return conversation.is_flagged();
         case FilterMode.IMPORTANT:
-            return row.conversation.is_important();
+            return conversation.is_important();
         default:
             return true;
         }
@@ -798,7 +828,10 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
 
     private void on_selected_rows_changed() {
         if (this.filter_mode != FilterMode.ALL) {
-            // Hide a row that no longer matches once it is unselected
+            // Pin the newly opened conversation, and hide the previous
+            // one if it no longer matches
+            this.filter_pinned = null;
+            pin_selected_conversation();
             this.list.invalidate_filter();
         }
         var selected = get_selected_conversations();
