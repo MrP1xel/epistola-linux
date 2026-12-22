@@ -295,7 +295,7 @@ Fichier : `src/client/conversation-viewer/conversation-message.vala`.
 
 **Le filtre.**
 
-- `components-headerbar-conversation-list.vala` : bouton entonnoir (`icons/geary-funnel-symbolic.svg`, Adwaita n'en a pas) avec un menu de quatre choix. Il prend le style `suggested-action` quand un filtre est actif, et émet `filter_changed`.
+- Nouveau fichier `src/client/components/components-conversation-list-filter-bar.vala` : rangée de quatre boutons-icônes liés (`Gtk.RadioButton` en mode bouton), placée au-dessus de la liste dans `application-main-window.vala`. L'étoile est jaune et le ! rouge. Elle émet `filter_changed`.
 - `conversation-list-view.vala` : `set_filter_mode()` pose une fonction de filtre sur la `Gtk.ListBox`.
   - La ligne sélectionnée passe toujours le filtre, pour ne pas disparaître pendant la lecture. Le filtre est réévalué quand la sélection change.
   - Chaque ligne appelle `changed()` quand ses drapeaux changent, pour être réévaluée aussitôt.
@@ -325,13 +325,14 @@ Nouveau fichier : `src/client/components/components-sender-logos.vala`, classe `
 - **Domaine** : `base_domain()` prend le domaine enregistrable (`Soup.tld_get_base_domain`), donc `news.example.co.uk` donne `example.co.uk`. Les fournisseurs d'adresses personnelles sont ignorés (`PERSONAL_DOMAINS`).
 - **Recherche**, sur le seul domaine de l'expéditeur :
   1. enregistrement DNS BIMI `default._bimi.<domaine>`, qui donne l'adresse du logo SVG officiel ;
-  2. `https://<domaine>/apple-touch-icon.png`, puis la même adresse avec `www.` ;
-  3. `https://<domaine>/favicon.ico`.
+  2. les icônes déclarées par la page d'accueil (`<link rel="icon">`, `apple-touch-icon`…), de la plus grande à la plus petite, d'après l'attribut `sizes` (un SVG compte comme très grand) ;
+  3. `https://<domaine>/apple-touch-icon.png`, puis la même adresse avec `www.` ;
+  4. `https://<domaine>/favicon.ico`.
 
   La première image d'au moins 32 × 32 pixels est retenue. Les téléchargements sont limités à 512 Ko et 6 secondes, et une réponse qui n'est pas une image est ignorée.
 - **Image** : le logo est centré sur un carré blanc de 96 pixels, avec une marge pour ne pas être coupé par l'avatar rond.
 - **Cache** : `~/.cache/geary/sender-logos/<domaine>.png`, ou `<domaine>.none` si rien n'a été trouvé, réessayé après 7 jours. Deux emails du même domaine ouverts en même temps ne font qu'une recherche.
-- **Sécurité** : `is_authenticated()` lit l'en-tête `Authentication-Results`. Le logo n'est affiché que si `dmarc=pass` (avec `header.from` du même domaine), ou à défaut `dkim=pass` signé par le même domaine.
+- **Sécurité** : `is_authenticated()` lit **tous** les en-têtes `Authentication-Results` (un serveur peut en ajouter un par vérification), réunis par `RFC822.Message.get_all_header_values()`. Les commentaires entre parenthèses sont retirés d'abord : celui de Cloudflare, `(2048-bit key; secure)`, contient un point-virgule qui coupait le résultat en deux. Le logo n'est affiché que si `dmarc=pass` (avec `header.from` du même domaine), ou à défaut `dkim=pass` signé par le même domaine. `is_own_domain()` accepte aussi le domaine de l'adresse du compte et celui de son serveur IMAP : le courrier interne du fournisseur n'a souvent pas ces en-têtes.
 - `conversation-message.vala` : `update_sender_logo()`, appelée quand le corps du message est chargé, remplace l'image de l'avatar (`Hdy.Avatar.loadable_icon`) si le contact n'a pas de photo. `load_contacts()` réapplique le logo si les contacts se chargent après.
 - Réglage GSettings `load-sender-logos` (activé par défaut).
 

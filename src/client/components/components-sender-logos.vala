@@ -13,8 +13,12 @@
  *  1. the BIMI logo the company publishes for its email (DNS TXT
  *     record `default._bimi.<domain>`), the one Apple Mail and Gmail
  *     show;
- *  2. the `apple-touch-icon.png` of its web site;
- *  3. its `favicon.ico`, if at least 32 pixels wide.
+ *  2. the icons its home page declares (`<link rel="icon">`),
+ *     largest first;
+ *  3. the `apple-touch-icon.png` of its web site;
+ *  4. its `favicon.ico`.
+ *
+ * An image must be at least 32 pixels wide to be used.
  *
  * Only the sender's own domain is contacted, never a third-party
  * service. Results, found or not, are cached per domain in
@@ -79,7 +83,17 @@ public class Components.SenderLogos : GLib.Object {
         }
         string wanted = base_domain(domain);
         bool dkim_ok = false;
-        foreach (string part in header.split(";")) {
+        // Remove comments such as "(2048-bit key; secure)": their
+        // semicolons would split a result in two.
+        string cleaned = header;
+        try {
+            cleaned = new GLib.Regex("\\([^()]*\\)").replace(
+                header, -1, 0, " "
+            );
+        } catch (GLib.RegexError err) {
+            // Keep the header as it is
+        }
+        foreach (string part in cleaned.split(";")) {
             string result = part.strip().down();
             if (result.has_prefix("dmarc=pass")) {
                 string? from = find_property(result, "header.from");
@@ -100,6 +114,21 @@ public class Components.SenderLogos : GLib.Object {
             }
         }
         return dkim_ok;
+    }
+
+    /**
+     * Whether a sender's domain belongs to the user's own mail
+     * provider or address. Such email is delivered internally and
+     * often has no Authentication-Results header, but can be trusted.
+     */
+    public static bool is_own_domain(Geary.AccountInformation account,
+                                     string domain) {
+        string wanted = base_domain(domain);
+        string? own_address = account.primary_mailbox.domain;
+        string? imap_host = account.incoming.host;
+        return (own_address != null && base_domain(own_address) == wanted) ||
+            (imap_host != null && imap_host != "" &&
+             base_domain(imap_host) == wanted);
     }
 
     private static string? find_property(string result, string name) {
@@ -225,6 +254,9 @@ public class Components.SenderLogos : GLib.Object {
         if (bimi != null) {
             urls += bimi;
         }
+        foreach (string url in yield find_page_icons(dom)) {
+            urls += url;
+        }
         urls += "https://%s/apple-touch-icon.png".printf(dom);
         urls += "https://www.%s/apple-touch-icon.png".printf(dom);
         urls += "https://%s/favicon.ico".printf(dom);
@@ -237,6 +269,96 @@ public class Components.SenderLogos : GLib.Object {
             }
         }
         return null;
+    }
+
+    /**
+     * Returns the icons declared by the home page, largest first.
+     */
+    private async string[] find_page_icons(string dom) {
+        string[] found = {};
+        string page_url = "https://%s/".printf(dom);
+        string? html = null;
+        try {
+            var message = new Soup.Message("GET", page_url);
+            if (message == null) {
+                return found;
+            }
+            GLib.Bytes bytes = yield this.session.send_and_read_async(
+                message, GLib.Priority.LOW, null
+            );
+            if (message.status_code != Soup.Status.OK) {
+                return found;
+            }
+            // Redirects are followed: resolve links against the
+            // final address
+            page_url = message.get_uri().to_string();
+            size_t size = size_t.min(bytes.get_size(), MAX_DOWNLOAD);
+            uint8[] data = bytes.get_data()[0:size];
+            html = ((string) data).make_valid((ssize_t) size);
+        } catch (GLib.Error err) {
+            debug("No home page for %s: %s", dom, err.message);
+            return found;
+        }
+
+        var sizes = new Gee.HashMap<string,int>();
+        var order = new Gee.ArrayList<string>();
+        try {
+            var link = new GLib.Regex(
+                "<link\\b[^>]*>", GLib.RegexCompileFlags.CASELESS
+            );
+            var rel = new GLib.Regex(
+                "\\brel\\s*=\\s*[\"']?([^\"'>]*)",
+                GLib.RegexCompileFlags.CASELESS
+            );
+            var href = new GLib.Regex(
+                "\\bhref\\s*=\\s*[\"']?([^\"' >]+)",
+                GLib.RegexCompileFlags.CASELESS
+            );
+            var size_attr = new GLib.Regex(
+                "\\bsizes\\s*=\\s*[\"']?(\\d+)",
+                GLib.RegexCompileFlags.CASELESS
+            );
+            GLib.MatchInfo tag;
+            link.match(html, 0, out tag);
+            while (tag.matches()) {
+                string element = tag.fetch(0);
+                GLib.MatchInfo info;
+                if (rel.match(element, 0, out info) &&
+                    "icon" in info.fetch(1).down() &&
+                    href.match(element, 0, out info)) {
+                    string target = info.fetch(1).replace("&amp;", "&");
+                    int px = target.down().has_suffix(".svg") ? 1024 : 16;
+                    if ("apple-touch-icon" in element.down()) {
+                        px = 180;
+                    }
+                    if (size_attr.match(element, 0, out info)) {
+                        px = int.parse(info.fetch(1));
+                    }
+                    try {
+                        string url = GLib.Uri.resolve_relative(
+                            page_url, target, GLib.UriFlags.NONE
+                        );
+                        if (url.has_prefix("https://") && !sizes.has_key(url)) {
+                            sizes.set(url, px);
+                            order.add(url);
+                        }
+                    } catch (GLib.Error err) {
+                        // Ignore this link
+                    }
+                }
+                tag.next();
+            }
+        } catch (GLib.RegexError err) {
+            return found;
+        }
+
+        order.sort((a, b) => sizes.get(b) - sizes.get(a));
+        foreach (string url in order) {
+            if (sizes.get(url) >= 32) {
+                found += url;
+            }
+        }
+        return found;
     }
 
     private async string? lookup_bimi(string dom) {

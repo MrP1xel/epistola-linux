@@ -58,6 +58,7 @@ client_vala_sources = files(
   'components/components-smart-mailboxes.vala',
   'components/components-folder-colors.vala',
   'components/components-sender-logos.vala',
+  'components/components-conversation-list-filter-bar.vala',
   'components/components-inspector.vala',
   'components/components-in-app-notification.vala',
   'components/components-inspector-error-view.vala',

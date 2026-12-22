@@ -206,7 +206,7 @@ Sous l'expéditeur et les destinataires d'un email ouvert, cliquez sur **Détail
 
 - **Marquer un email comme important** : survolez-le dans la liste et cliquez sur le **!**, sous l'étoile, ou faites un clic droit → **Marquer comme important**. Le **!** reste affiché en rouge sur les emails importants.
 - Le tag est enregistré **sur le serveur**, avec le mot-clé IMAP `$label1`. C'est celui du tag « Important » de Thunderbird : il est donc partagé avec Thunderbird et avec vos autres ordinateurs.
-- **Filtrer la liste** : le bouton en forme d'entonnoir, en haut de la liste des emails, propose **Toutes les conversations**, **Non lus**, **Marqués d'une étoile** et **Importants**. Le bouton reste coloré tant qu'un filtre est actif. L'email ouvert reste visible même s'il ne correspond plus au filtre, par exemple quand il vient d'être lu.
+- **Filtrer la liste** : une rangée de quatre icônes, en haut de la liste des emails, affiche **toutes** les conversations (liste), les **non lues** (enveloppe), les **suivies** (étoile jaune) ou les **importantes** (! rouge). L'icône active reste enfoncée. L'email ouvert reste visible même s'il ne correspond plus au filtre, par exemple quand il vient d'être lu.
 - Dans la recherche et les boîtes intelligentes, `is:important` trouve les emails importants.
 
 ### Étoile jaune
@@ -221,10 +221,10 @@ Les icônes des dossiers et des boîtes intelligentes sont bleues par défaut. P
 
 Dans un email ouvert, la bulle avec les initiales de l'expéditeur est remplacée par le **logo de son entreprise** quand Geary en trouve un. Sinon, la bulle reste.
 
-- Le logo n'est affiché que si l'email est **authentifié** pour le domaine de l'expéditeur (DMARC ou DKIM valide, d'après l'en-tête `Authentication-Results` ajouté par votre serveur). Un email usurpé ne peut donc pas emprunter le logo d'une banque.
+- Le logo n'est affiché que si l'email est **authentifié** pour le domaine de l'expéditeur (DMARC ou DKIM valide, d'après les en-têtes `Authentication-Results` ajoutés par votre serveur). Un email usurpé ne peut donc pas emprunter le logo d'une banque. Exception : les emails de votre propre fournisseur (par exemple Infomaniak) ou de votre propre domaine, livrés en interne sans ces en-têtes, sont acceptés.
 - Les adresses personnelles (Gmail, Outlook, Orange, Free…) gardent leurs initiales : le logo du fournisseur ne dirait rien de l'expéditeur.
 - Une photo de contact, si vous en avez une, reste prioritaire.
-- **Vie privée** : pour trouver le logo, Geary contacte **le domaine de l'expéditeur lui-même**, jamais un service tiers. Il lit d'abord le logo BIMI officiel publié dans le DNS, puis l'icône du site web. Le résultat est gardé en cache dans `~/.cache/geary/sender-logos`, et chaque domaine est contacté au plus une fois par semaine. Le domaine voit donc votre adresse IP une fois, mais pas quel email vous avez ouvert.
+- **Vie privée** : pour trouver le logo, Geary contacte **le domaine de l'expéditeur lui-même**, jamais un service tiers. Il lit d'abord le logo BIMI officiel publié dans le DNS, puis les icônes déclarées par la page d'accueil du site, puis les icônes aux adresses habituelles (`apple-touch-icon.png`, `favicon.ico`). Si un domaine n'a aucune icône d'au moins 32 pixels, la bulle reste. Le résultat est gardé en cache dans `~/.cache/geary/sender-logos`, et chaque domaine est contacté au plus une fois par semaine. Le domaine voit donc votre adresse IP une fois, mais pas quel email vous avez ouvert.
 - Pour désactiver les logos :
 
   ```bash

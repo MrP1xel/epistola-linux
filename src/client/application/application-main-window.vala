@@ -1400,10 +1400,12 @@ public class Application.MainWindow :
 
         this.conversation_list_view = new ConversationList.View(this.application.config);
         this.conversation_list_view.mark_conversations.connect(on_mark_conversations);
-        // Local patch (geary-customized): list filter
-        this.conversation_list_headerbar.filter_changed.connect((mode) => {
+        // Local patch (geary-customized): list filter icons
+        var filter_bar = new Components.ConversationListFilterBar();
+        filter_bar.filter_changed.connect((mode) => {
             this.conversation_list_view.set_filter_mode(mode);
         });
+        this.conversation_list_box.pack_start(filter_bar, false, false, 0);
         this.conversation_list_view.move_conversations_special.connect(
             on_move_conversations_special
         );

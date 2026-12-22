@@ -1119,10 +1119,15 @@ public class ConversationMessage : Gtk.Grid, Geary.BaseInterface {
             return;
         }
         string domain = this.primary_originator.domain;
-        string? results = message.get_header().get_header(
+        // All Authentication-Results headers: servers may add one
+        // per check (SPF, DKIM, DMARC).
+        string? results = message.get_all_header_values(
             "Authentication-Results"
         );
-        if (!Components.SenderLogos.is_authenticated(results, domain)) {
+        if (!Components.SenderLogos.is_authenticated(results, domain) &&
+            !Components.SenderLogos.is_own_domain(
+                this.contacts.account.information, domain
+            )) {
             return;
         }
         Components.SenderLogos.get_default().lookup.begin(

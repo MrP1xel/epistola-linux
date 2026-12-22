@@ -4431,17 +4431,20 @@ msgstr "Marquer comme important"
 msgid "Remove the Important tag"
 msgstr "Retirer le tag Important"
 
-msgid "Filter conversations"
-msgstr "Filtrer les conversations"
-
 msgid "All conversations"
 msgstr "Toutes les conversations"
-
-msgid "Unread"
-msgstr "Non lus"
 
 msgid "_Color…"
 msgstr "_Couleur…"
 
 msgid "_Default"
 msgstr "Par _défaut"
+
+msgid "Unread conversations"
+msgstr "Non lus"
+
+msgid "Starred conversations"
+msgstr "Suivis"
+
+msgid "Important conversations"
+msgstr "Importants"

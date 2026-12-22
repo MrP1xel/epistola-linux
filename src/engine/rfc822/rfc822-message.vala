@@ -666,6 +666,24 @@ public class Geary.RFC822.Message : BaseObject, EmailHeaderSet {
     }
 
     /**
+     * Local patch (geary-customized): values of every header with the
+     * given name, joined by ";", or null if there is none.
+     */
+    public string? get_all_header_values(string name) {
+        var values = new GLib.StringBuilder();
+        GMime.HeaderList headers = this.message.get_header_list();
+        int count = headers.get_count();
+        for (int i = 0; i < count; i++) {
+            GMime.Header header = headers.get_header_at(i);
+            if (Geary.Ascii.stri_equal(header.get_name(), name)) {
+                values.append(header.get_value());
+                values.append(";");
+            }
+        }
+        return values.len > 0 ? values.str : null;
+    }
+
+    /**
      * Returns the header of the message.
      */
     public Header get_header() {
