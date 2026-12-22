@@ -52,6 +52,7 @@ Rules-Requires-Root: no
 Package: geary
 Architecture: any
 Depends: gnome-keyring | kwalletmanager, ${misc:Depends}, ${shlibs:Depends}
+Recommends: gstreamer1.0-libav
 Provides: mail-reader, imap-client
 Description: lightweight email client designed for the GNOME desktop
  Geary is an email reader for GNOME designed to let you read your email

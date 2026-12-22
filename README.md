@@ -246,6 +246,7 @@ Quand un email contient un lien vers une vidéo YouTube ou une carte Google Maps
 - Liens reconnus : `youtube.com/watch?v=…` (avec le moment de départ `t=`), `youtu.be/…`, `youtube.com/shorts/…`, `/embed/…`, `/live/…` ; `google.com/maps/place/…`, `google.com/maps/@lat,lng,…`, `maps.google.com/?q=…`, `google.com/maps/search/…`, et les liens courts `maps.app.goo.gl/…`. Les itinéraires (`/maps/dir/…`) ne peuvent pas être intégrés sans clé d'API Google : ils restent de simples liens.
 - Les liens « déguisés » des newsletters, qui passent par un site de suivi des clics, ne sont pas reconnus.
 - Faire défiler la molette au-dessus du lecteur fait défiler l'email ; **Ctrl + molette** agit sur la carte (zoom). Les liens cliqués dans le lecteur s'ouvrent dans le navigateur.
+- **Décodeur requis** : le lecteur YouTube a besoin du paquet `gstreamer1.0-libav` (décodage AAC et H.264). Sans lui, la vidéo reste un carré noir. Le paquet de Geary modifié le recommande : `apt` l'installe en même temps, sauf si vous avez désactivé les recommandations.
 - **Vie privée** : les vidéos passent par `youtube-nocookie.com`, et le lecteur tourne dans un moteur web séparé de l'email, sans cookies conservés. Mais afficher une vidéo ou une carte contacte YouTube ou Google, comme une image distante. Dans **Préférences → Vidéos et cartes**, vous pouvez désactiver la fonction, ou désactiver **Les charger à l'ouverture de l'email** : un bouton **Afficher la vidéo** ou **Afficher la carte** les charge alors à la demande.
 
 ### Police d'écriture

@@ -379,6 +379,8 @@ Nouveau fichier : `src/client/components/components-font-settings.vala`, classe 
 - Taille : la vidéo prend la largeur disponible, 640 pixels au maximum (`Hdy.Clamp`), et sa hauteur en est déduite au format 16:9. La vue web ne demande aucune largeur, pour que sa taille ne détermine jamais la largeur qu'on lui donne, et les premières allocations, vides, sont ignorées : sinon la vidéo restait réduite à quelques pixels. La carte fait 320 pixels de haut sur toute la largeur.
 - Liens courts : suivis sans redirection automatique (5 sauts au plus) jusqu'à une adresse Google Maps complète. Sinon, un message indique que la carte ne peut pas être affichée.
 
+**Décodeur** : sans `gstreamer1.0-libav`, le moteur web ne peut lire ni l'AAC ni l'Opus en streaming (MSE). Le lecteur YouTube s'arrête alors sur l'erreur interne `html5.missingapi` et reste noir. `debian/control` ajoute donc `Recommends: gstreamer1.0-libav`.
+
 **Intégration** : `conversation-message.vala`, `add_media_embeds()`, appelée après le chargement du corps, place les lecteurs sous la vue web de l'email.
 
 **Réglages** : clés GSettings `embed-media` et `embed-media-autoload`, toutes deux activées par défaut. Elles apparaissent dans un groupe **Vidéos et cartes** de la page Préférences. Sans chargement automatique, un bouton **Afficher la vidéo** ou **Afficher la carte** charge chaque lecteur.
