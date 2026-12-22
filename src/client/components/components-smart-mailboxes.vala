@@ -18,8 +18,9 @@ public class Components.SmartMailboxes : Gtk.Box {
     public const string SMART_MAILBOXES_KEY = "smart-mailboxes";
     public const string SMART_MAILBOXES_INIT_KEY = "smart-mailboxes-initialized";
 
-    /** Fired when a smart mailbox is clicked. */
-    public signal void search_requested(string query);
+
+    /** A smart mailbox was chosen, by name. */
+    public signal void mailbox_requested(string name);
 
     /** The unified mailbox of all unread email was chosen. */
     public signal void unified_requested();
@@ -99,9 +100,9 @@ public class Components.SmartMailboxes : Gtk.Box {
                 unified_requested();
                 return;
             }
-            string? query = row.get_data<string>("query");
-            if (query != null) {
-                search_requested(normalize_query(query));
+            string? name = row.get_data<string>("name");
+            if (name != null) {
+                mailbox_requested(name);
             }
         });
         this.list.get_style_context().add_class("sidebar");
@@ -182,22 +183,11 @@ public class Components.SmartMailboxes : Gtk.Box {
         return load();
     }
 
-    /** Whether the given search text is one of the smart mailboxes. */
-    public bool is_smart_query(string text) {
-        string wanted = text.strip();
-        foreach (var item in load()) {
-            string name, query;
-            item.get("(ss)", out name, out query);
-            if (normalize_query(query).strip() == wanted) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     /** Sets the total and unread counts shown for the unified mailbox. */
     public void set_unified_counts(int total, int unread) {
         set_row_counts(this.unified_total_label, this.unified_unread_label, total, unread);
+        // Only the unread count makes sense for this mailbox
+        this.unified_total_label.hide();
     }
 
     /** Clears every count, for example while no account is selected. */
