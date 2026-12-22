@@ -917,10 +917,16 @@ public class Application.MainWindow :
      * its search results from every account.
      */
     internal async void show_smart_mailbox(string name) {
+        // Its own searches, not the ones used for counting: these
+        // keep an email that was just read while it is being read
         var folders = new Gee.ArrayList<Geary.Folder>();
         foreach (var count in this.mailbox_counts) {
             if (count.name == name) {
-                folders.add(count.total);
+                var view = new Geary.App.SearchFolder(
+                    count.total.account, count.total.account.local_folder_root
+                );
+                view.update_query(count.total.query);
+                folders.add(view);
             }
         }
         yield show_merged(folders, name);
@@ -1859,6 +1865,9 @@ public class Application.MainWindow :
             count.total = new Geary.App.SearchFolder(
                 account, account.local_folder_root
             );
+            // Counting only: an email that is read leaves the
+            // "is:unread" results, and so the count, straight away
+            count.total.keep_read_email = false;
             count.total.update_query(
                 account.new_search_query(
                     expr_factory.parse_query(normalized), normalized
@@ -1868,6 +1877,7 @@ public class Application.MainWindow :
             count.unread = new Geary.App.SearchFolder(
                 account, account.local_folder_root
             );
+            count.unread.keep_read_email = false;
             count.unread.update_query(
                 account.new_search_query(
                     expr_factory.parse_query(unread_query), unread_query
@@ -1909,9 +1919,22 @@ public class Application.MainWindow :
             if (context.inbox != null) {
                 total += context.inbox.properties.email_total;
                 unread += context.inbox.properties.email_unread;
+                // Follow every Inbox's count, not only the selected one
+                if (this.watched_inboxes.add(context.inbox)) {
+                    context.inbox.properties.notify["email-unread"].connect(
+                        on_watched_inbox_changed
+                    );
+                }
             }
         }
         this.smart_mailboxes.set_unified_counts(total, unread);
+    }
+
+    private Gee.Set<Geary.Folder> watched_inboxes =
+        new Gee.HashSet<Geary.Folder>();
+
+    private void on_watched_inbox_changed() {
+        update_unified_mailbox_counts();
     }
 
     private async void select_conversations(Gee.Collection<Geary.App.Conversation> to_select,

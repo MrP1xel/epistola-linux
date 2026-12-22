@@ -420,10 +420,83 @@ public class Components.SmartMailboxes : Gtk.Box {
 
         if (!this.drag_dest_wired) {
             this.drag_dest_wired = true;
+            // Not DestDefaults.ALL: its highlight would frame the whole
+            // list, while a line shows where the mailbox will land
             Gtk.drag_dest_set(
-                this.list, Gtk.DestDefaults.ALL, DRAG_TARGETS, Gdk.DragAction.MOVE
+                this.list,
+                Gtk.DestDefaults.MOTION | Gtk.DestDefaults.DROP,
+                DRAG_TARGETS,
+                Gdk.DragAction.MOVE
             );
+            this.list.drag_motion.connect(on_drag_motion);
+            this.list.drag_leave.connect((context, time) => {
+                clear_drop_line();
+            });
             this.list.drag_data_received.connect(on_drag_data_received);
+        }
+    }
+
+    // Row showing the drop line, and on which side of it
+    private Gtk.ListBoxRow? drop_row = null;
+
+    /**
+     * Where a drop at the given height would put the mailbox: the
+     * row to draw the line on, whether the line is above it, and the
+     * resulting position among the smart mailboxes.
+     */
+    private bool find_drop(int y,
+                           out Gtk.ListBoxRow? row,
+                           out bool above,
+                           out int position) {
+        row = null;
+        above = true;
+        position = 0;
+        int count = (int) load().length;
+        if (count == 0) {
+            return false;
+        }
+        Gtk.ListBoxRow? target = this.list.get_row_at_y(y);
+        if (target == null) {
+            // Below the last row
+            row = this.list.get_row_at_index(count);
+            above = false;
+            position = count;
+        } else if (target.get_data<bool>("unified")) {
+            // The unified mailbox stays first
+            row = this.list.get_row_at_index(1);
+            above = true;
+            position = 0;
+        } else {
+            var alloc = Gtk.Allocation();
+            target.get_allocation(out alloc);
+            row = target;
+            above = (y < alloc.y + alloc.height / 2);
+            position = target.get_index() - 1 + (above ? 0 : 1);
+        }
+        return row != null;
+    }
+
+    private bool on_drag_motion(Gtk.Widget widget, Gdk.DragContext context,
+                                int x, int y, uint time) {
+        Gtk.ListBoxRow? row;
+        bool above;
+        int position;
+        clear_drop_line();
+        if (find_drop(y, out row, out above, out position)) {
+            row.get_style_context().add_class(
+                above ? "geary-drop-above" : "geary-drop-below"
+            );
+            this.drop_row = row;
+        }
+        Gdk.drag_status(context, Gdk.DragAction.MOVE, time);
+        return true;
+    }
+
+    private void clear_drop_line() {
+        if (this.drop_row != null) {
+            this.drop_row.get_style_context().remove_class("geary-drop-above");
+            this.drop_row.get_style_context().remove_class("geary-drop-below");
+            this.drop_row = null;
         }
     }
 
@@ -432,33 +505,34 @@ public class Components.SmartMailboxes : Gtk.Box {
                                        int x, int y,
                                        Gtk.SelectionData data,
                                        uint info, uint time) {
+        clear_drop_line();
         var text = new GLib.StringBuilder();
         foreach (uint8 c in data.get_data_with_length()) {
             text.append_c((char) c);
         }
         int from_index = int.parse(text.str);
         GLib.Variant[] items = load();
-        if (from_index < 0 || from_index >= items.length) {
+        Gtk.ListBoxRow? row = null;
+        bool above = true;
+        int position = 0;
+        if (from_index < 0 || from_index >= items.length ||
+            !find_drop(y, out row, out above, out position)) {
             Gtk.drag_finish(context, false, false, time);
             return;
         }
 
-        Gtk.ListBoxRow? target = this.list.get_row_at_y(y);
-        int to_index = (int) items.length - 1;
-        if (target != null) {
-            to_index = target.get_index() - 1;
-            if (to_index < 0) {
-                to_index = 0;
-            }
+        // Removing the mailbox first shifts the ones after it
+        if (position > from_index) {
+            position--;
         }
-
-        var reordered = new Gee.ArrayList<GLib.Variant>();
-        reordered.add_all_array(items);
-        var moved = reordered.remove_at(from_index);
-        reordered.insert(to_index.clamp(0, reordered.size), moved);
-        save(reordered.to_array());
-
-        Gtk.drag_finish(context, true, true, time);
+        if (position != from_index) {
+            var reordered = new Gee.ArrayList<GLib.Variant>();
+            reordered.add_all_array(items);
+            var moved = reordered.remove_at(from_index);
+            reordered.insert(position.clamp(0, reordered.size), moved);
+            save(reordered.to_array());
+        }
+        Gtk.drag_finish(context, true, false, time);
     }
 
     private void update_row_icon(Gtk.Image icon, string name) {

@@ -131,7 +131,16 @@ public class Sidebar.Tree : Gtk.TreeView {
         // It Would Be Nice if the target entries and actions were gleaned by querying each
         // Sidebar.Entry as it was added, but that's a tad too complicated for our needs
         // currently
-        enable_model_drag_dest(target_entries, actions);
+        // Local patch (geary-customized): rows can also be dragged
+        // onto each other to reorder them, see can_reorder()
+        Gtk.TargetEntry[] dest_targets = {};
+        foreach (var target in target_entries) {
+            dest_targets += target;
+        }
+        foreach (var target in REORDER_TARGETS) {
+            dest_targets += target;
+        }
+        enable_model_drag_dest(dest_targets, actions | Gdk.DragAction.MOVE);
 
         // Drag source removed as per http://redmine.yorba.org/issues/4701
         //
@@ -193,11 +202,89 @@ public class Sidebar.Tree : Gtk.TreeView {
 
     private void on_drag_begin(Gdk.DragContext ctx) {
         is_internal_drag_in_progress = true;
+        this.reorder_source = this.press_entry;
     }
 
     private void on_drag_end(Gdk.DragContext ctx) {
         is_internal_drag_in_progress = false;
         internal_drag_source_entry = null;
+        this.reorder_source = null;
+    }
+
+    // Local patch (geary-customized): reordering rows by drag and drop
+    private const Gtk.TargetEntry[] REORDER_TARGETS = {
+        { "GEARY_SIDEBAR_ROW", Gtk.TargetFlags.SAME_WIDGET, 0 }
+    };
+
+    // Reorderable entry last pressed, and the one being dragged
+    private Sidebar.Entry? press_entry = null;
+    private Sidebar.Entry? reorder_source = null;
+
+    /** Whether the given entry can be dragged to reorder it. */
+    protected virtual bool can_reorder(Sidebar.Entry entry) {
+        return false;
+    }
+
+    /** Whether an entry being dragged can be placed next to another. */
+    protected virtual bool can_reorder_onto(Sidebar.Entry moved, Sidebar.Entry target) {
+        return false;
+    }
+
+    /** Places an entry just before or after another one. */
+    protected virtual void reorder_entry(Sidebar.Entry moved,
+                                         Sidebar.Entry target,
+                                         bool before) {
+    }
+
+    /** Lets a press on a reorderable row start a drag, and only those. */
+    private void update_reorder_source(Gtk.TreePath? path) {
+        this.press_entry = null;
+        if (path != null) {
+            EntryWrapper? wrapper = get_wrapper_at_path(path);
+            if (wrapper != null && can_reorder(wrapper.entry)) {
+                this.press_entry = wrapper.entry;
+            }
+        }
+        if (this.press_entry != null) {
+            enable_model_drag_source(
+                Gdk.ModifierType.BUTTON1_MASK,
+                REORDER_TARGETS,
+                Gdk.DragAction.MOVE
+            );
+        } else {
+            unset_rows_drag_source();
+        }
+    }
+
+    /**
+     * Where a reordering drop at this position would go: the target
+     * entry and its path, and whether before it. False if the
+     * dragged entry cannot go there.
+     */
+    private bool find_reorder_drop(int x, int y,
+                                   out Gtk.TreePath? path,
+                                   out Sidebar.Entry? target,
+                                   out bool before) {
+        target = null;
+        before = true;
+        path = null;
+        Gtk.TreeViewDropPosition pos = Gtk.TreeViewDropPosition.BEFORE;
+        Gtk.TreePath? found = null;
+        if (this.reorder_source == null ||
+            !get_dest_row_at_pos(x, y, out found, out pos) ||
+            found == null) {
+            return false;
+        }
+        path = found;
+        EntryWrapper? wrapper = get_wrapper_at_path(path);
+        if (wrapper == null ||
+            !can_reorder_onto(this.reorder_source, wrapper.entry)) {
+            return false;
+        }
+        target = wrapper.entry;
+        before = (pos == Gtk.TreeViewDropPosition.BEFORE ||
+                  pos == Gtk.TreeViewDropPosition.INTO_OR_BEFORE);
+        return true;
     }
 
     private bool on_drag_motion (Gdk.DragContext context, int x, int y, uint time_) {
@@ -829,6 +916,9 @@ public class Sidebar.Tree : Gtk.TreeView {
 
     public override bool button_press_event(Gdk.EventButton event) {
         Gtk.TreePath? path = get_path_from_event(event);
+        if (event.button == 1 && event.type == Gdk.EventType.BUTTON_PRESS) {
+            update_reorder_source(path);
+        }
 
         if (event.button == 3 && event.type == Gdk.EventType.BUTTON_PRESS) {
             // single right click
@@ -926,6 +1016,11 @@ public class Sidebar.Tree : Gtk.TreeView {
 
     public override void drag_data_get(Gdk.DragContext context, Gtk.SelectionData selection_data,
         uint info, uint time) {
+        if (this.reorder_source != null) {
+            // The entry itself is known, the data only has to exist
+            selection_data.set(selection_data.get_target(), 8, "row".data);
+            return;
+        }
         InternalDragSourceEntry? drag_source = null;
 
         if (internal_drag_source_entry != null) {
@@ -955,6 +1050,19 @@ public class Sidebar.Tree : Gtk.TreeView {
 
     public override void drag_data_received(Gdk.DragContext context, int x, int y,
         Gtk.SelectionData selection_data, uint info, uint time) {
+
+        // Local patch (geary-customized): a row dropped to reorder it
+        if (this.reorder_source != null) {
+            Gtk.TreePath? drop_path;
+            Sidebar.Entry? target;
+            bool before;
+            bool ok = find_reorder_drop(x, y, out drop_path, out target, out before);
+            if (ok) {
+                reorder_entry(this.reorder_source, target, before);
+            }
+            Gtk.drag_finish(context, ok, false, time);
+            return;
+        }
 
         Gtk.TreePath path;
         Gtk.TreeViewDropPosition pos;
@@ -1002,6 +1110,26 @@ public class Sidebar.Tree : Gtk.TreeView {
     public override bool drag_motion(Gdk.DragContext context, int x, int y, uint time) {
         // call the base signal to get rows with children to spring open
         base.drag_motion(context, x, y, time);
+
+        // Local patch (geary-customized): when reordering, a line
+        // shows where the row will go, and only where it can go
+        if (this.reorder_source != null) {
+            Gtk.TreePath? drop_path;
+            Sidebar.Entry? target;
+            bool before;
+            if (find_reorder_drop(x, y, out drop_path, out target, out before)) {
+                set_drag_dest_row(
+                    drop_path,
+                    before ? Gtk.TreeViewDropPosition.BEFORE
+                           : Gtk.TreeViewDropPosition.AFTER
+                );
+                Gdk.drag_status(context, Gdk.DragAction.MOVE, time);
+            } else {
+                set_drag_dest_row(null, Gtk.TreeViewDropPosition.BEFORE);
+                Gdk.drag_status(context, 0, time);
+            }
+            return true;
+        }
 
         Gtk.TreePath path;
         Gtk.TreeViewDropPosition pos;

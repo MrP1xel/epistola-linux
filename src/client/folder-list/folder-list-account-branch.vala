@@ -93,6 +93,12 @@ public class FolderList.AccountBranch : Sidebar.Branch {
         if (a is Sidebar.Grouping || b is Sidebar.Grouping)
             return special_grouping_comparator(a, b);
 
+        // Local patch (geary-customized): order chosen by drag and drop
+        int chosen = FolderOrder.compare(a, b);
+        if (chosen != 0) {
+            return chosen;
+        }
+
         FolderEntry entry_a = (FolderEntry) a;
         FolderEntry entry_b = (FolderEntry) b;
         Geary.Folder.SpecialUse type_a = entry_a.folder.used_as;
@@ -120,6 +126,11 @@ public class FolderList.AccountBranch : Sidebar.Branch {
     }
 
     private static int normal_folder_comparator(Sidebar.Entry a, Sidebar.Entry b) {
+        // Local patch (geary-customized): order chosen by drag and drop
+        int chosen = FolderOrder.compare(a, b);
+        if (chosen != 0) {
+            return chosen;
+        }
         // Non-special folders are compared based on name.
         return a.get_sidebar_name().collate(b.get_sidebar_name());
     }

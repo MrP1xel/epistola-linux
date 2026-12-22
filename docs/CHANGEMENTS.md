@@ -457,7 +457,16 @@ Présentation de la liste des conversations inspirée d'Apple Mail (fichiers `ui
 - Pour chaque boîte et chaque compte, `application-main-window.vala` garde deux `Geary.App.SearchFolder` (la requête, et la requête suivie de `is:unread`). Les nombres affichés sont la somme sur les comptes. Cliquer sur la boîte ouvre la première de ces recherches de chaque compte, fusionnées dans une seule liste avec la couleur du compte sur chaque email (le même mécanisme que la boîte « Tous les non lus », généralisé dans `show_merged()`). La liste et les compteurs viennent donc des mêmes recherches et concordent toujours.
 - Les nombres portent sur les emails que Geary a déjà téléchargés sur l'ordinateur, comme la recherche elle-même.
 - La boîte « Tous les non lus » n'affiche plus que son nombre de non-lus : son total (tous les emails des boîtes de réception) prêtait à confusion.
-- Non fait : un repère visuel (ligne d'insertion) pendant le glissement. Le curseur change et la boîte se déplace une fois déposée, mais rien n'indique à l'avance où elle atterrira.
+- **Ligne de dépôt** : pendant le glissement d'une boîte intelligente, une ligne de la couleur d'accentuation montre où elle sera placée (au-dessus ou au-dessous de la boîte survolée, selon la moitié de la ligne). Classes CSS `geary-drop-above`/`geary-drop-below`.
+- **Compteurs en direct** : les recherches de comptage ne gardent plus un email qui vient d'être lu dans les résultats « non lus » (`SearchFolder.keep_read_email = false`), donc le nombre baisse dès la lecture. Ouvrir une boîte intelligente crée ses propres recherches, qui gardent ce comportement, pour qu'un email ne disparaisse pas de la liste pendant qu'on le lit. Le nombre de « Tous les non lus » suit les boîtes de réception de tous les comptes, pas seulement celle du compte sélectionné.
+
+## 23. Réorganiser les dossiers par glisser-déposer
+
+Les dossiers de la colonne de gauche (dossiers spéciaux comme les dossiers et libellés créés par l'utilisateur) se déplacent par glisser-déposer, **à l'intérieur d'un même compte et d'un même niveau** : on ne peut pas faire passer un dossier d'un compte à un autre ni dans un autre dossier, ce qui reviendrait à le déplacer sur le serveur. Une ligne montre où le dossier sera placé, et seulement là où il peut aller.
+
+- `sidebar-tree.vala` : le `Gtk.TreeView` de la barre latérale active une source de glissement seulement quand on appuie sur une ligne déplaçable (`can_reorder()`), avec une cible interne `GEARY_SIDEBAR_ROW`. Pendant le glissement, `set_drag_dest_row(BEFORE/AFTER)` dessine la ligne d'insertion ; au dépôt, `reorder_entry()` est appelé. Le glisser-déposer des conversations vers un dossier fonctionne comme avant.
+- `folder-list-tree.vala` : implémente ces trois méthodes pour les dossiers d'un même compte et d'un même parent.
+- `folder-list-folder-order.vala` (nouveau) : l'ordre choisi est enregistré dans la nouvelle clé GSettings `folder-order` (liste de clés « identifiant du compte + chemin du dossier »). Les comparateurs de `folder-list-account-branch.vala` le consultent en premier ; les dossiers jamais déplacés gardent l'ordre habituel, après ceux qui l'ont été. Le curseur change et la boîte se déplace une fois déposée, mais rien n'indique à l'avance où elle atterrira.
 - Vérifié avec une maquette hors écran du rendu des lignes et de leurs compteurs.
 
 ---

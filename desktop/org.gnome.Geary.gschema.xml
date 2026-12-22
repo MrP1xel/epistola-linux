@@ -33,6 +33,12 @@
         <description>Saved searches shown below the folder list, as (name, search query) pairs.</description>
     </key>
 
+    <key name="folder-order" type="as">
+        <default>[]</default>
+        <summary>Folder order</summary>
+        <description>Order chosen by drag and drop for folders in the folder list, as "account id" + newline + "folder path" keys. Folders not listed keep their usual order, after the listed ones.</description>
+    </key>
+
     <key name="load-sender-logos" type="b">
         <default>true</default>
         <summary>Load sender logos</summary>

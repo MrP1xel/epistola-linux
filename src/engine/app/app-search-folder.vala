@@ -507,6 +507,16 @@ public class Geary.App.SearchFolder :
         }
     }
 
+    /**
+     * Local patch (geary-customized): whether email that becomes read
+     * stays in "is:unread" results until the search is run again.
+     *
+     * Useful for a folder that is being looked at, so an email does
+     * not vanish while being read; a folder only used for counting
+     * turns it off so its count follows straight away.
+     */
+    public bool keep_read_email { get; set; default = true; }
+
     /** Whether the query looks for unread email (`is:unread`). */
     private bool query_has_unread_term() {
         if (this.query != null) {
@@ -536,7 +546,7 @@ public class Geary.App.SearchFolder :
             // is run again: opening an email marks it read, and it
             // should not vanish from "is:unread" while being read.
             var keep = new Gee.HashSet<EmailIdentifier>();
-            if (query_has_unread_term()) {
+            if (this.keep_read_email && query_has_unread_term()) {
                 foreach (var entry in flag_map.entries) {
                     if (!entry.value.is_unread()) {
                         keep.add(entry.key);

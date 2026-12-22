@@ -51,6 +51,69 @@ public class FolderList.Tree : Sidebar.Tree, Geary.BaseInterface {
         queue_draw();
     }
 
+    // Local patch (geary-customized): reordering folders by drag and
+    // drop, among the folders of the same account and level
+
+    private AccountBranch? find_account_branch(Sidebar.Entry entry) {
+        foreach (var branch in this.account_branches.values) {
+            if (branch.has_entry(entry)) {
+                return branch;
+            }
+        }
+        return null;
+    }
+
+    protected override bool can_reorder(Sidebar.Entry entry) {
+        return entry is FolderEntry && find_account_branch(entry) != null;
+    }
+
+    protected override bool can_reorder_onto(Sidebar.Entry moved,
+                                             Sidebar.Entry target) {
+        if (moved == target || !(target is FolderEntry)) {
+            return false;
+        }
+        AccountBranch? branch = find_account_branch(moved);
+        return (
+            branch != null &&
+            branch.has_entry(target) &&
+            branch.get_parent(moved) == branch.get_parent(target)
+        );
+    }
+
+    protected override void reorder_entry(Sidebar.Entry moved,
+                                          Sidebar.Entry target,
+                                          bool before) {
+        AccountBranch? branch = find_account_branch(moved);
+        Sidebar.Entry? parent = (branch != null) ? branch.get_parent(moved) : null;
+        if (parent == null) {
+            return;
+        }
+
+        // The folders of this level, in their current order
+        var entries = new Gee.ArrayList<FolderEntry>();
+        Gee.List<Sidebar.Entry>? children = branch.get_children(parent);
+        if (children != null) {
+            foreach (var child in children) {
+                var folder_entry = child as FolderEntry;
+                if (folder_entry != null && child != moved) {
+                    entries.add(folder_entry);
+                }
+            }
+        }
+        int index = entries.index_of((FolderEntry) target);
+        if (index < 0) {
+            return;
+        }
+        entries.insert(before ? index : index + 1, (FolderEntry) moved);
+
+        var folders = new Gee.ArrayList<Geary.Folder>();
+        foreach (var entry in entries) {
+            folders.add(entry.folder);
+        }
+        FolderOrder.set_order(folders);
+        branch.reorder_children(parent, false);
+    }
+
     ~Tree() {
         Components.FolderColors.get_default().changed.disconnect(on_colors_changed);
         base_unref();

@@ -649,3 +649,11 @@ row.conversation-list.important .important-button image {
 .geary-smart-mailbox-total {
   font-size: 0.85em;
 }
+
+/* Local patch (geary-customized): where a dragged smart mailbox will land */
+row.geary-drop-above {
+  box-shadow: inset 0 2px 0 0 @theme_selected_bg_color;
+}
+row.geary-drop-below {
+  box-shadow: inset 0 -2px 0 0 @theme_selected_bg_color;
+}
