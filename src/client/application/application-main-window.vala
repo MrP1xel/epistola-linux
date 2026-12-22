@@ -1171,6 +1171,14 @@ public class Application.MainWindow :
                 this.folder_list.set_search(
                     this.application.engine, context.search
                 );
+                // Local patch (geary-customized): a smart mailbox only
+                // shows email in the Inbox, like its counts; a search
+                // typed in the search bar still covers every folder
+                context.search.set_only_in_folder(
+                    (context.inbox != null &&
+                     this.smart_mailboxes.is_smart_query(query_text))
+                    ? context.inbox.path : null
+                );
                 context.search.update_query(query);
             } catch (GLib.Error error) {
                 handle_error(context.account.information, error);
@@ -1811,9 +1819,11 @@ public class Application.MainWindow :
 
     private Gee.List<MailboxCount> mailbox_counts =
         new Gee.ArrayList<MailboxCount>();
+    private bool mailbox_counts_need_inbox = false;
     private uint mailbox_counts_generation = 0;
 
     private void rebuild_mailbox_counts() {
+        this.mailbox_counts_need_inbox = false;
         this.mailbox_counts_generation++;
         this.mailbox_counts.clear();
 
@@ -1843,9 +1853,21 @@ public class Application.MainWindow :
                 account.information
             );
             string normalized = Components.SmartMailboxes.normalize_query(query);
+            Geary.Folder? inbox = null;
+            foreach (AccountContext context in this.controller.get_account_contexts()) {
+                if (context.account == account) {
+                    inbox = context.inbox;
+                }
+            }
+            if (inbox == null) {
+                // Retried once the Inbox is known, from the headerbar update
+                this.mailbox_counts_need_inbox = true;
+                return;
+            }
             count.total = new Geary.App.SearchFolder(
                 account, account.local_folder_root
             );
+            count.total.set_only_in_folder(inbox.path);
             count.total.update_query(
                 account.new_search_query(
                     expr_factory.parse_query(normalized), normalized
@@ -1855,6 +1877,7 @@ public class Application.MainWindow :
             count.unread = new Geary.App.SearchFolder(
                 account, account.local_folder_root
             );
+            count.unread.set_only_in_folder(inbox.path);
             count.unread.update_query(
                 account.new_search_query(
                     expr_factory.parse_query(unread_query), unread_query
@@ -2152,6 +2175,12 @@ public class Application.MainWindow :
         // counts are not tied to the selected folder, so they are
         // refreshed opportunistically whenever the headerbar is
         update_unified_mailbox_counts();
+        if (this.mailbox_counts_need_inbox) {
+            AccountContext? selected = get_selected_account_context();
+            if (selected != null && selected.inbox != null) {
+                rebuild_mailbox_counts();
+            }
+        }
         if (this.unified_active) {
             // Translators: Title of the unified mailbox of unread email
             this.conversation_list_headerbar.folder = _("All unread");

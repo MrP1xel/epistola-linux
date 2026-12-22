@@ -233,7 +233,7 @@ Dans un email ouvert, la bulle avec les initiales de l'expéditeur est remplacé
 
 ### Compteurs et réorganisation des boîtes intelligentes
 
-Chaque boîte intelligente, et la boîte unifiée, affiche son **nombre total de messages** et, dans une pastille, son **nombre de non lus**. Les boîtes intelligentes (pas la boîte unifiée, toujours en tête) se **réorganisent par glisser-déposer** : le nouvel ordre est conservé.
+Chaque boîte intelligente, et la boîte unifiée, affiche son **nombre total de messages** et, dans une pastille, son **nombre de non lus**. Les boîtes intelligentes ne portent que sur la boîte de réception du compte. Les boîtes intelligentes (pas la boîte unifiée, toujours en tête) se **réorganisent par glisser-déposer** : le nouvel ordre est conservé.
 
 ### Liste des emails façon Apple Mail
 

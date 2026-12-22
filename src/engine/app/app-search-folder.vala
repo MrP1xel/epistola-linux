@@ -168,6 +168,33 @@ public class Geary.App.SearchFolder :
     }
 
     /**
+     * Local patch (geary-customized): restricts results to email
+     * that is in the given folder (for example the Inbox), or lifts
+     * the restriction with null.
+     *
+     * Excluding every other folder would not work: with Gmail, an
+     * Inbox email is also in "All Mail", and an email found in an
+     * excluded folder is dropped altogether. Results are instead
+     * kept only if one of their locations is this folder.
+     */
+    public void set_only_in_folder(FolderPath? path) {
+        bool changed = (path == null)
+            ? this.only_in_folder != null
+            : (this.only_in_folder == null || !this.only_in_folder.equal_to(path));
+        if (!changed) {
+            return;
+        }
+        this.only_in_folder = path;
+        if (this.query != null) {
+            this.executing.cancel();
+            this.executing = new GLib.Cancellable();
+            this.update.begin();
+        }
+    }
+
+    private FolderPath? only_in_folder = null;
+
+    /**
      * Cancels and clears the search query and results.
      *
      * The {@link query} property will be set to null.
@@ -645,7 +672,10 @@ public class Geary.App.SearchFolder :
             Gee.Collection<EmailIdentifier>? id_results =
                 yield this.account.local_search_async(
                     this.query,
-                    MAX_RESULT_EMAILS,
+                    // Local patch (geary-customized): results are
+                    // filtered by folder afterwards, so allow more
+                    this.only_in_folder != null
+                        ? MAX_RESULT_EMAILS * 20 : MAX_RESULT_EMAILS,
                     0,
                     this.exclude_folders,
                     add_ids, // If null, will search all local email
@@ -675,6 +705,45 @@ public class Geary.App.SearchFolder :
                         removed.add(entry.id);
                     }
                 }
+            }
+
+            // Local patch (geary-customized): keep only email that
+            // is in the requested folder
+            if (id_results != null && this.only_in_folder != null) {
+                var locations = yield this.account.get_containing_folders_async(
+                    id_results, cancellable
+                );
+                var kept = new Gee.ArrayList<EmailIdentifier>();
+                foreach (var id in id_results) {
+                    bool in_folder = false;
+                    if (locations != null) {
+                        foreach (var path in locations.get(id)) {
+                            if (path != null && path.equal_to(this.only_in_folder)) {
+                                in_folder = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (in_folder) {
+                        kept.add(id);
+                    }
+                }
+                // Email no longer in the folder must also leave the
+                // results when the whole search is redone
+                if (add_ids == null) {
+                    var kept_set = new Gee.HashSet<EmailIdentifier>();
+                    kept_set.add_all(kept);
+                    var existing = ids.map_iterator();
+                    while (existing.next()) {
+                        if (!kept_set.contains(existing.get_key())) {
+                            var entry = existing.get_value();
+                            existing.unset();
+                            entries.remove(entry);
+                            removed.add(entry.id);
+                        }
+                    }
+                }
+                id_results = kept.is_empty ? null : kept;
             }
 
             if (id_results != null) {

@@ -182,6 +182,19 @@ public class Components.SmartMailboxes : Gtk.Box {
         return load();
     }
 
+    /** Whether the given search text is one of the smart mailboxes. */
+    public bool is_smart_query(string text) {
+        string wanted = text.strip();
+        foreach (var item in load()) {
+            string name, query;
+            item.get("(ss)", out name, out query);
+            if (normalize_query(query).strip() == wanted) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** Sets the total and unread counts shown for the unified mailbox. */
     public void set_unified_counts(int total, int unread) {
         set_row_counts(this.unified_total_label, this.unified_unread_label, total, unread);
@@ -323,7 +336,6 @@ public class Components.SmartMailboxes : Gtk.Box {
         row.set_data<string>("name", name);
         row.set_data<string>("query", query);
         row.tooltip_text = query;
-        setup_drag(row);
 
         var box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
         box.margin_start = 12;
@@ -373,7 +385,12 @@ public class Components.SmartMailboxes : Gtk.Box {
         row.set_data<Gtk.Label>("unread_label", counts.get_data<Gtk.Label>("unread"));
         box.pack_end(counts, false, false, 0);
 
-        row.add(box);
+        // A list box row has no window of its own, so it cannot
+        // start a drag: an event box around its contents does
+        var handle = new Gtk.EventBox();
+        handle.add(box);
+        setup_drag(row, handle);
+        row.add(handle);
         return row;
     }
 
@@ -388,11 +405,24 @@ public class Components.SmartMailboxes : Gtk.Box {
 
     private bool drag_dest_wired = false;
 
-    private void setup_drag(Gtk.ListBoxRow row) {
+    private void setup_drag(Gtk.ListBoxRow row, Gtk.EventBox handle) {
         Gtk.drag_source_set(
-            row, Gdk.ModifierType.BUTTON1_MASK, DRAG_TARGETS, Gdk.DragAction.MOVE
+            handle, Gdk.ModifierType.BUTTON1_MASK, DRAG_TARGETS, Gdk.DragAction.MOVE
         );
-        row.drag_data_get.connect((widget, context, data, info, time) => {
+        handle.drag_begin.connect((context) => {
+            // Show the row itself under the pointer while dragging
+            var alloc = Gtk.Allocation();
+            row.get_allocation(out alloc);
+            var surface = new Cairo.ImageSurface(
+                Cairo.Format.ARGB32, alloc.width, alloc.height
+            );
+            var cr = new Cairo.Context(surface);
+            row.get_style_context().add_class("geary-smart-mailbox-dragging");
+            row.draw(cr);
+            row.get_style_context().remove_class("geary-smart-mailbox-dragging");
+            Gtk.drag_set_icon_surface(context, surface);
+        });
+        handle.drag_data_get.connect((widget, context, data, info, time) => {
             int from_index = row.get_index() - 1;
             uint8[] bytes = "%d".printf(from_index).data;
             data.set(data.get_target(), 8, bytes);
@@ -412,7 +442,11 @@ public class Components.SmartMailboxes : Gtk.Box {
                                        int x, int y,
                                        Gtk.SelectionData data,
                                        uint info, uint time) {
-        int from_index = int.parse((string) data.get_data());
+        var text = new GLib.StringBuilder();
+        foreach (uint8 c in data.get_data_with_length()) {
+            text.append_c((char) c);
+        }
+        int from_index = int.parse(text.str);
         GLib.Variant[] items = load();
         if (from_index < 0 || from_index >= items.length) {
             Gtk.drag_finish(context, false, false, time);
