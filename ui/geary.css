@@ -670,3 +670,17 @@ row.geary-drop-below {
   font-size: .8em;
   font-weight: bold;
 }
+
+/* Local patch (geary-customized): clear drop line in the folder list */
+treeview.view.sidebar:drop(active) {
+  border-style: solid none;
+  border-width: 2px;
+  border-color: @theme_selected_bg_color;
+  box-shadow: none;
+}
+treeview.view.sidebar:drop(active).before {
+  border-bottom-style: none;
+}
+treeview.view.sidebar:drop(active).after {
+  border-top-style: none;
+}

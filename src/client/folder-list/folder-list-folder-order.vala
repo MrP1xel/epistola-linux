@@ -82,7 +82,13 @@ namespace FolderList.FolderOrder {
         foreach (string key in all) {
             positions.set(key, i++);
         }
-        settings.set_strv(KEY, all.to_array());
+        // Not all.to_array(): that array is not null-terminated, which
+        // set_strv() requires, and passing it crashed the app
+        string[] saved = {};
+        foreach (string key in all) {
+            saved += key;
+        }
+        settings.set_strv(KEY, saved);
     }
 
     private const string ACCOUNT_KEY = "account-order";

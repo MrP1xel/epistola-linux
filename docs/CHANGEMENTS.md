@@ -481,6 +481,15 @@ Les dossiers de la colonne de gauche (dossiers spéciaux comme les dossiers et l
 
 ---
 
+## 25. Plantage au déplacement d'un dossier, compteurs incomplets
+
+- **Plantage** : déposer un dossier fermait Geary. `FolderOrder.set_order()` passait à `set_strv()` le tableau de `Gee.to_array()`, qui n'est pas terminé par un nul. La liste est maintenant construite élément par élément. Le déplacement des comptes n'était pas touché.
+- **Compteurs incomplets** : les recherches du compte Gmail partaient avant l'ouverture de sa base (« Database not open ») et n'étaient pas relancées. Un compte n'est désormais cherché qu'une fois sa boîte de réception connue, et `on_folders_available` relance le calcul quand un autre compte devient prêt.
+- **Ligne de dépôt des dossiers** : un trait de la couleur d'accentuation, au-dessus ou au-dessous du dossier survolé.
+- Vérifié dans Geary sur un serveur X séparé (déplacement d'un dossier, compteurs), et le trait sur un banc d'essai de la colonne.
+
+---
+
 ## 4. Empaquetage
 
 - Le dépôt part du source Ubuntu `geary_44.1-2build2.dsc`, téléchargé depuis `archive.ubuntu.com` (sommes SHA-256 vérifiées).

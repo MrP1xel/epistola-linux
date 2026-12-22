@@ -415,10 +415,10 @@ public class Components.SmartMailboxes : Gtk.Box {
             handle, Gdk.ModifierType.BUTTON1_MASK, DRAG_TARGETS, Gdk.DragAction.MOVE
         );
         handle.drag_begin.connect((context) => {
-            Gtk.drag_set_icon_surface(
-                context,
-                Sidebar.Tree.drag_icon(row, row.get_data<string>("name"))
+            var icon = Sidebar.Tree.drag_icon(
+                row, row.get_data<string>("name")
             );
+            Gtk.drag_set_icon_surface(context, icon);
         });
         handle.drag_data_get.connect((widget, context, data, info, time) => {
             int from_index = row.get_index() - 1;

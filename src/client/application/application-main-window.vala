@@ -1861,11 +1861,33 @@ public class Application.MainWindow :
     private void rebuild_mailbox_counts() {
         this.mailbox_counts.clear();
         this.smart_mailboxes.clear_mailbox_counts();
-        foreach (var item in this.smart_mailboxes.get_entries()) {
-            string name, query;
-            item.get("(ss)", out name, out query);
-            foreach (AccountContext context in this.controller.get_account_contexts()) {
+        this.counted_accounts.clear();
+        foreach (AccountContext context in this.controller.get_account_contexts()) {
+            // An account can only be searched once its database is
+            // open, which its Inbox being known shows. Others are
+            // picked up by check_mailbox_count_accounts()
+            if (context.inbox == null) {
+                continue;
+            }
+            this.counted_accounts.add(context.account);
+            foreach (var item in this.smart_mailboxes.get_entries()) {
+                string name, query;
+                item.get("(ss)", out name, out query);
                 add_mailbox_count(context.account, name, query);
+            }
+        }
+    }
+
+    private Gee.Set<Geary.Account> counted_accounts =
+        new Gee.HashSet<Geary.Account>();
+
+    /** Searches again once another account has become ready. */
+    private void check_mailbox_count_accounts() {
+        foreach (AccountContext context in this.controller.get_account_contexts()) {
+            if (context.inbox != null &&
+                !this.counted_accounts.contains(context.account)) {
+                queue_rebuild_mailbox_counts();
+                return;
             }
         }
     }
@@ -2627,11 +2649,18 @@ public class Application.MainWindow :
         foreach (var name in names) {
             push_mailbox_count(name);
         }
+        this.counted_accounts.remove(account.account);
         this.remove_account.begin(account, to_select);
     }
 
     private void on_folders_available(Gee.Collection<FolderContext> available) {
         add_folders(available);
+        // Local patch (geary-customized): once the other handlers of
+        // this signal have run, so the Inbox is recorded
+        GLib.Idle.add(() => {
+                check_mailbox_count_accounts();
+                return GLib.Source.REMOVE;
+            });
     }
 
     private void on_folders_unavailable(Gee.Collection<FolderContext> unavailable) {
