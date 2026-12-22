@@ -708,7 +708,7 @@ public class Application.Client : Gtk.Application {
         }
     }
 
-    public async void show_preferences() {
+    public async void show_preferences(bool signatures = false) {
         yield this.present();
 
         Components.PreferencesWindow prefs = new Components.PreferencesWindow(
@@ -716,6 +716,9 @@ public class Application.Client : Gtk.Application {
             this.controller.plugins
         );
         prefs.show();
+        if (signatures) {
+            prefs.show_signatures();
+        }
     }
 
     public async void new_composer(Geary.RFC822.MailboxAddress? to = null) {

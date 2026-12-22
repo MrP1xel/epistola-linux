@@ -4590,3 +4590,72 @@ msgstr "Thème de couleurs"
 
 msgid "Colours of Geary's interface, applied straight away."
 msgstr "Les couleurs de l’interface de Geary, appliquées tout de suite."
+
+msgid "New signature"
+msgstr "Nouvelle signature"
+
+msgid "Edit signature"
+msgstr "Modifier la signature"
+
+msgid "For example Work"
+msgstr "Par exemple Travail"
+
+msgid "Text colour"
+msgstr "Couleur du texte"
+
+msgid "Add a link"
+msgstr "Ajouter un lien"
+
+msgid "Insert"
+msgstr "Insérer"
+
+msgid "Signatures"
+msgstr "Signatures"
+
+msgid "Your signatures"
+msgstr "Vos signatures"
+
+msgid "Automatic signature"
+msgstr "Signature automatique"
+
+msgid "Added to new emails. It can be replaced while writing, with the Signature button."
+msgstr "Ajoutée aux nouveaux emails et aux réponses. Vous pouvez la remplacer pendant l’écriture, avec le bouton Signature."
+
+msgid "Add a signature"
+msgstr "Ajouter une signature"
+
+msgid "All addresses"
+msgstr "Toutes les adresses"
+
+msgid "Edit this signature"
+msgstr "Modifier cette signature"
+
+msgid "Remove this signature"
+msgstr "Supprimer cette signature"
+
+msgid "Account's signature"
+msgstr "Signature du compte"
+
+msgid "Same as all addresses"
+msgstr "Comme toutes les adresses"
+
+msgid "No signature"
+msgstr "Aucune signature"
+
+msgid "Remove the signature “%s”?"
+msgstr "Supprimer la signature « %s » ?"
+
+msgid "Choose the signature of this email"
+msgstr "Choisir la signature de cet email"
+
+msgid "Manage signatures…"
+msgstr "Gérer les signatures…"
+
+msgid "Bold"
+msgstr "Gras"
+
+msgid "Italic"
+msgstr "Italique"
+
+msgid "Underline"
+msgstr "Souligné"

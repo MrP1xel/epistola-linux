@@ -13,7 +13,14 @@ public class Sidebar.Branch : Geary.BaseObject {
         HIDE_IF_EMPTY,
         AUTO_OPEN_ON_NEW_CHILD,
         STARTUP_EXPAND_TO_FIRST_CHILD,
-        STARTUP_OPEN_GROUPING;
+        STARTUP_OPEN_GROUPING,
+        // Local patch (geary-customized): stays closed until the
+        // person opens it, even when entries are added
+        START_COLLAPSED;
+
+        public bool is_start_collapsed() {
+            return (this & START_COLLAPSED) != 0;
+        }
 
         public bool is_hide_if_empty() {
             return (this & HIDE_IF_EMPTY) != 0;
@@ -227,6 +234,10 @@ public class Sidebar.Branch : Geary.BaseObject {
 
     public bool is_auto_open_on_new_child() {
         return options.is_auto_open_on_new_child();
+    }
+
+    public bool is_start_collapsed() {
+        return options.is_start_collapsed();
     }
 
     public bool is_startup_expand_to_first_child() {

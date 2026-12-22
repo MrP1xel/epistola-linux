@@ -555,6 +555,8 @@ public class Composer.Widget : Gtk.EventBox, Geary.BaseInterface {
         this.editor.show();
         this.editor_container.add(this.editor);
 
+        setup_signatures();
+
         // Listen to account signals to update from menu.
         this.application.account_available.connect(
             on_account_available
@@ -2314,9 +2316,11 @@ public class Composer.Widget : Gtk.EventBox, Geary.BaseInterface {
             FromAddressMap selected = this.from_list.get(index);
             this.from = selected.from;
 
-            if (selected.account != this.sender_context) {
-                this.sender_context = selected.account;
-                this.update_signature.begin(null);
+            bool other_account = selected.account != this.sender_context;
+            this.sender_context = selected.account;
+            // Aliases of an account can have different signatures
+            this.update_signature.begin(null);
+            if (other_account) {
                 load_entry_completions();
 
                 this.reopen_draft_manager.begin();
@@ -2324,38 +2328,136 @@ public class Composer.Widget : Gtk.EventBox, Geary.BaseInterface {
         }
     }
 
-    private async void update_signature(Cancellable? cancellable = null) {
-        string sig = "";
-        Geary.AccountInformation account =
-            this.sender_context.account.information;
-        if (account.use_signature) {
-            sig = account.signature;
-            if (Geary.String.is_empty_or_whitespace(sig)) {
-                // No signature is specified in the settings, so use
-                // ~/.signature
-                File signature_file = File.new_for_path(Environment.get_home_dir()).get_child(".signature");
-                try {
-                    uint8[] data;
-                    yield signature_file.load_contents_async(cancellable, out data, null);
-                    sig = (string) data;
-                } catch (Error error) {
-                    if (!(error is IOError.NOT_FOUND)) {
-                        debug("Error reading signature file %s: %s", signature_file.get_path(), error.message);
-                    }
-                }
+    // ---------------------------------------------------------------
+    //  Local patch (geary-customized): choice of the signature
+    // ---------------------------------------------------------------
+
+    private const string ACTION_SIGNATURE = "choose";
+    private const string ACTION_MANAGE_SIGNATURES = "manage";
+    // Not in the menu: a signature it doesn't know about
+    private const string OTHER_SIGNATURE = "=other";
+
+    private GLib.SimpleAction signature_action = new GLib.SimpleAction.stateful(
+        ACTION_SIGNATURE, GLib.VariantType.STRING, OTHER_SIGNATURE
+    );
+
+    // The person chose one: keep it when the sender changes
+    private bool signature_chosen = false;
+    private ulong signatures_handler = 0;
+
+    private void setup_signatures() {
+        this.signature_action.activate.connect((param) => {
+            string id = param.get_string();
+            var signature = Components.Signatures.get_default().get(id);
+            this.signature_chosen = true;
+            set_signature(id, (signature != null) ? signature.html : "");
+        });
+        var manage = new GLib.SimpleAction(ACTION_MANAGE_SIGNATURES, null);
+        manage.activate.connect(() => {
+            var client = GLib.Application.get_default() as Application.Client;
+            if (client != null) {
+                client.show_preferences.begin(true);
             }
+        });
+        var group = new GLib.SimpleActionGroup();
+        group.add_action(this.signature_action);
+        group.add_action(manage);
+        this.editor.signature_button.insert_action_group("sig", group);
+
+        update_signature_menu();
+        var signatures = Components.Signatures.get_default();
+        this.signatures_handler = signatures.changed.connect(
+            update_signature_menu
+        );
+        this.destroy.connect(() => {
+            if (this.signatures_handler != 0) {
+                signatures.disconnect(this.signatures_handler);
+                this.signatures_handler = 0;
+            }
+        });
+    }
+
+    private void update_signature_menu() {
+        var choices = new GLib.Menu();
+        var none = new GLib.MenuItem(_("No signature"), null);
+        none.set_action_and_target(
+            "sig." + ACTION_SIGNATURE, "s", Components.Signatures.NONE
+        );
+        choices.append_item(none);
+        foreach (var signature in Components.Signatures.get_default().list()) {
+            // Underscores would be taken for mnemonics
+            var item = new GLib.MenuItem(
+                signature.name.replace("_", "__"), null
+            );
+            item.set_action_and_target(
+                "sig." + ACTION_SIGNATURE, "s", signature.id
+            );
+            choices.append_item(item);
+        }
+        var other = new GLib.Menu();
+        // Translators: Menu item opening the signatures' preferences
+        other.append(_("Manage signatures…"), "sig." + ACTION_MANAGE_SIGNATURES);
+
+        var menu = new GLib.Menu();
+        menu.append_section(null, choices);
+        menu.append_section(null, other);
+        this.editor.signature_button.menu_model = menu;
+    }
+
+    /** Puts a signature in the email, in place of the current one. */
+    private void set_signature(string id, string html) {
+        this.signature_action.set_state(id);
+        // Don't let smart_escape turn blanks into &nbsp;
+        string content = Geary.String.is_empty_or_whitespace(html) ? "" : html;
+        this.editor.body.update_signature(Geary.HTML.smart_escape(content));
+    }
+
+    /** Sets the automatic signature of the current sender. */
+    private async void update_signature(Cancellable? cancellable = null) {
+        // A draft already has the signature it was saved with
+        if (this.signature_chosen || this.context_type == EDIT) {
+            return;
         }
 
-        // Still want to update the signature even if it is empty,
-        // since when changing the selected from account, if the
-        // previously selected account had a sig but the newly
-        // selected account does not, the old sig gets cleared out.
-        if (Geary.String.is_empty_or_whitespace(sig)) {
-            // Clear out multiple spaces etc so smart_escape
-            // doesn't create &nbsp;'s
-            sig = "";
+        var signatures = Components.Signatures.get_default();
+        Geary.AccountInformation account =
+            this.sender_context.account.information;
+        string address = account.primary_mailbox.address;
+        if (this.from != null && this.from.size > 0) {
+            address = this.from.get(0).address;
         }
-        this.editor.body.update_signature(Geary.HTML.smart_escape(sig));
+
+        // First the choice of this address, then the signature set in
+        // the account's own settings, then the common one
+        string? id = signatures.get_choice(address);
+        if (id == null && !account.use_signature) {
+            id = signatures.common;
+        }
+        if (id != null) {
+            var signature = signatures.get(id);
+            set_signature(id, (signature != null) ? signature.html : "");
+            return;
+        }
+
+        string sig = account.signature;
+        if (Geary.String.is_empty_or_whitespace(sig)) {
+            // No signature is specified in the settings, so use
+            // ~/.signature
+            File signature_file = File.new_for_path(Environment.get_home_dir()).get_child(".signature");
+            try {
+                uint8[] data;
+                yield signature_file.load_contents_async(cancellable, out data, null);
+                sig = (string) data;
+            } catch (Error error) {
+                if (!(error is IOError.NOT_FOUND)) {
+                    debug("Error reading signature file %s: %s", signature_file.get_path(), error.message);
+                }
+            }
+            if (this.signature_chosen) {
+                return;
+            }
+        }
+        set_signature(OTHER_SIGNATURE, sig);
     }
 
     private void update_subject_spell_checker() {

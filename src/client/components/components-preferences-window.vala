@@ -113,7 +113,20 @@ public class Components.PreferencesWindow : Hdy.PreferencesWindow {
         this.plugins = plugins;
 
         add_general_pane();
+        // Local patch (geary-customized): signatures
+        this.signatures_page = new SignaturesPage(parent.application);
+        add(this.signatures_page);
         add_plugin_pane();
+    }
+
+    private SignaturesPage signatures_page;
+
+    /** Shows the page of signatures. */
+    public void show_signatures() {
+        var stack = this.signatures_page.get_parent() as Gtk.Stack;
+        if (stack != null) {
+            stack.visible_child = this.signatures_page;
+        }
     }
 
     private void add_general_pane() {

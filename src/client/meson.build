@@ -61,6 +61,7 @@ client_vala_sources = files(
   'components/components-conversation-list-filter-bar.vala',
   'components/components-font-settings.vala',
   'components/components-interface-theme.vala',
+  'components/components-signatures.vala',
   'components/components-media-links.vala',
   'components/components-media-embed.vala',
   'components/components-account-colors.vala',

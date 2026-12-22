@@ -109,6 +109,7 @@ public class Composer.Editor : Gtk.Grid, Geary.BaseInterface {
 
     [GtkChild] internal unowned Gtk.Button new_message_attach_button;
     [GtkChild] internal unowned Gtk.Box conversation_attach_buttons;
+    [GtkChild] internal unowned Gtk.MenuButton signature_button;
 
     private Application.Configuration config;
 

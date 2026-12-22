@@ -574,6 +574,20 @@ public class Sidebar.Tree : Gtk.TreeView {
         return true;
     }
 
+    /** Whether the children of an entry are currently shown. */
+    public bool is_entry_expanded(Sidebar.Entry entry) {
+        EntryWrapper? wrapper = has_wrapper(entry) ? get_wrapper(entry) : null;
+        return wrapper != null && is_row_expanded(wrapper.get_path());
+    }
+
+    /** Shows the children of an entry. */
+    public void expand_entry(Sidebar.Entry entry) {
+        EntryWrapper? wrapper = has_wrapper(entry) ? get_wrapper(entry) : null;
+        if (wrapper != null) {
+            expand_row(wrapper.get_path(), false);
+        }
+    }
+
     public void expand_to_first_child(Sidebar.Entry entry) {
         EntryWrapper? wrapper = get_wrapper(entry);
         if (wrapper == null)
@@ -828,7 +842,8 @@ public class Sidebar.Tree : Gtk.TreeView {
         associate_entry(insertion_iter, entry);
         associate_children(branch, entry, insertion_iter);
 
-        if (branch.is_auto_open_on_new_child() || parent is Grouping) {
+        if (!branch.is_start_collapsed() &&
+            (branch.is_auto_open_on_new_child() || parent is Grouping)) {
             expand_to_entry(entry);
         }
     }

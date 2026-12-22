@@ -224,6 +224,21 @@ ComposerPageState.prototype = {
         document.execCommand("insertUnorderedList", false, null);
     },
     updateSignature: function(signature) {
+        // Drafts from other clients have no signature part: add one
+        // after the text, but before any quoted message
+        if (this.signaturePart == null && signature.trim()) {
+            this.signaturePart = document.createElement("DIV");
+            this.signaturePart.id = "geary-signature";
+            this.signaturePart.dir = "auto";
+            if (this.bodyPart != null && this.bodyPart != document.body) {
+                this.bodyPart.insertAdjacentElement(
+                    "afterend", this.signaturePart
+                );
+                this.signaturePart.contentEditable = true;
+            } else {
+                document.body.appendChild(this.signaturePart);
+            }
+        }
         if (this.signaturePart != null) {
             if (signature.trim()) {
                 this.signaturePart.innerHTML = signature;

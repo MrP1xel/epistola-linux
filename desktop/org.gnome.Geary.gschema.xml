@@ -51,6 +51,24 @@
         <description>Show the company logo of authenticated senders in place of their initials. Logos are downloaded from the sender's own domain and cached.</description>
     </key>
 
+    <key name="signatures" type="a(sss)">
+        <default>[]</default>
+        <summary>Email signatures</summary>
+        <description>Signatures as (identifier, name, HTML) tuples.</description>
+    </key>
+
+    <key name="signature-common" type="s">
+        <default>""</default>
+        <summary>Common signature</summary>
+        <description>Identifier of the signature of every address without a choice of its own. Empty for none.</description>
+    </key>
+
+    <key name="signature-by-address" type="a{ss}">
+        <default>{}</default>
+        <summary>Signature of each address</summary>
+        <description>Maps an email address to the identifier of its signature, or to an empty string for none.</description>
+    </key>
+
     <key name="interface-theme" type="s">
         <default>""</default>
         <summary>Colour theme</summary>

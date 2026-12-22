@@ -18,7 +18,8 @@ Une version modifiée du client mail [Geary](https://gitlab.gnome.org/GNOME/gear
 - les [vidéos YouTube et les cartes Google Maps](#vidéos-youtube-et-cartes-google-maps) affichées dans l'email ;
 - un bouton pour [se désabonner](#se-désabonner-dune-newsletter), et [archiver ou supprimer](#archiver-ou-supprimer-depuis-la-liste) depuis la liste ;
 - les [détails de l'en-tête](#détails-de-len-tête) ;
-- le [nouvel email dans sa propre fenêtre](#nouvel-email-dans-sa-propre-fenêtre).
+- le [nouvel email dans sa propre fenêtre](#nouvel-email-dans-sa-propre-fenêtre) ;
+- des [signatures automatiques](#signatures), communes ou propres à chaque adresse, à changer d'un clic pendant l'écriture.
 
 **Corrections de Geary** : les emails anciens se chargent à nouveau depuis le serveur, et la recherche se met à jour en temps réel.
 
@@ -268,6 +269,21 @@ En tête de la section **Boîtes intelligentes**, l'entrée **Tous les non lus**
 
 Un nouvel email s'ouvre dans une **fenêtre indépendante, au milieu de l'écran**. Les réponses et les transferts restent intégrés à la conversation.
 
+### Signatures
+
+Ouvrez **Menu → Préférences → Signatures**.
+
+- **Vos signatures** : créez-en autant que vous voulez, avec du gras, de l'italique, des couleurs et des liens. Le crayon les modifie, la corbeille les supprime.
+- **Automatique** : *Toutes les adresses* donne la signature commune. En dessous, chaque adresse peut garder la signature commune, en avoir une autre ou n'en avoir aucune.
+
+Pendant l'écriture d'un email, le bouton **Signature**, en bas à droite, remplace la signature en place par une autre, ou l'enlève. Votre choix est gardé si vous changez ensuite d'expéditeur. Tout ce que vous aviez modifié à la main dans la signature remplacée est perdu.
+
+Un brouillon rouvert garde la signature avec laquelle il a été enregistré.
+
+### Comptes repliés au lancement
+
+Au lancement, les dossiers de chaque compte sont repliés. Cliquez sur le nom du compte ou sur sa flèche pour les afficher. La section *Boîtes de réception* reste ouverte.
+
 ### Vidéos YouTube et cartes Google Maps
 
 Quand un email contient un lien vers une vidéo YouTube ou une carte Google Maps, le lecteur ou la carte s'affiche **sous le texte de l'email**, jusqu'à 3 par email. Un lien **Ouvrir dans le navigateur** est toujours disponible.
@@ -432,6 +448,7 @@ rm ~/.config/fontconfig/conf.d/99-reject-woff.conf && fc-cache -f
 | `159742f` | Corriger le plantage au déplacement d'un dossier et les compteurs incomplets |
 | `80d81a4` | Boîtes intelligentes modernisées, thèmes de couleurs dans les Préférences |
 | `ad42bd0` | Charger les emails anciens : « Tous les non lus » n'est plus vide |
+| `5b6ca1c` | Documentation : résumé des fonctions, sommaire et fichiers modifiés à jour |
 
 Pour voir toutes les modifications par rapport à la version d'Ubuntu :
 

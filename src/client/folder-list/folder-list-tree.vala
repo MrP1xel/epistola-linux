@@ -406,17 +406,27 @@ public class FolderList.Tree : Sidebar.Tree, Geary.BaseInterface {
 
         // Remove branches where the ordinal doesn't match the graft position.
         Gee.ArrayList<AccountBranch> branches_to_reorder = new Gee.ArrayList<AccountBranch>();
+        // Local patch (geary-customized): moving a block closes it, so
+        // remember which ones were open
+        var expanded = new Gee.HashSet<AccountBranch>();
         foreach (AccountBranch branch in account_branches.values) {
             if (get_position_for_branch(branch) !=
                 FolderOrder.account_position(branch.account.information)) {
+                if (is_entry_expanded(branch.get_root())) {
+                    expanded.add(branch);
+                }
                 prune(branch);
                 branches_to_reorder.add(branch);
             }
         }
 
         // Re-add branches with new positions.
-        foreach (AccountBranch branch in branches_to_reorder)
+        foreach (AccountBranch branch in branches_to_reorder) {
             graft(branch, FolderOrder.account_position(branch.account.information));
+            if (expanded.contains(branch)) {
+                expand_entry(branch.get_root());
+            }
+        }
     }
 
 }

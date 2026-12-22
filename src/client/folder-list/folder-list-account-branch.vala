@@ -34,7 +34,7 @@ public class FolderList.AccountBranch : Sidebar.Branch {
 
     public AccountBranch(Geary.Account account) {
         base(new Sidebar.Header(account.information.display_name),
-             STARTUP_OPEN_GROUPING | STARTUP_EXPAND_TO_FIRST_CHILD,
+             START_COLLAPSED,
              normal_folder_comparator,
              special_folder_comparator
         );
