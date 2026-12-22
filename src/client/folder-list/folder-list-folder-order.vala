@@ -84,4 +84,29 @@ namespace FolderList.FolderOrder {
         }
         settings.set_strv(KEY, all.to_array());
     }
+
+    private const string ACCOUNT_KEY = "account-order";
+
+    /**
+     * Position of an account's block in the folder list: the order
+     * chosen by drag and drop, else the account's usual order.
+     * Kept apart from the account's ordinal, so that its colour does
+     * not change when its block is moved.
+     */
+    public int account_position(Geary.AccountInformation account) {
+        ensure_loaded();
+        string[] order = settings.get_strv(ACCOUNT_KEY);
+        for (int i = 0; i < order.length; i++) {
+            if (order[i] == account.id) {
+                return i;
+            }
+        }
+        return order.length + account.ordinal;
+    }
+
+    /** Records the order of the account blocks. */
+    public void set_account_order(string[] ids) {
+        ensure_loaded();
+        settings.set_strv(ACCOUNT_KEY, ids);
+    }
 }

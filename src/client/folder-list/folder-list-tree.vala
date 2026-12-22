@@ -63,12 +63,39 @@ public class FolderList.Tree : Sidebar.Tree, Geary.BaseInterface {
         return null;
     }
 
+    /** The account block whose title is the given entry, if any. */
+    private AccountBranch? find_account_title(Sidebar.Entry entry) {
+        foreach (var branch in this.account_branches.values) {
+            if (branch.get_root() == entry) {
+                return branch;
+            }
+        }
+        return null;
+    }
+
     protected override bool can_reorder(Sidebar.Entry entry) {
-        return entry is FolderEntry && find_account_branch(entry) != null;
+        // Account titles move their whole block
+        return (find_account_title(entry) != null ||
+                (entry is FolderEntry && find_account_branch(entry) != null));
+    }
+
+    protected override Sidebar.Entry reorder_target(Sidebar.Entry moved,
+                                                    Sidebar.Entry hovered) {
+        // While moving a block, any line of another block stands for it
+        if (find_account_title(moved) != null) {
+            AccountBranch? branch = find_account_branch(hovered);
+            if (branch != null) {
+                return branch.get_root();
+            }
+        }
+        return hovered;
     }
 
     protected override bool can_reorder_onto(Sidebar.Entry moved,
                                              Sidebar.Entry target) {
+        if (moved != target && find_account_title(moved) != null) {
+            return find_account_title(target) != null;
+        }
         if (moved == target || !(target is FolderEntry)) {
             return false;
         }
@@ -83,6 +110,11 @@ public class FolderList.Tree : Sidebar.Tree, Geary.BaseInterface {
     protected override void reorder_entry(Sidebar.Entry moved,
                                           Sidebar.Entry target,
                                           bool before) {
+        AccountBranch? moved_account = find_account_title(moved);
+        if (moved_account != null) {
+            reorder_account(moved_account, find_account_title(target), before);
+            return;
+        }
         AccountBranch? branch = find_account_branch(moved);
         Sidebar.Entry? parent = (branch != null) ? branch.get_parent(moved) : null;
         if (parent == null) {
@@ -112,6 +144,41 @@ public class FolderList.Tree : Sidebar.Tree, Geary.BaseInterface {
         }
         FolderOrder.set_order(folders);
         branch.reorder_children(parent, false);
+    }
+
+    private void reorder_account(AccountBranch moved,
+                                 AccountBranch? target,
+                                 bool before) {
+        var branches = new Gee.ArrayList<AccountBranch>();
+        branches.add_all(this.account_branches.values);
+        branches.sort((a, b) => {
+            return (
+                FolderOrder.account_position(a.account.information) -
+                FolderOrder.account_position(b.account.information)
+            );
+        });
+        branches.remove(moved);
+        int index = branches.index_of(target);
+        if (index < 0) {
+            return;
+        }
+        branches.insert(before ? index : index + 1, moved);
+
+        string[] ids = {};
+        foreach (var branch in branches) {
+            ids += branch.account.information.id;
+        }
+        FolderOrder.set_account_order(ids);
+
+        // Placing the blocks again loses the selection: restore it
+        Geary.Folder? current = this.selected;
+        on_ordinal_changed();
+        if (has_branch(this.inboxes_branch)) {
+            this.inboxes_branch.reorder_all();
+        }
+        if (current != null) {
+            select_folder(current);
+        }
     }
 
     ~Tree() {
@@ -189,7 +256,7 @@ public class FolderList.Tree : Sidebar.Tree, Geary.BaseInterface {
 
         var account_branch = this.account_branches.get(account);
         if (!has_branch(account_branch))
-            graft(account_branch, account.information.ordinal);
+            graft(account_branch, FolderOrder.account_position(account.information));
 
         if (account_branches.size > 1 && !has_branch(inboxes_branch))
             graft(inboxes_branch, INBOX_ORDINAL); // The Inboxes branch comes first.
@@ -340,7 +407,8 @@ public class FolderList.Tree : Sidebar.Tree, Geary.BaseInterface {
         // Remove branches where the ordinal doesn't match the graft position.
         Gee.ArrayList<AccountBranch> branches_to_reorder = new Gee.ArrayList<AccountBranch>();
         foreach (AccountBranch branch in account_branches.values) {
-            if (get_position_for_branch(branch) != branch.account.information.ordinal) {
+            if (get_position_for_branch(branch) !=
+                FolderOrder.account_position(branch.account.information)) {
                 prune(branch);
                 branches_to_reorder.add(branch);
             }
@@ -348,7 +416,7 @@ public class FolderList.Tree : Sidebar.Tree, Geary.BaseInterface {
 
         // Re-add branches with new positions.
         foreach (AccountBranch branch in branches_to_reorder)
-            graft(branch, branch.account.information.ordinal);
+            graft(branch, FolderOrder.account_position(branch.account.information));
     }
 
 }

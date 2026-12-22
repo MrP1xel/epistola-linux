@@ -39,6 +39,12 @@
         <description>Order chosen by drag and drop for folders in the folder list, as "account id" + newline + "folder path" keys. Folders not listed keep their usual order, after the listed ones.</description>
     </key>
 
+    <key name="account-order" type="as">
+        <default>[]</default>
+        <summary>Account order in the folder list</summary>
+        <description>Account identifiers, in the order chosen by dragging their blocks in the folder list.</description>
+    </key>
+
     <key name="load-sender-logos" type="b">
         <default>true</default>
         <summary>Load sender logos</summary>

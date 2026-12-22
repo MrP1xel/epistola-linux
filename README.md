@@ -237,7 +237,7 @@ Chaque boîte intelligente, et la boîte unifiée, affiche son **nombre total de
 
 ### Réorganiser les dossiers
 
-Les dossiers et libellés de la colonne de gauche se déplacent par **glisser-déposer**, à l'intérieur d'un même compte et d'un même niveau. Une ligne montre où ils seront placés, et l'ordre choisi est conservé.
+Les comptes entiers (en faisant glisser leur nom), les dossiers et les libellés de la colonne de gauche se déplacent par **glisser-déposer** ; un dossier reste dans son compte et à son niveau. Une ligne montre où ils seront placés, et l'ordre choisi est conservé.
 
 ### Liste des emails façon Apple Mail
 

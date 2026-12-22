@@ -230,6 +230,12 @@ public class Sidebar.Tree : Gtk.TreeView {
         return false;
     }
 
+    /** The entry a drop over the hovered one is meant for. */
+    protected virtual Sidebar.Entry reorder_target(Sidebar.Entry moved,
+                                                   Sidebar.Entry hovered) {
+        return hovered;
+    }
+
     /** Places an entry just before or after another one. */
     protected virtual void reorder_entry(Sidebar.Entry moved,
                                          Sidebar.Entry target,
@@ -277,14 +283,48 @@ public class Sidebar.Tree : Gtk.TreeView {
         }
         path = found;
         EntryWrapper? wrapper = get_wrapper_at_path(path);
-        if (wrapper == null ||
-            !can_reorder_onto(this.reorder_source, wrapper.entry)) {
+        if (wrapper == null) {
             return false;
         }
-        target = wrapper.entry;
+        Sidebar.Entry wanted = reorder_target(this.reorder_source, wrapper.entry);
+        if (!can_reorder_onto(this.reorder_source, wanted)) {
+            return false;
+        }
+        target = wanted;
         before = (pos == Gtk.TreeViewDropPosition.BEFORE ||
                   pos == Gtk.TreeViewDropPosition.INTO_OR_BEFORE);
+
+        if (wanted is Sidebar.Header) {
+            // A whole block: before or after it, depending on which
+            // half of it the pointer is in
+            EntryWrapper? title = get_wrapper(wanted);
+            if (title == null) {
+                return false;
+            }
+            Gtk.TreePath top = title.get_path();
+            Gtk.TreePath bottom = last_visible_row(top);
+            Gdk.Rectangle first_area, last_area;
+            get_background_area(top, null, out first_area);
+            get_background_area(bottom, null, out last_area);
+            int bin_x, bin_y;
+            convert_widget_to_bin_window_coords(x, y, out bin_x, out bin_y);
+            before = bin_y < (first_area.y + last_area.y + last_area.height) / 2;
+            path = before ? top : bottom;
+        }
         return true;
+    }
+
+    private Gtk.TreePath last_visible_row(Gtk.TreePath path) {
+        Gtk.TreeIter iter = Gtk.TreeIter();
+        if (is_row_expanded(path) && store.get_iter(out iter, path)) {
+            int count = store.iter_n_children(iter);
+            if (count > 0) {
+                var child = path.copy();
+                child.append_index(count - 1);
+                return last_visible_row(child);
+            }
+        }
+        return path;
     }
 
     private bool on_drag_motion (Gdk.DragContext context, int x, int y, uint time_) {

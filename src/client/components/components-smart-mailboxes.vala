@@ -214,8 +214,22 @@ public class Components.SmartMailboxes : Gtk.Box {
                     row.get_data<Gtk.Label>("unread_label"),
                     total, unread
                 );
+                // A mailbox of unread email has only one number: its
+                // total is that same number, going down as email is read
+                if (shows_only_unread(row.get_data<string>("query"))) {
+                    row.get_data<Gtk.Label>("total_label").hide();
+                }
             }
         }
+    }
+
+    private bool shows_only_unread(string query) {
+        foreach (string term in normalize_query(query).split(" ")) {
+            if (term.down() == "is:unread") {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void set_row_counts(Gtk.Label? total_label, Gtk.Label? unread_label,
