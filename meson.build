@@ -1,5 +1,5 @@
 project('epistola', [ 'vala', 'c' ],
-  version: '1.0.2',
+  version: '1.1.0',
   license: 'LGPL2.1+',
   meson_version: '>= 0.59',
 )

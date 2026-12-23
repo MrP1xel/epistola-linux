@@ -732,3 +732,22 @@ treeview.view.sidebar:drop(active).before {
 treeview.view.sidebar:drop(active).after {
   border-top-style: none;
 }
+
+/* Local patch (geary-customized): changelog window */
+.geary-changelog-version {
+  margin-top: 18px;
+  font-size: 1.25em;
+  font-weight: bold;
+}
+.geary-changelog-version:first-child {
+  margin-top: 0;
+}
+.geary-changelog-kind {
+  margin-top: 6px;
+  font-weight: bold;
+  opacity: 0.65;
+}
+.geary-changelog-part {
+  margin-top: 30px;
+  opacity: 0.65;
+}

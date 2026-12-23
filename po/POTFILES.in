@@ -81,6 +81,7 @@ src/client/conversation-viewer/conversation-web-view.vala
 src/client/dialogs/alert-dialog.vala
 src/client/dialogs/attachment-dialog.vala
 src/client/dialogs/certificate-warning-dialog.vala
+src/client/dialogs/dialogs-changelog-dialog.vala
 src/client/dialogs/dialogs-problem-details-dialog.vala
 src/client/dialogs/password-dialog.vala
 src/client/folder-list/folder-list-abstract-folder-entry.vala

@@ -115,6 +115,7 @@ client_vala_sources = files(
   'dialogs/alert-dialog.vala',
   'dialogs/attachment-dialog.vala',
   'dialogs/certificate-warning-dialog.vala',
+  'dialogs/dialogs-changelog-dialog.vala',
   'dialogs/dialogs-problem-details-dialog.vala',
   'dialogs/password-dialog.vala',
 
