@@ -8,6 +8,8 @@ Toutes les différences avec [Geary](https://gitlab.gnome.org/GNOME/geary) 44.1 
 - Dans la liste, l'expéditeur et l'objet ne sont en gras que pour les emails non lus.
 
 ### Corrigé
+- Après une boîte intelligente, revenir à la boîte ouverte juste avant affiche de nouveau ses emails. La liste restait vide, ou gardait ceux de la boîte intelligente.
+- Le filtre au-dessus de la liste revient sur « Tous » quand on quitte « Tous les non lus ».
 - Tous les comptes sont repliés au lancement. Le premier restait parfois ouvert, quand les autres étaient plus longs à charger.
 - La croix ferme maintenant le message affiché en bas de la fenêtre quand un email est refusé. Elle n'avait aucun effet.
 - Après la fermeture d'un message d'erreur en bas de la fenêtre, les suivants s'affichent de nouveau.

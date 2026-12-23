@@ -62,7 +62,7 @@
   <releases>
     <release version="1.0.2" date="2026-12-23">
       <description>
-        <p>Read email is no longer shown in bold, accounts are always collapsed at startup, and the message about a refused email can be closed.</p>
+        <p>Read email is no longer shown in bold, accounts are always collapsed at startup, going back from a smart mailbox no longer shows an empty list, and the message about a refused email can be closed.</p>
       </description>
     </release>
     <release version="1.0.0" date="2026-12-23">

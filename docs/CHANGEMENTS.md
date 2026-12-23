@@ -539,6 +539,8 @@ Les dossiers de la colonne de gauche (dossiers spéciaux comme les dossiers et l
 
 *Correction (1.0.2)* : au lancement, la boîte de réception du premier compte peut être sélectionnée avant que les autres comptes soient chargés. La section « Boîtes de réception » n'existe pas encore, donc la sélection ouvrait le bloc du compte. Quand la section apparaît, `FolderList.Tree.move_selection_to_inboxes()` y déplace la sélection et referme le bloc.
 
+*Retour depuis une boîte intelligente (1.0.2)* : `Sidebar.Tree` se souvenait du dernier dossier sélectionné même après `deselect_folder()`, donc le choisir à nouveau n'était pas signalé. `clear_selection()` l'oublie. De plus, `MainWindow.selected_folder` vaut l'un des dossiers réunis quand une boîte intelligente est ouverte : `select_folder()` ne l'ignore plus dans ce cas.
+
 ## 29. Email refusé : ne plus bloquer la boîte d'envoi
 
 Quand le serveur refusait un email, Geary considérait tout le service d'envoi en panne et s'arrêtait. Les emails suivants restaient dans la boîte d'envoi, et l'email refusé était réessayé en premier à chaque lancement.

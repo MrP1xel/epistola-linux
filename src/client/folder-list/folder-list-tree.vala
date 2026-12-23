@@ -378,7 +378,7 @@ public class FolderList.Tree : Sidebar.Tree, Geary.BaseInterface {
             }
         }
 
-        get_selection().unselect_all();
+        clear_selection();
         this.selected = null;
         folder_selected(null);
     }

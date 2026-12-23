@@ -465,6 +465,17 @@ public class Sidebar.Tree : Gtk.TreeView {
         return (wrapper != null) ? selection.path_is_selected(wrapper.get_path()) : false;
     }
 
+    /**
+     * Unselects any selected entry.
+     *
+     * Also forgets which one it was, so that selecting it again is
+     * reported by {@link entry_selected}.
+     */
+    protected void clear_selection() {
+        get_selection().unselect_all();
+        this.selected_wrapper = null;
+    }
+
     public bool is_any_selected() {
         return get_selection().count_selected_rows() != 0;
     }
@@ -520,7 +531,7 @@ public class Sidebar.Tree : Gtk.TreeView {
         EntryWrapper? wrapper = get_wrapper_at_path(path);
 
         if (selected_wrapper != wrapper) {
-            EntryWrapper old_wrapper = selected_wrapper;
+            EntryWrapper? old_wrapper = selected_wrapper;
             selected_wrapper = wrapper;
 
             if (editing_disabled == 0 && wrapper != null && wrapper.entry is Sidebar.RenameableEntry)
@@ -531,8 +542,10 @@ public class Sidebar.Tree : Gtk.TreeView {
                 if (selectable != null) {
                     if (accept_cursor_changed()) {
                         entry_selected(selectable);
-                    } else {
+                    } else if (old_wrapper != null) {
                         place_cursor(old_wrapper.entry, true);
+                    } else {
+                        clear_selection();
                     }
                 }
             }
