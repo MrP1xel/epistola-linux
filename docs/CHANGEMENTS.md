@@ -568,7 +568,7 @@ Vérifié avec de faux comptes sur une session séparée, Geary fermé puis ouve
 
 **Icônes des boutons.** Elles s'installent dans `/usr/share/epistola/icons` et non dans le dossier commun : leurs noms sont ceux des icônes de Geary, et `dpkg` aurait refusé d'installer les deux paquets.
 
-**Icône.** Le logo est celui d'[epistola-android](https://github.com/MrP1xel/epistola-android), avec une version monochrome pour les notifications.
+**Icône.** Le logo est celui d'[epistola-android](https://github.com/MrP1xel/epistola-android), avec une version monochrome pour les notifications. Depuis la 1.2.1, c'est une enveloppe beige sans cadre, installée en SVG et en PNG de 16 à 512 pixels. Dans le SVG, le « E » est dessiné et non écrit : son aspect ne dépend donc pas des polices installées.
 
 **Fenêtre « À propos » (1.1.1).** Le bouton **Nouveautés** ouvre `Dialogs.ChangelogDialog`, qui affiche `CHANGELOG.md`. Le fichier est inclus dans le programme à la compilation : il n'y a donc rien d'autre à mettre à jour à chaque version.
 

@@ -60,6 +60,11 @@
   <translation type="gettext">epistola</translation>
 
   <releases>
+    <release version="1.2.1" date="2026-12-23">
+      <description>
+        <p>New application icon.</p>
+      </description>
+    </release>
     <release version="1.2.0" date="2026-12-23">
       <description>
         <p>Email about deliveries now shows where the parcel is, and a new Parcels mailbox follows every parcel on its way.</p>
