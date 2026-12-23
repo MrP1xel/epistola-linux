@@ -144,10 +144,10 @@ public class Application.Configuration : Geary.BaseObject {
     // Creates a configuration object.
     public Configuration(string schema_id) {
         // Start GSettings.
-        settings = new Settings(schema_id);
+        settings = new Settings.with_path(schema_id, Client.SETTINGS_PATH);
         gnome_interface = new Settings("org.gnome.desktop.interface");
 
-        Util.Migrate.old_app_config(settings);
+        Util.Migrate.geary_settings(settings);
 
         this.bind(SINGLE_KEY_SHORTCUTS, this, SINGLE_KEY_SHORTCUTS);
     }

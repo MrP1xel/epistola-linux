@@ -150,10 +150,10 @@ public class Components.SenderLogos : GLib.Object {
     private SenderLogos() {
         this.session = new Soup.Session();
         this.session.timeout = 6;
-        this.session.user_agent = "Geary";
+        this.session.user_agent = "Epistola";
         this.cache_dir = GLib.File.new_for_path(
             GLib.Path.build_filename(
-                GLib.Environment.get_user_cache_dir(), "geary", "sender-logos"
+                GLib.Environment.get_user_cache_dir(), "epistola", "sender-logos"
             )
         );
     }

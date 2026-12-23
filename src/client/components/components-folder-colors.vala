@@ -53,7 +53,7 @@ public class Components.FolderColors : GLib.Object {
 
 
     private FolderColors() {
-        this.settings = new GLib.Settings(Application.Client.SCHEMA_ID);
+        this.settings = Application.Client.new_settings();
         load();
         this.settings.changed[SETTINGS_KEY].connect(() => {
             load();

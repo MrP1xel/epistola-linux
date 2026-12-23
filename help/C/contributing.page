@@ -7,20 +7,20 @@
     <link type="next" xref="bugs" />
   </info>
 
-  <title>Contribute to Geary</title>
+  <title>Contribute to Epistola</title>
 
-  <p>Want to help improve Geary? There are a number of ways you can
+  <p>Want to help improve Epistola? There are a number of ways you can
   contribute:</p>
 
   <list>
     <item><p><link
-    href="https://wiki.gnome.org/Apps/Geary/ReportingABug">Bug
+    href="https://github.com/MrP1xel/epistola-linux/issues">Bug
     reporting</link>—report new bugs or request new features</p></item>
-    <item><p><link href="https://wiki.gnome.org/Apps/Geary/Translating">Translating</link>—translate Geary’s user interface and user manual into new languages</p></item>
-    <item><p><link href="https://wiki.gnome.org/Apps/Geary/Development">Development</link>—fix bugs and add new features</p></item>
+    <item><p><link href="https://github.com/MrP1xel/epistola-linux">Translating</link>—translate Epistola’s user interface and user manual into new languages</p></item>
+    <item><p><link href="https://github.com/MrP1xel/epistola-linux">Development</link>—fix bugs and add new features</p></item>
   </list>
 
-  <p>See <link href="https://wiki.gnome.org/Apps/Geary/Contribute">the
+  <p>See <link href="https://github.com/MrP1xel/epistola-linux">the
   wiki</link> for more information and options for contributing
-  financially to Geary's development.</p>
+  financially to Epistola's development.</p>
 </page>

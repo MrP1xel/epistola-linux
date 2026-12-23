@@ -58,7 +58,7 @@ public class Components.Signatures : GLib.Object {
 
 
     private Signatures() {
-        this.settings = new GLib.Settings(Application.Client.SCHEMA_ID);
+        this.settings = Application.Client.new_settings();
         this.settings.changed[LIST_KEY].connect(() => { changed(); });
     }
 

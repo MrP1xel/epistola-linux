@@ -1,0 +1,81 @@
+name: Compiler Epistola
+
+# À chaque push sur main : compile le paquet et lance les tests.
+# À chaque tag v* : publie aussi une Release avec le paquet .deb.
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths-ignore: ['docs/**', '**.md']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Vérifier que le tag correspond à la version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version="$(dpkg-parsechangelog -S Version)"
+          test "v$version" = "$GITHUB_REF_NAME"
+          grep -q "version: '$version'" meson.build
+          grep -q "^## $version " CHANGELOG.md
+
+      - name: Installer les dépendances de compilation
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends dpkg-dev gnutls-bin
+          sudo apt-get build-dep -y -P nocheck ./
+
+      - name: Compiler le paquet
+        run: |
+          DEB_BUILD_PROFILES=nocheck DEB_BUILD_OPTIONS="nocheck parallel=$(nproc)" dpkg-buildpackage -b -us -uc
+          mkdir out
+          cp ../epistola_*_amd64.deb out/
+          cd out && sha256sum *.deb > SHA256SUMS
+
+      - name: Tester le moteur de messagerie
+        run: env HOME="$(mktemp -d)" timeout 300 obj-x86_64-linux-gnu/test/test-engine
+
+      - name: Installer le paquet et vérifier qu'il démarre
+        run: |
+          sudo apt-get install -y ./out/*.deb
+          epistola --version
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: epistola-deb
+          path: out/
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: epistola-deb
+          path: out/
+      - name: Publier la Release
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          {
+            awk -v v="## $version " 'index($0, v) == 1 { on = 1; next } on && (/^## / || /^---$/) { exit } on' CHANGELOG.md
+            printf '\n### Installer\n\nPour Ubuntu 24.04 et ses dérivées (Zorin OS 18, Linux Mint 22…), PC 64 bits :\n\n```bash\nsudo apt install ./epistola_%s_amd64.deb\n```\n\n' "$version"
+            printf 'Si vous utilisez Geary, fermez-le avant le premier lancement : Epistola reprend vos comptes et vos emails.\n\n'
+            printf 'Epistola est basée sur [Geary](https://gitlab.gnome.org/GNOME/geary) 44.1, sous la même licence (GNU LGPL 2.1 ou ultérieure).\n'
+          } > notes.md
+          gh release create "$GITHUB_REF_NAME" out/* --title "Epistola $version" --notes-file notes.md --verify-tag --latest

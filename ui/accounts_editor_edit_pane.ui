@@ -240,7 +240,7 @@
                             <property name="label" translatable="yes" comments="This is the remove account button in the account settings.">Remove Account</property>
                             <property name="visible">True</property>
                             <property name="receives_default">False</property>
-                            <property name="tooltip_text" translatable="yes">Remove this account from Geary</property>
+                            <property name="tooltip_text" translatable="yes">Remove this account from Epistola</property>
                             <signal name="clicked" handler="on_remove_account_clicked" swapped="no"/>
                             <style>
                               <class name="destructive-action"/>

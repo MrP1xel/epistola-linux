@@ -218,7 +218,7 @@ internal class Accounts.EditorEditPane :
             Gtk.ButtonsType.NONE,
             _("Remove Account: %s"),
             account.primary_mailbox.address);
-            dialog.secondary_text = _("This will remove it from Geary and delete locally cached email data from your computer. Nothing will be deleted from your service provider.");
+            dialog.secondary_text = _("This will remove it from Epistola and delete locally cached email data from your computer. Nothing will be deleted from your service provider.");
 
             dialog.add_button (_("_Cancel"), Gtk.ResponseType.CANCEL);
             dialog.add_action_widget(button, Gtk.ResponseType.ACCEPT);

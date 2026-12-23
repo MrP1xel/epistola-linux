@@ -1,5 +1,7 @@
 # Modifications apportées à Geary 44.1
 
+Les sections 1 à 29 datent d'avant le [changement de nom](#30-geary-devient-epistola) : elles parlent de Geary, de `org.gnome.Geary` et de `~/.cache/geary`, devenus Epistola, `io.github.mrp1xel.Epistola` et `~/.cache/epistola`.
+
 Ce document décrit ce qui a été modifié par rapport au paquet officiel d'Ubuntu `geary 44.1-2build2`, et pourquoi.
 
 - [1. Afficher les trois panneaux sur un écran étroit](#1-afficher-les-trois-panneaux-sur-un-écran-étroit)
@@ -30,6 +32,7 @@ Ce document décrit ce qui a été modifié par rapport au paquet officiel d'Ubu
 - [27. « Tous les non lus » vide malgré un compteur, emails anciens jamais chargés](#27--tous-les-non-lus--vide-malgré-un-compteur-emails-anciens-jamais-chargés)
 - [28. Signatures, comptes repliés au lancement](#28-signatures-comptes-repliés-au-lancement)
 - [29. Email refusé : ne plus bloquer la boîte d'envoi](#29-email-refusé--ne-plus-bloquer-la-boîte-denvoi)
+- [30. Geary devient Epistola](#30-geary-devient-epistola)
 - [4. Empaquetage](#4-empaquetage)
 - [Fichiers modifiés](#fichiers-modifiés)
 
@@ -541,75 +544,36 @@ Un refus définitif (code 5xx) de l'expéditeur, d'un destinataire ou du contenu
 
 Les refus temporaires (4xx) et les problèmes de connexion se comportent comme avant.
 
+## 30. Geary devient Epistola
+
+**Noms.** Le programme, le paquet et les dossiers s'appellent `epistola`, et l'identifiant de l'application est `io.github.mrp1xel.Epistola`. Rien n'est partagé avec Geary, donc les deux s'installent ensemble. Les noms internes du code (`Geary.*`, `geary.css`, `/org/gnome/Geary` pour les ressources) sont gardés : ils ne se voient pas, et facilitent la reprise de corrections de Geary. Les traductions suivent le nouveau nom, et les mentions de l'équipe de Geary restent.
+
+**Reprise des données de Geary**, au premier lancement seulement (`src/client/util/util-migrate.vala`) :
+
+- *Réglages* : le schéma GSettings n'a plus de chemin fixe, ce qui permet de lire avec lui ceux de Geary dans `/org/gnome/Geary/`. Seules les valeurs modifiées sont copiées, sauf `run-in-background`, qui demande aussi un fichier de démarrage.
+- *Comptes et emails* : `~/.config/geary` et `~/.local/share/geary` sont copiés si Epistola n'a encore aucun compte. La base est d'abord copiée sous un autre nom : une copie interrompue n'est donc jamais prise pour une copie complète. Si Geary est ouvert, ses bases ne peuvent pas être copiées sans risque ; elles sont ignorées et les emails se téléchargent à nouveau.
+- *Mots de passe* : `SecretMediator` lit ceux de Geary dans le trousseau et les enregistre sous le nom d'Epistola. Ceux de Geary restent.
+
+Vérifié avec de faux comptes sur une session séparée, Geary fermé puis ouvert : comptes, mots de passe et signatures repris, emails repris quand Geary est fermé, et fichiers de Geary identiques avant et après.
+
+**Copie de dossiers.** `recursive_copy()`, une fonction de Geary, s'arrêtait dès qu'un attribut ne pouvait pas être copié (`standard::size` par exemple) et laissait un dossier vide. Elle continue maintenant.
+
+**Icônes des boutons.** Elles s'installent dans `/usr/share/epistola/icons` et non dans le dossier commun : leurs noms sont ceux des icônes de Geary, et `dpkg` aurait refusé d'installer les deux paquets.
+
+**Icône.** Le logo est celui d'[epistola-android](https://github.com/MrP1xel/epistola-android), avec une version monochrome pour les notifications.
+
 ## 4. Empaquetage
 
-- Le dépôt part du source Ubuntu `geary_44.1-2build2.dsc`, téléchargé depuis `archive.ubuntu.com` (sommes SHA-256 vérifiées).
-- Le patch Ubuntu `Support-GNOME-42-dark-theme-preference.patch` est déjà appliqué dans l'arborescence. `debian/patches/series` est donc vide, pour que `dpkg-buildpackage` ne tente pas de l'appliquer une seconde fois.
-- `debian/changelog` comporte deux nouvelles entrées : `44.1-2build2+3panes1` et `44.1-2build2+3panes2`. Le suffixe `+3panesN` rend la version **plus récente** que l'officielle `44.1-2build2`. `apt` la considère donc comme une mise à jour, mais une future version officielle (par exemple `44.1-2ubuntu1`) la remplacera, d'où le `apt-mark hold`.
+- Le code part du source Ubuntu `geary_44.1-2build2.dsc`, téléchargé depuis `archive.ubuntu.com` (sommes SHA-256 vérifiées), au commit `19af281`. Le patch Ubuntu `Support-GNOME-42-dark-theme-preference.patch` y est déjà appliqué.
+- Le paquet `epistola` est un paquet natif (`3.0 (native)`), avec ses propres numéros de version. `debian/changelog` garde les entrées de Geary à la suite.
+- L'intégration à Apport, qui envoyait les rapports de plantage au projet Geary, est retirée.
 
 ---
 
 ## Fichiers modifiés
 
-Par rapport au source d'Ubuntu (commit `19af281`) :
+La liste complète des différences avec le source d'Ubuntu s'obtient avec :
 
-```
- debian/changelog                                                   |  14 ++
- debian/control                                                     |   1 +
- desktop/org.gnome.Geary.gschema.xml                                |  97 ++++++++++
- po/fr.po                                                           | 309 ++++++++++++++++++++++++++++++
- src/client/accounts/accounts-manager.vala                          |  18 +-
- src/client/application/application-client.vala                     |   8 +-
- src/client/application/application-controller.vala                 |   4 +
- src/client/application/application-main-window.vala                | 518 ++++++++++++++++++++++++++++++++++++++++++++++++-
- src/client/components/components-account-colors.vala               |  48 +++++
- src/client/components/components-conversation-list-filter-bar.vala |  95 +++++++++
- src/client/components/components-folder-colors.vala                | 183 ++++++++++++++++++
- src/client/components/components-font-settings.vala                | 276 ++++++++++++++++++++++++++
- src/client/components/components-interface-theme.vala              | 294 ++++++++++++++++++++++++++++
- src/client/components/components-media-embed.vala                  | 312 ++++++++++++++++++++++++++++++
- src/client/components/components-media-links.vala                  | 231 ++++++++++++++++++++++
- src/client/components/components-pane-bin.vala                     | 144 ++++++++++++++
- src/client/components/components-preferences-window.vala           | 326 +++++++++++++++++++++++++++++++
- src/client/components/components-sender-logos.vala                 | 449 +++++++++++++++++++++++++++++++++++++++++++
- src/client/components/components-signatures.vala                   | 573 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
- src/client/components/components-smart-mailboxes.vala              | 681 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- src/client/components/components-web-view.vala                     |  19 +-
- src/client/components/count-badge.vala                             |  45 ++++-
- src/client/composer/composer-editor.vala                           |   1 +
- src/client/composer/composer-widget.vala                           | 158 ++++++++++++---
- src/client/composer/composer-window.vala                           |   4 +-
- src/client/conversation-list/conversation-list-model.vala          |  52 +++--
- src/client/conversation-list/conversation-list-row.vala            | 114 ++++++++++-
- src/client/conversation-list/conversation-list-view.vala           | 233 +++++++++++++++++++++-
- src/client/conversation-viewer/conversation-message.vala           | 286 +++++++++++++++++++++++++++
- src/client/conversation-viewer/conversation-viewer.vala            |   2 +-
- src/client/folder-list/folder-list-abstract-folder-entry.vala      |  11 +-
- src/client/folder-list/folder-list-account-branch.vala             |  13 +-
- src/client/folder-list/folder-list-folder-order.vala               | 118 ++++++++++++
- src/client/folder-list/folder-list-inboxes-branch.vala             |   7 +-
- src/client/folder-list/folder-list-tree.vala                       | 161 +++++++++++++++-
- src/client/meson.build                                             |  12 ++
- src/client/sidebar/sidebar-branch.vala                             |  13 +-
- src/client/sidebar/sidebar-count-cell-renderer.vala                |   3 +-
- src/client/sidebar/sidebar-tree.vala                               | 259 ++++++++++++++++++++++++-
- src/client/util/util-email.vala                                    |  16 ++
- src/engine/api/geary-email-flags.vala                              |  14 ++
- src/engine/app/app-conversation.vala                               |   5 +
- src/engine/app/app-search-folder.vala                              | 164 ++++++++++++++--
- src/engine/app/conversation-monitor/app-fill-window-operation.vala |  13 +-
- src/engine/imap-engine/imap-engine-account-synchronizer.vala       |  12 +-
- src/engine/imap-engine/imap-engine-minimal-folder.vala             |   9 +
- src/engine/imap/api/imap-email-flags.vala                          |   9 +
- src/engine/imap/message/imap-message-flag.vala                     |  14 ++
- src/engine/rfc822/rfc822-message.vala                              |  33 ++++
- ui/application-main-window.ui                                      |  38 +++-
- ui/composer-editor.ui                                              |  14 ++
- ui/composer-web-view.js                                            |  15 ++
- ui/conversation-email.ui                                           |   3 +
- ui/conversation-list-row.ui                                        |   5 +-
- ui/geary.css                                                       | 210 ++++++++++++++++++--
- ui/interface-theme.css                                             | 296 ++++++++++++++++++++++++++++
- ui/org.gnome.Geary.gresource.xml                                   |   1 +
- 57 files changed, 6822 insertions(+), 141 deletions(-)
+```bash
+git diff --stat 19af281 HEAD
 ```

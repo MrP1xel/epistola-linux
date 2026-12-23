@@ -1,9 +1,7 @@
-Source: geary
+Source: epistola
 Section: mail
 Priority: optional
-Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
-XSBC-Original-Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
-Uploaders: Daniel Kahn Gillmor <dkg@fifthhorseman.net>, Jeremy Bícha <jbicha@ubuntu.com>, Laurent Bigonville <bigon@debian.org>
+Maintainer: MrP1xel <MrP1xel@users.noreply.github.com>
 Build-Depends: debhelper-compat (= 13),
                appstream-util <!nocheck>,
                at-spi2-core <!nocheck>,
@@ -44,18 +42,21 @@ Build-Depends: debhelper-compat (= 13),
                xauth <!nocheck>,
                xvfb <!nocheck>,
 Standards-Version: 4.6.2
-Homepage: https://wiki.gnome.org/Apps/Geary
-Vcs-Git: https://salsa.debian.org/gnome-team/geary.git
-Vcs-Browser: https://salsa.debian.org/gnome-team/geary
+Homepage: https://github.com/MrP1xel/epistola-linux
+Vcs-Git: https://github.com/MrP1xel/epistola-linux.git
+Vcs-Browser: https://github.com/MrP1xel/epistola-linux
 Rules-Requires-Root: no
 
-Package: geary
+Package: epistola
 Architecture: any
 Depends: gnome-keyring | kwalletmanager, ${misc:Depends}, ${shlibs:Depends}
 Recommends: gstreamer1.0-libav
 Provides: mail-reader, imap-client
-Description: lightweight email client designed for the GNOME desktop
- Geary is an email reader for GNOME designed to let you read your email
- quickly and effortlessly. Its interface is based on conversations, so you
- can easily read an entire discussion without having to click from message
- to message.
+Description: email client for the Linux desktop, based on Geary
+ Epistola is an email reader with three panes: folders, conversations and
+ reading. It handles several IMAP accounts, smart mailboxes, signatures,
+ colour themes and filters.
+ .
+ It is a modified version of Geary 44.1, under the same license. It is not
+ affiliated with the Geary or GNOME projects. It can be installed next to
+ Geary, and imports its accounts the first time it starts.

@@ -13,7 +13,7 @@ class Geary.AttachmentTest : TestCase {
     private const string CONTENT_TYPE = "image/svg+xml";
     private const string CONTENT_ID = "test-content-id";
     private const string CONTENT_DESC = "Mea navis volitans anguillis plena est";
-    private const string FILE_PATH = "icons/hicolor/scalable/apps/org.gnome.Geary.svg";
+    private const string FILE_PATH = "icons/hicolor/scalable/apps/io.github.mrp1xel.Epistola.svg";
 
     private Mime.ContentType? content_type;
     private Mime.ContentType? default_type;

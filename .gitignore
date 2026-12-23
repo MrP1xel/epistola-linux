@@ -1,9 +1,10 @@
 obj-*/
 debian/.debhelper/
-debian/geary/
+debian/epistola/
 debian/tmp/
 debian/files
 debian/*.substvars
 debian/*.log
 debian/debhelper-build-stamp
-_build/
+/build/
+build-aux/yaml/__pycache__/

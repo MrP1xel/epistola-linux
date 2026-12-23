@@ -1,4 +1,6 @@
-system_icons_dir = join_paths(data_dir, 'icons', 'hicolor')
+# Private folder, see IconFactory: the same names in the system folder
+# would conflict with the files of Geary
+system_icons_dir = join_paths(data_dir, meson.project_name(), 'icons', 'hicolor')
 
 icon_files = files(
   'mail-archive-symbolic.svg',
@@ -47,7 +49,7 @@ install_data(
 symbolic_dir = join_paths('hicolor', 'symbolic', 'apps')
 
 install_data(
-  join_paths(symbolic_dir, 'org.gnome.Geary-symbolic.svg'),
+  join_paths(symbolic_dir, 'io.github.mrp1xel.Epistola-symbolic.svg'),
   install_dir: join_paths(data_dir, 'icons', symbolic_dir),
   rename: '@0@-symbolic.svg'.format(geary_id)
 )

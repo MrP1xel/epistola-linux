@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
 
-<schema id="org.gnome.Geary" path="/org/gnome/Geary/" gettext-domain="geary">
+<!-- No fixed path: the same schema also reads the settings of Geary, to import them -->
+<schema id="io.github.mrp1xel.Epistola" gettext-domain="epistola">
 
     <key name="window-maximize" type="b">
         <default>false</default>

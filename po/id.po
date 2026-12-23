@@ -27,8 +27,8 @@ msgid "Send by email"
 msgstr "Kirim melalui surel"
 
 #: desktop/geary-attach.contract.desktop.in:6
-msgid "Send files using Geary"
-msgstr "Kirim berkas memakai Geary"
+msgid "Send files using Epistola"
+msgstr "Kirim berkas memakai Epistola"
 
 #. Translators: The application name
 #: desktop/geary-autostart.desktop.in.in:3
@@ -36,8 +36,8 @@ msgstr "Kirim berkas memakai Geary"
 #: desktop/org.gnome.Geary.desktop.in.in:3
 #: src/client/accounts/accounts-editor-servers-pane.vala:551
 #: src/client/application/application-main-window.vala:710
-msgid "Geary"
-msgstr "Geary"
+msgid "Epistola"
+msgstr "Epistola"
 
 #: desktop/geary-autostart.desktop.in.in:4
 #: desktop/org.gnome.Geary.desktop.in.in:4
@@ -64,11 +64,11 @@ msgstr "Tim Pengembang Geary"
 
 #: desktop/org.gnome.Geary.appdata.xml.in.in:17
 msgid ""
-"Geary is an email application built around conversations, for the GNOME 3 "
+"Epistola is an email application built around conversations, for the GNOME 3 "
 "desktop. It allows you to read, find and send email with a straightforward, "
 "modern interface."
 msgstr ""
-"Geary adalah aplikasi surel yang dibangun di sekitar percakapan, bagi "
+"Epistola adalah aplikasi surel yang dibangun di sekitar percakapan, bagi "
 "desktop GNOME 3. Memungkinkan Anda membaca, mencari, dan mengirim surel "
 "dengan antar muka yang modern, mudah."
 
@@ -81,8 +81,8 @@ msgstr ""
 "mengklik dari pesan ke pesan."
 
 #: desktop/org.gnome.Geary.appdata.xml.in.in:26
-msgid "Geary’s features include:"
-msgstr "Fitur Geary termasuk:"
+msgid "Epistola’s features include:"
+msgstr "Fitur Epistola termasuk:"
 
 #: desktop/org.gnome.Geary.appdata.xml.in.in:28
 msgid "Quick email account setup"
@@ -111,13 +111,13 @@ msgstr ""
 
 #. Translators: A screenshot description.
 #: desktop/org.gnome.Geary.appdata.xml.in.in:50
-msgid "Geary displaying a conversation"
-msgstr "Geary menampilkan percakapan"
+msgid "Epistola displaying a conversation"
+msgstr "Epistola menampilkan percakapan"
 
 #. Translators: A screenshot description.
 #: desktop/org.gnome.Geary.appdata.xml.in.in:55
-msgid "Geary showing the rich text composer"
-msgstr "Geary menunjukkan penyusun rich text"
+msgid "Epistola showing the rich text composer"
+msgstr "Epistola menunjukkan penyusun rich text"
 
 #. Translators: These are desktop search terms. Do not translate semicolons, end line with a semicolon.
 #: desktop/org.gnome.Geary.desktop.in.in:7
@@ -473,10 +473,10 @@ msgstr "Hapus Akun: %s"
 
 #: src/client/accounts/accounts-editor-edit-pane.vala:221
 msgid ""
-"This will remove it from Geary and delete locally cached email data from "
+"This will remove it from Epistola and delete locally cached email data from "
 "your computer. Nothing will be deleted from your service provider."
 msgstr ""
-"Ini akan menghapusnya dari Geary dan menghapus data surek yang disinggahkan "
+"Ini akan menghapusnya dari Epistola dan menghapus data surek yang disinggahkan "
 "secara lokal dari komputer Anda. Tidak ada yang akan dihapus dari penyedia "
 "layanan Anda."
 
@@ -813,8 +813,8 @@ msgid "Copyright © 2016-2021 Geary Development Team."
 msgstr "Hak Cipta © 2016-2021 Tim Pengembang Geary."
 
 #: src/client/application/application-client.vala:37
-msgid "Visit the Geary web site"
-msgstr "Kunjungi situs web Geary"
+msgid "Visit the Epistola web site"
+msgstr "Kunjungi situs web Epistola"
 
 #. / Command line option
 #: src/client/application/application-client.vala:101
@@ -885,13 +885,13 @@ msgstr "Tampilkan versi program"
 
 #. / Application runtime information label
 #: src/client/application/application-client.vala:267
-msgid "Geary version"
-msgstr "Versi Geary"
+msgid "Epistola version"
+msgstr "Versi Epistola"
 
 #. / Application runtime information label
 #: src/client/application/application-client.vala:269
-msgid "Geary revision"
-msgstr "Revisi Geary"
+msgid "Epistola revision"
+msgstr "Revisi Epistola"
 
 #. / Application runtime information label
 #: src/client/application/application-client.vala:271
@@ -1065,7 +1065,7 @@ msgid ""
 "\n"
 "%s\n"
 "\n"
-"Geary can rebuild the database and re-synchronize with the server or exit.\n"
+"Epistola can rebuild the database and re-synchronize with the server or exit.\n"
 "\n"
 "Rebuilding the database will destroy all local email and its attachments. "
 "<b>The mail on the your server will not be affected.</b>"
@@ -1075,7 +1075,7 @@ msgstr ""
 "\n"
 "%s\n"
 "\n"
-"Geary bisa membangun ulang basis data dan menyelaraskan ulang dengan peladen "
+"Epistola bisa membangun ulang basis data dan menyelaraskan ulang dengan peladen "
 "atau keluar.\n"
 "\n"
 "Membangun ulang basis data akan menghancurkan semua surel lokal dan "
@@ -1215,8 +1215,8 @@ msgid "Empty all email from your %s folder?"
 msgstr "Kosongkan semua surel dari folder %s Anda?"
 
 #: src/client/application/application-main-window.vala:1425
-msgid "This removes the email from Geary and your email server."
-msgstr "Ini menghapus surel dari Geary dan peladen surel Anda."
+msgid "This removes the email from Epistola and your email server."
+msgstr "Ini menghapus surel dari Epistola dan peladen surel Anda."
 
 #: src/client/application/application-main-window.vala:1426
 msgid "This cannot be undone."
@@ -1250,8 +1250,8 @@ msgid "%s (%d)"
 msgstr "%s (%d)"
 
 #: src/client/application/application-startup-manager.vala:78
-msgid "Geary wants to run in background"
-msgstr "Geary ingin berjalan di latar belakang"
+msgid "Epistola wants to run in background"
+msgstr "Epistola ingin berjalan di latar belakang"
 
 #. Translators: The first argument will be a
 #. description of the document type, the second will
@@ -1390,8 +1390,8 @@ msgstr "A_wasi surat baru ketika ditutup"
 
 #. / Translators: Preferences tooltip
 #: src/client/components/components-preferences-window.vala:162
-msgid "Geary will keep running after all windows are closed"
-msgstr "Geary akan terus berjalan setelah semua jendela ditutup"
+msgid "Epistola will keep running after all windows are closed"
+msgstr "Epistola akan terus berjalan setelah semua jendela ditutup"
 
 #. / Translators: Preferences label
 #: src/client/components/components-preferences-window.vala:172
@@ -1418,16 +1418,16 @@ msgstr "Masalah akun"
 #. problem. String substitution is the account name.
 #: src/client/components/components-problem-report-info-bar.vala:40
 #, c-format
-msgid "Geary has encountered a problem with %s."
-msgstr "Geary mengalami masalah dengan %s."
+msgid "Epistola has encountered a problem with %s."
+msgstr "Epistola mengalami masalah dengan %s."
 
 #. Translators: Info bar sub-title for a generic
 #. account problem. String substitution is the
 #. account name.
 #: src/client/components/components-problem-report-info-bar.vala:53
 #, c-format
-msgid "Geary encountered a problem checking mail for %s."
-msgstr "Geary mengalami masalah memeriksa surel bagi %s."
+msgid "Epistola encountered a problem checking mail for %s."
+msgstr "Epistola mengalami masalah memeriksa surel bagi %s."
 
 #. Translators: Tooltip label for Retry button
 #: src/client/components/components-problem-report-info-bar.vala:57
@@ -1439,8 +1439,8 @@ msgstr "Coba sambungkan kembali"
 #. account name
 #: src/client/components/components-problem-report-info-bar.vala:65
 #, c-format
-msgid "Geary encountered a problem sending email for %s."
-msgstr "Geary mengalami masalah mengirim surel untuk %s."
+msgid "Epistola encountered a problem sending email for %s."
+msgstr "Epistola mengalami masalah mengirim surel untuk %s."
 
 #. Translators: Tooltip label for Retry button
 #: src/client/components/components-problem-report-info-bar.vala:69
@@ -1450,8 +1450,8 @@ msgstr "Coba lagi mengirim pesan antrian"
 #. Translators: Info bar title for a generic application
 #. problem.
 #: src/client/components/components-problem-report-info-bar.vala:76
-msgid "Geary has encountered a problem"
-msgstr "Geary mengalami masalah"
+msgid "Epistola has encountered a problem"
+msgstr "Epistola mengalami masalah"
 
 #. Translators: Info bar sub-title for a generic
 #. application problem.
@@ -2004,22 +2004,22 @@ msgstr ""
 
 #: src/client/dialogs/certificate-warning-dialog.vala:56
 msgid ""
-"Selecting “Don’t Trust This Server” will cause Geary not to access this "
+"Selecting “Don’t Trust This Server” will cause Epistola not to access this "
 "server."
 msgstr ""
-"Memilih \"Jangan Percayai Peladen Ini\" akan menyebabkan Geary tak mengakses "
+"Memilih \"Jangan Percayai Peladen Ini\" akan menyebabkan Epistola tak mengakses "
 "peladen ini."
 
 #: src/client/dialogs/certificate-warning-dialog.vala:58
-msgid "Geary will not add or update this email account."
-msgstr "Geary tak akan menambah atau memutakhirkan akun surel ini."
+msgid "Epistola will not add or update this email account."
+msgstr "Epistola tak akan menambah atau memutakhirkan akun surel ini."
 
 #: src/client/dialogs/certificate-warning-dialog.vala:63
 msgid ""
-"Selecting “Don’t Trust This Server” will cause Geary to stop accessing this "
+"Selecting “Don’t Trust This Server” will cause Epistola to stop accessing this "
 "account."
 msgstr ""
-"Memilih \"Jangan Percayai Peladen Ini\" akan menyebabkan Geary berhenti "
+"Memilih \"Jangan Percayai Peladen Ini\" akan menyebabkan Epistola berhenti "
 "mengakses akun ini."
 
 #: src/client/dialogs/certificate-warning-dialog.vala:69
@@ -2070,8 +2070,8 @@ msgstr "Detail"
 #. strings, and Glade doesn't support the "larger" size attribute. See this bug report for
 #. details: https://bugzilla.gnome.org/show_bug.cgi?id=679006
 #: src/client/dialogs/password-dialog.vala:16
-msgid "Geary requires your email password to continue"
-msgstr "Geary memerlukan sandi surel Anda untuk melanjutkan"
+msgid "Epistola requires your email password to continue"
+msgstr "Epistola memerlukan sandi surel Anda untuk melanjutkan"
 
 #: src/client/folder-list/folder-list-account-branch.vala:53
 msgid "Folders"
@@ -2806,8 +2806,8 @@ msgid "Server Settings"
 msgstr "Pengaturan Peladen"
 
 #: ui/accounts_editor_edit_pane.ui:243
-msgid "Remove this account from Geary"
-msgstr "Hapus akun ini dari Geary"
+msgid "Remove this account from Epistola"
+msgstr "Hapus akun ini dari Epistola"
 
 #: ui/accounts_editor_list_pane.ui:7
 msgid "Accounts"
@@ -2818,8 +2818,8 @@ msgid "To get started, select an email provider below."
 msgstr "Untuk memulai, pilih sebuah penyedia surel di bawah."
 
 #: ui/accounts_editor_list_pane.ui:86
-msgid "Welcome to Geary"
-msgstr "Selamat datang ke Geary"
+msgid "Welcome to Epistola"
+msgstr "Selamat datang ke Epistola"
 
 #: ui/accounts_editor_servers_pane.ui:42
 msgid "Apply"
@@ -3109,14 +3109,14 @@ msgstr "Jungkitkan bilah pencarian"
 #: ui/components-inspector-error-view.ui:27
 msgid ""
 "If the problem is serious or persists, please save and send these details to "
-"one of the <a href=\"https://wiki.gnome.org/Apps/Geary/Contact\">contact "
-"channels</a> or attach to a <a href=\"https://wiki.gnome.org/Apps/Geary/"
-"ReportingABug\">new bug report</a>."
+"one of the <a href=\"https://github.com/MrP1xel/epistola-linux/issues\">contact "
+"channels</a> or attach to a <a href=\"https://github.com/MrP1xel/epistola-linux/"
+"issues\">new bug report</a>."
 msgstr ""
 "Jika masalahnya serius atau berlanjut, salin dan kirim rincian ini ke <a "
-"href=\"https://wiki.gnome.org/Apps/Geary/Contact\">kanal kontak</a> atau "
-"lampirkan ke sebuah <a href=\"https://wiki.gnome.org/Apps/Geary/"
-"ReportingABug\">laporan kutu baru</a>."
+"href=\"https://github.com/MrP1xel/epistola-linux/issues\">kanal kontak</a> atau "
+"lampirkan ke sebuah <a href=\"https://github.com/MrP1xel/epistola-linux/"
+"issues\">laporan kutu baru</a>."
 
 #: ui/components-inspector-error-view.ui:42
 msgid "Details:"
@@ -3164,8 +3164,8 @@ msgid "_Keyboard Shortcuts"
 msgstr "Pintasan Papan Ti_k"
 
 #: ui/components-menu-application.ui:25
-msgid "_About Geary"
-msgstr "Tent_ang Geary"
+msgid "_About Epistola"
+msgstr "Tent_ang Epistola"
 
 #: ui/components-menu-conversation.ui:21
 msgid "Toggle as _Junk"

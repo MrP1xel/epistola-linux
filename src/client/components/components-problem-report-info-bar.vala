@@ -37,7 +37,7 @@ public class Components.ProblemReportInfoBar : InfoBar {
             // Translators: Info bar sub-title for a generic account
             // problem. String substitution is the account name.
             descr = _(
-                "Geary has encountered a problem with %s."
+                "Epistola has encountered a problem with %s."
             ).printf(account_name);
 
             if (report is Geary.ServiceProblemReport) {
@@ -50,7 +50,7 @@ public class Components.ProblemReportInfoBar : InfoBar {
                     // account problem. String substitution is the
                     // account name.
                     descr = _(
-                        "Geary encountered a problem checking mail for %s."
+                        "Epistola encountered a problem checking mail for %s."
                     ).printf(account_name);
 
                     // Translators: Tooltip label for Retry button
@@ -62,7 +62,7 @@ public class Components.ProblemReportInfoBar : InfoBar {
                     // account problem. String substitution is the
                     // account name
                     descr = _(
-                        "Geary encountered a problem sending email for %s."
+                        "Epistola encountered a problem sending email for %s."
                     ).printf(account_name);
 
                     // Translators: Tooltip label for Retry button
@@ -73,7 +73,7 @@ public class Components.ProblemReportInfoBar : InfoBar {
         } else {
             // Translators: Info bar title for a generic application
             // problem.
-            title = _("Geary has encountered a problem");
+            title = _("Epistola has encountered a problem");
             // Translators: Info bar sub-title for a generic
             // application problem.
             descr = _(

@@ -4,14 +4,14 @@
       id="index">
 
   <info>
-    <title type="link" role="trail">Geary</title>
-    <title type="text">Geary</title>
-    <title type="link">Geary</title>
+    <title type="link" role="trail">Epistola</title>
+    <title type="text">Epistola</title>
+    <title type="link">Epistola</title>
   </info>
 
   <title>
-    <media type="image" its:translate="no" src="figures/geary.svg" width="48" height="48"></media>
-    <span>Geary</span>
+    <media type="image" its:translate="no" src="figures/epistola.svg" width="48" height="48"></media>
+    <span>Epistola</span>
   </title>
 
   <section id="introduction" style="2column">
@@ -19,7 +19,7 @@
   </section>
 
   <section id="overview" style="2column">
-    <title>Using Geary</title>
+    <title>Using Epistola</title>
   </section>
 
   <section id="contribute" style="2column">

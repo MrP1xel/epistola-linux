@@ -27,7 +27,7 @@ msgid "Send by email"
 msgstr "فرستادن با رایانامه"
 
 #: desktop/geary-attach.contract.desktop.in:6
-msgid "Send files using Geary"
+msgid "Send files using Epistola"
 msgstr "فرستادن پرونده‌ها با گیری"
 
 #. Translators: The application name
@@ -36,7 +36,7 @@ msgstr "فرستادن پرونده‌ها با گیری"
 #: desktop/org.gnome.Geary.desktop.in.in:3
 #: src/client/accounts/accounts-editor-servers-pane.vala:551
 #: src/client/application/application-main-window.vala:706
-msgid "Geary"
+msgid "Epistola"
 msgstr "گیری"
 
 #: desktop/geary-autostart.desktop.in.in:4
@@ -64,7 +64,7 @@ msgstr "گروه توسعهٔ گیری"
 
 #: desktop/org.gnome.Geary.appdata.xml.in.in:17
 msgid ""
-"Geary is an email application built around conversations, for the GNOME 3 "
+"Epistola is an email application built around conversations, for the GNOME 3 "
 "desktop. It allows you to read, find and send email with a straightforward, "
 "modern interface."
 msgstr ""
@@ -79,7 +79,7 @@ msgstr ""
 "گفت‌وگوها می‌گذارد بحثی را بدون نیاز به یافتن و کلیک پیام به پیام بخوانید."
 
 #: desktop/org.gnome.Geary.appdata.xml.in.in:26
-msgid "Geary’s features include:"
+msgid "Epistola’s features include:"
 msgstr "ویژگی‌های گیری شامل:"
 
 #: desktop/org.gnome.Geary.appdata.xml.in.in:28
@@ -108,12 +108,12 @@ msgstr "سازگار با جی‌میل، یاهو!، اوت‌لوک و دیگ�
 
 #. Translators: A screenshot description.
 #: desktop/org.gnome.Geary.appdata.xml.in.in:50
-msgid "Geary displaying a conversation"
+msgid "Epistola displaying a conversation"
 msgstr "گیری در حال نمایش یک گفت‌وگو"
 
 #. Translators: A screenshot description.
 #: desktop/org.gnome.Geary.appdata.xml.in.in:55
-msgid "Geary showing the rich text composer"
+msgid "Epistola showing the rich text composer"
 msgstr "گیری در حال نمایش متن‌نویس متن غنی"
 
 #. Translators: These are desktop search terms. Do not translate semicolons, end line with a semicolon.
@@ -361,7 +361,7 @@ msgstr "برداشتن حساب: %s"
 
 #: src/client/accounts/accounts-editor-edit-pane.vala:221
 msgid ""
-"This will remove it from Geary and delete locally cached email data from your "
+"This will remove it from Epistola and delete locally cached email data from your "
 "computer. Nothing will be deleted from your service provider."
 msgstr ""
 
@@ -703,7 +703,7 @@ msgid "Copyright © 2016-2021 Geary Development Team."
 msgstr "حق رونوشت © ۲۰۱۶-۲۰۲۱ گروه توسعهٔ گیری."
 
 #: src/client/application/application-client.vala:37
-msgid "Visit the Geary web site"
+msgid "Visit the Epistola web site"
 msgstr "مشاهدهٔ پایگاه وب گیری"
 
 #. / Command line option
@@ -778,12 +778,12 @@ msgstr "نمایش نگارش برنامه"
 
 #. / Application runtime information label
 #: src/client/application/application-client.vala:267
-msgid "Geary version"
+msgid "Epistola version"
 msgstr "نگارش گیری"
 
 #. / Application runtime information label
 #: src/client/application/application-client.vala:269
-msgid "Geary revision"
+msgid "Epistola revision"
 msgstr "زیرنگارش گیری"
 
 #. / Application runtime information label
@@ -956,7 +956,7 @@ msgid ""
 "\n"
 "%s\n"
 "\n"
-"Geary can rebuild the database and re-synchronize with the server or exit.\n"
+"Epistola can rebuild the database and re-synchronize with the server or exit.\n"
 "\n"
 "Rebuilding the database will destroy all local email and its attachments. "
 "<b>The mail on the your server will not be affected.</b>"
@@ -966,7 +966,7 @@ msgstr ""
 "\n"
 "%s\n"
 "\n"
-"Geary می‌تواند پایگاه داده را مجدداً تولید کرده و مجدداً با سرور هماهنگ کند و یا "
+"Epistola می‌تواند پایگاه داده را مجدداً تولید کرده و مجدداً با سرور هماهنگ کند و یا "
 "خارج شود.\n"
 "\n"
 "ایجاد مجدد پایگاه داده باعث از بین رفتن همهٔ ایمیل‌های محلی و فایل‌های پیوست "
@@ -1110,7 +1110,7 @@ msgid "Empty all email from your %s folder?"
 msgstr ""
 
 #: src/client/application/application-main-window.vala:1446
-msgid "This removes the email from Geary and your email server."
+msgid "This removes the email from Epistola and your email server."
 msgstr ""
 
 #: src/client/application/application-main-window.vala:1447
@@ -1145,7 +1145,7 @@ msgid "%s (%d)"
 msgstr "%s (%Id)"
 
 #: src/client/application/application-startup-manager.vala:78
-msgid "Geary wants to run in background"
+msgid "Epistola wants to run in background"
 msgstr ""
 
 #. Translators: The first argument will be a
@@ -1294,7 +1294,7 @@ msgstr "_نگریستن برای نامهٔ جدید هنگام بسته بود�
 
 #. / Translators: Preferences tooltip
 #: src/client/components/components-preferences-window.vala:161
-msgid "Geary will keep running after all windows are closed"
+msgid "Epistola will keep running after all windows are closed"
 msgstr "گیری پس از بسته شدن تمامی پنجره‌ها به اجرا ادامه خواهد داد"
 
 #. / Translators: Preferences label
@@ -1324,7 +1324,7 @@ msgstr "مشکل حساب"
 #. problem. String substitution is the account name.
 #: src/client/components/components-problem-report-info-bar.vala:40
 #, fuzzy, c-format
-msgid "Geary has encountered a problem with %s."
+msgid "Epistola has encountered a problem with %s."
 msgstr "این حساب به مشکلی خورده و در دسترس نیست"
 
 #. Translators: Info bar sub-title for a generic
@@ -1332,7 +1332,7 @@ msgstr "این حساب به مشکلی خورده و در دسترس نیست"
 #. account name.
 #: src/client/components/components-problem-report-info-bar.vala:53
 #, c-format
-msgid "Geary encountered a problem checking mail for %s."
+msgid "Epistola encountered a problem checking mail for %s."
 msgstr ""
 
 #. Translators: Tooltip label for Retry button
@@ -1345,7 +1345,7 @@ msgstr ""
 #. account name
 #: src/client/components/components-problem-report-info-bar.vala:65
 #, fuzzy, c-format
-msgid "Geary encountered a problem sending email for %s."
+msgid "Epistola encountered a problem sending email for %s."
 msgstr "در فرستادن رایانامه برای %s خطایی رخ داد"
 
 #. Translators: Tooltip label for Retry button
@@ -1357,7 +1357,7 @@ msgstr ""
 #. problem.
 #: src/client/components/components-problem-report-info-bar.vala:76
 #, fuzzy
-msgid "Geary has encountered a problem"
+msgid "Epistola has encountered a problem"
 msgstr "این حساب به مشکلی خورده و در دسترس نیست"
 
 #. Translators: Info bar sub-title for a generic
@@ -1941,17 +1941,17 @@ msgstr ""
 
 #: src/client/dialogs/certificate-warning-dialog.vala:56
 msgid ""
-"Selecting “Don’t Trust This Server” will cause Geary not to access this "
+"Selecting “Don’t Trust This Server” will cause Epistola not to access this "
 "server."
 msgstr ""
 
 #: src/client/dialogs/certificate-warning-dialog.vala:58
-msgid "Geary will not add or update this email account."
+msgid "Epistola will not add or update this email account."
 msgstr ""
 
 #: src/client/dialogs/certificate-warning-dialog.vala:63
 msgid ""
-"Selecting “Don’t Trust This Server” will cause Geary to stop accessing this "
+"Selecting “Don’t Trust This Server” will cause Epistola to stop accessing this "
 "account."
 msgstr ""
 
@@ -2003,7 +2003,7 @@ msgstr "جزییات"
 #: src/client/dialogs/password-dialog.vala:16
 #, fuzzy
 #| msgid "Please enter your email password"
-msgid "Geary requires your email password to continue"
+msgid "Epistola requires your email password to continue"
 msgstr "لطفاً کلمهٔ عبور ایمیل خود را وارد کنید"
 
 #: src/client/folder-list/folder-list-account-branch.vala:53
@@ -2738,7 +2738,7 @@ msgid "Server Settings"
 msgstr "تنظیمات کارساز"
 
 #: ui/accounts_editor_edit_pane.ui:242
-msgid "Remove this account from Geary"
+msgid "Remove this account from Epistola"
 msgstr "برداشتن این حساب از گیری"
 
 #: ui/accounts_editor_list_pane.ui:7
@@ -2750,7 +2750,7 @@ msgid "To get started, select an email provider below."
 msgstr ""
 
 #: ui/accounts_editor_list_pane.ui:86
-msgid "Welcome to Geary"
+msgid "Welcome to Epistola"
 msgstr "به گیری خوش آمدید"
 
 #: ui/accounts_editor_servers_pane.ui:42
@@ -3042,9 +3042,9 @@ msgstr "_بایگانی"
 #: ui/components-inspector-error-view.ui:27
 msgid ""
 "If the problem is serious or persists, please save and send these details to "
-"one of the <a href=\"https://wiki.gnome.org/Apps/Geary/Contact\">contact "
-"channels</a> or attach to a <a href=\"https://wiki.gnome.org/Apps/Geary/"
-"ReportingABug\">new bug report</a>."
+"one of the <a href=\"https://github.com/MrP1xel/epistola-linux/issues\">contact "
+"channels</a> or attach to a <a href=\"https://github.com/MrP1xel/epistola-linux/"
+"issues\">new bug report</a>."
 msgstr ""
 
 #: ui/components-inspector-error-view.ui:42
@@ -3117,7 +3117,7 @@ msgid "_Keyboard Shortcuts"
 msgstr "_میان‌برهای صفحه‌کلید"
 
 #: ui/components-main-toolbar-menus.ui:47
-msgid "_About Geary"
+msgid "_About Epistola"
 msgstr "_دربارهٔ گیری"
 
 #: ui/conversation-contact-popover.ui:134

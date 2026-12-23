@@ -734,7 +734,7 @@ public class Application.MainWindow :
             ? account.get_folder(this.selected_folder)
             : null
         );
-        string title = _("Geary");
+        string title = _("Epistola");
         string? account_name = null;
         string? folder_name = null;
         if (account != null && folder != null) {
@@ -1667,7 +1667,7 @@ public class Application.MainWindow :
         ConfirmationDialog dialog = new ConfirmationDialog(
             this,
             _("Empty all email from your %s folder?").printf(folder_name),
-            _("This removes the email from Geary and your email server.") +
+            _("This removes the email from Epistola and your email server.") +
             "  <b>" + _("This cannot be undone.") + "</b>",
             _("Empty %s").printf(folder_name),
             "destructive-action"

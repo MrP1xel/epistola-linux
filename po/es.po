@@ -34,8 +34,8 @@ msgid "Send by email"
 msgstr "Enviar por correo electrónico"
 
 #: desktop/geary-attach.contract.desktop.in:6
-msgid "Send files using Geary"
-msgstr "Enviar archivos mediante Geary"
+msgid "Send files using Epistola"
+msgstr "Enviar archivos mediante Epistola"
 
 #. Translators: The application name
 #: desktop/geary-autostart.desktop.in.in:3
@@ -43,8 +43,8 @@ msgstr "Enviar archivos mediante Geary"
 #: desktop/org.gnome.Geary.desktop.in.in:3
 #: src/client/accounts/accounts-editor-servers-pane.vala:551
 #: src/client/application/application-main-window.vala:695
-msgid "Geary"
-msgstr "Geary"
+msgid "Epistola"
+msgstr "Epistola"
 
 #: desktop/geary-autostart.desktop.in.in:4
 #: desktop/org.gnome.Geary.desktop.in.in:4
@@ -71,11 +71,11 @@ msgstr "Equipo de desarrollo de Geary"
 
 #: desktop/org.gnome.Geary.appdata.xml.in.in:17
 msgid ""
-"Geary is an email application built around conversations, for the GNOME 3 "
+"Epistola is an email application built around conversations, for the GNOME 3 "
 "desktop. It allows you to read, find and send email with a straightforward, "
 "modern interface."
 msgstr ""
-"Geary es una aplicación de correo-e pensada para las conversaciones, para el "
+"Epistola es una aplicación de correo-e pensada para las conversaciones, para el "
 "escritorio GNOME 3. Le permite leer, buscar y enviar correos con una "
 "interfaz sencilla y moderna."
 
@@ -88,8 +88,8 @@ msgstr ""
 "pulsa cada mensaje individual."
 
 #: desktop/org.gnome.Geary.appdata.xml.in.in:26
-msgid "Geary’s features include:"
-msgstr "Entre las características de Geary se incluyen:"
+msgid "Epistola’s features include:"
+msgstr "Entre las características de Epistola se incluyen:"
 
 #: desktop/org.gnome.Geary.appdata.xml.in.in:28
 msgid "Quick email account setup"
@@ -117,13 +117,13 @@ msgstr "Compatible con GMail, Yahoo! Mail, Outlook.com y otros servidores IMAP"
 
 #. Translators: A screenshot description.
 #: desktop/org.gnome.Geary.appdata.xml.in.in:50
-msgid "Geary displaying a conversation"
-msgstr "Geary mostrando una conversación"
+msgid "Epistola displaying a conversation"
+msgstr "Epistola mostrando una conversación"
 
 #. Translators: A screenshot description.
 #: desktop/org.gnome.Geary.appdata.xml.in.in:55
-msgid "Geary showing the rich text composer"
-msgstr "Geary mostrando el editor de texto enriquecido"
+msgid "Epistola showing the rich text composer"
+msgstr "Epistola mostrando el editor de texto enriquecido"
 
 #. Translators: These are desktop search terms. Do not translate semicolons, end line with a semicolon.
 #: desktop/org.gnome.Geary.desktop.in.in:7
@@ -479,10 +479,10 @@ msgstr "Quitar cuenta: %s"
 
 #: src/client/accounts/accounts-editor-edit-pane.vala:221
 msgid ""
-"This will remove it from Geary and delete locally cached email data from "
+"This will remove it from Epistola and delete locally cached email data from "
 "your computer. Nothing will be deleted from your service provider."
 msgstr ""
-"Esto la eliminará de Geary y también eliminará los datos en caché de su "
+"Esto la eliminará de Epistola y también eliminará los datos en caché de su "
 "equipo, pero no eliminará nada de su proveedor de servicios."
 
 #: src/client/accounts/accounts-editor-edit-pane.vala:223
@@ -820,8 +820,8 @@ msgid "Copyright © 2016-2021 Geary Development Team."
 msgstr "Copyright 2016-2021 Equipo de desarrollo de Geary."
 
 #: src/client/application/application-client.vala:37
-msgid "Visit the Geary web site"
-msgstr "Visite el sitio web de Geary"
+msgid "Visit the Epistola web site"
+msgstr "Visite el sitio web de Epistola"
 
 #. / Command line option
 #: src/client/application/application-client.vala:101
@@ -892,13 +892,13 @@ msgstr "Mostrar la versión del programa"
 
 #. / Application runtime information label
 #: src/client/application/application-client.vala:267
-msgid "Geary version"
-msgstr "Versión de Geary"
+msgid "Epistola version"
+msgstr "Versión de Epistola"
 
 #. / Application runtime information label
 #: src/client/application/application-client.vala:269
-msgid "Geary revision"
-msgstr "Revisión de Geary"
+msgid "Epistola revision"
+msgstr "Revisión de Epistola"
 
 #. / Application runtime information label
 #: src/client/application/application-client.vala:271
@@ -1080,7 +1080,7 @@ msgid ""
 "\n"
 "%s\n"
 "\n"
-"Geary can rebuild the database and re-synchronize with the server or exit.\n"
+"Epistola can rebuild the database and re-synchronize with the server or exit.\n"
 "\n"
 "Rebuilding the database will destroy all local email and its attachments. "
 "<b>The mail on the your server will not be affected.</b>"
@@ -1091,7 +1091,7 @@ msgstr ""
 "\n"
 "%s\n"
 "\n"
-"Geary puede reconstruir la base de datos y volver a sincronizarse con el "
+"Epistola puede reconstruir la base de datos y volver a sincronizarse con el "
 "servidor al salir.\n"
 "\n"
 "Reconstruir la base de datos destruirá todo el correo guardado de forma "
@@ -1231,9 +1231,9 @@ msgid "Empty all email from your %s folder?"
 msgstr "¿Quiere eliminar todos los mensajes de la carpeta «%s»?"
 
 #: src/client/application/application-main-window.vala:1418
-msgid "This removes the email from Geary and your email server."
+msgid "This removes the email from Epistola and your email server."
 msgstr ""
-"Esto eliminará el mensaje de Geary y del servidor de correo electrónico."
+"Esto eliminará el mensaje de Epistola y del servidor de correo electrónico."
 
 #: src/client/application/application-main-window.vala:1419
 msgid "This cannot be undone."
@@ -1269,7 +1269,7 @@ msgid "%s (%d)"
 msgstr "%s (%d)"
 
 #: src/client/application/application-startup-manager.vala:78
-msgid "Geary wants to run in background"
+msgid "Epistola wants to run in background"
 msgstr ""
 
 #. Translators: The first argument will be a
@@ -1425,8 +1425,8 @@ msgstr "_Revisar si hay mensajes nuevos al cerrar"
 
 #. / Translators: Preferences tooltip
 #: src/client/components/components-preferences-window.vala:161
-msgid "Geary will keep running after all windows are closed"
-msgstr "Geary seguirá en ejecución después de haber cerrado todas la ventanas"
+msgid "Epistola will keep running after all windows are closed"
+msgstr "Epistola seguirá en ejecución después de haber cerrado todas la ventanas"
 
 #. / Translators: Preferences label
 #: src/client/components/components-preferences-window.vala:171
@@ -1455,16 +1455,16 @@ msgstr "Problema con la cuenta"
 #. problem. String substitution is the account name.
 #: src/client/components/components-problem-report-info-bar.vala:40
 #, c-format
-msgid "Geary has encountered a problem with %s."
-msgstr "Geary ha encontrado un problema con %s."
+msgid "Epistola has encountered a problem with %s."
+msgstr "Epistola ha encontrado un problema con %s."
 
 #. Translators: Info bar sub-title for a generic
 #. account problem. String substitution is the
 #. account name.
 #: src/client/components/components-problem-report-info-bar.vala:53
 #, c-format
-msgid "Geary encountered a problem checking mail for %s."
-msgstr "Geary ha encontrado un problema al comprobar el correo para %s."
+msgid "Epistola encountered a problem checking mail for %s."
+msgstr "Epistola ha encontrado un problema al comprobar el correo para %s."
 
 #. Translators: Tooltip label for Retry button
 #: src/client/components/components-problem-report-info-bar.vala:57
@@ -1476,8 +1476,8 @@ msgstr "Vuelva a intentar conectar"
 #. account name
 #: src/client/components/components-problem-report-info-bar.vala:65
 #, c-format
-msgid "Geary encountered a problem sending email for %s."
-msgstr "Geary ha encontrado un problema al enviar correo para %s."
+msgid "Epistola encountered a problem sending email for %s."
+msgstr "Epistola ha encontrado un problema al enviar correo para %s."
 
 #. Translators: Tooltip label for Retry button
 #: src/client/components/components-problem-report-info-bar.vala:69
@@ -1487,8 +1487,8 @@ msgstr "Reintentar enviar los correos encolados"
 #. Translators: Info bar title for a generic application
 #. problem.
 #: src/client/components/components-problem-report-info-bar.vala:76
-msgid "Geary has encountered a problem"
-msgstr "Geary ha encontrado un problema"
+msgid "Epistola has encountered a problem"
+msgstr "Epistola ha encontrado un problema"
 
 #. Translators: Info bar sub-title for a generic
 #. application problem.
@@ -2047,22 +2047,22 @@ msgstr ""
 
 #: src/client/dialogs/certificate-warning-dialog.vala:56
 msgid ""
-"Selecting “Don’t Trust This Server” will cause Geary not to access this "
+"Selecting “Don’t Trust This Server” will cause Epistola not to access this "
 "server."
 msgstr ""
-"Geary no accederá a este servidor si selecciona «No confiar en este "
+"Epistola no accederá a este servidor si selecciona «No confiar en este "
 "servidor»."
 
 #: src/client/dialogs/certificate-warning-dialog.vala:58
-msgid "Geary will not add or update this email account."
-msgstr "Geary no añadirá ni actualizará esta cuenta de correo electrónico."
+msgid "Epistola will not add or update this email account."
+msgstr "Epistola no añadirá ni actualizará esta cuenta de correo electrónico."
 
 #: src/client/dialogs/certificate-warning-dialog.vala:63
 msgid ""
-"Selecting “Don’t Trust This Server” will cause Geary to stop accessing this "
+"Selecting “Don’t Trust This Server” will cause Epistola to stop accessing this "
 "account."
 msgstr ""
-"Geary dejará de acceder a esta cuenta si selecciona «No confiar en este "
+"Epistola dejará de acceder a esta cuenta si selecciona «No confiar en este "
 "servidor»."
 
 #: src/client/dialogs/certificate-warning-dialog.vala:69
@@ -2114,8 +2114,8 @@ msgstr "Detalles"
 #. strings, and Glade doesn't support the "larger" size attribute. See this bug report for
 #. details: https://bugzilla.gnome.org/show_bug.cgi?id=679006
 #: src/client/dialogs/password-dialog.vala:16
-msgid "Geary requires your email password to continue"
-msgstr "Geary necesita la contraseña de su cuenta de correo para continuar"
+msgid "Epistola requires your email password to continue"
+msgstr "Epistola necesita la contraseña de su cuenta de correo para continuar"
 
 #: src/client/folder-list/folder-list-account-branch.vala:53
 #, fuzzy
@@ -2865,8 +2865,8 @@ msgid "Server Settings"
 msgstr "Configuración del servidor"
 
 #: ui/accounts_editor_edit_pane.ui:242
-msgid "Remove this account from Geary"
-msgstr "Quitar cuenta de Geary"
+msgid "Remove this account from Epistola"
+msgstr "Quitar cuenta de Epistola"
 
 #: ui/accounts_editor_list_pane.ui:7
 msgid "Accounts"
@@ -2877,8 +2877,8 @@ msgid "To get started, select an email provider below."
 msgstr "Para empezar seleccione a continuación un proveedor de correo-e."
 
 #: ui/accounts_editor_list_pane.ui:86
-msgid "Welcome to Geary"
-msgstr "Bienvenido/a a Geary"
+msgid "Welcome to Epistola"
+msgstr "Bienvenido/a a Epistola"
 
 #: ui/accounts_editor_servers_pane.ui:42
 msgid "Apply"
@@ -3169,13 +3169,13 @@ msgstr "Conmutar la barra de búsqueda"
 #: ui/components-inspector-error-view.ui:27
 msgid ""
 "If the problem is serious or persists, please save and send these details to "
-"one of the <a href=\"https://wiki.gnome.org/Apps/Geary/Contact\">contact "
-"channels</a> or attach to a <a href=\"https://wiki.gnome.org/Apps/Geary/"
-"ReportingABug\">new bug report</a>."
+"one of the <a href=\"https://github.com/MrP1xel/epistola-linux/issues\">contact "
+"channels</a> or attach to a <a href=\"https://github.com/MrP1xel/epistola-linux/"
+"issues\">new bug report</a>."
 msgstr ""
 "Si el problema es grave o persiste, copie y envíe estos detalles a la <a "
-"href=\"https://wiki.gnome.org/Apps/Geary/Contact\">lista de correo</a> o "
-"envíe un <a href=\"https://wiki.gnome.org/Apps/Geary/ReportingABug\">nuevo "
+"href=\"https://github.com/MrP1xel/epistola-linux/issues\">lista de correo</a> o "
+"envíe un <a href=\"https://github.com/MrP1xel/epistola-linux/issues\">nuevo "
 "informe de error</a>."
 
 #: ui/components-inspector-error-view.ui:42
@@ -3224,8 +3224,8 @@ msgid "_Keyboard Shortcuts"
 msgstr "Atajos del _teclado"
 
 #: ui/components-menu-application.ui:25
-msgid "_About Geary"
-msgstr "_Acerca de Geary"
+msgid "_About Epistola"
+msgstr "_Acerca de Epistola"
 
 #: ui/components-menu-conversation.ui:21
 msgid "Toggle as _Junk"

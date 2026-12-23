@@ -25,7 +25,7 @@ msgstr ""
 #: ../desktop/org.gnome.Geary.appdata.xml.in.h:1
 #: ../desktop/org.gnome.Geary.desktop.in.h:1
 #: ../desktop/geary-autostart.desktop.in.h:1
-msgid "Geary"
+msgid "Epistola"
 msgstr "Geri"
 
 #: ../desktop/org.gnome.Geary.appdata.xml.in.h:2
@@ -36,7 +36,7 @@ msgstr "Šalje i prima e-poštu"
 
 #: ../desktop/org.gnome.Geary.appdata.xml.in.h:3
 msgid ""
-"Geary is an email application built around conversations, for the GNOME 3 "
+"Epistola is an email application built around conversations, for the GNOME 3 "
 "desktop. It allows you to read, find and send email with a straightforward, "
 "modern interface."
 msgstr ""
@@ -53,7 +53,7 @@ msgstr ""
 "tražite i klikate od poruke do poruke."
 
 #: ../desktop/org.gnome.Geary.appdata.xml.in.h:5
-msgid "Geary’s features include:"
+msgid "Epistola’s features include:"
 msgstr "U Gerijeve funkcije spadaju:"
 
 #: ../desktop/org.gnome.Geary.appdata.xml.in.h:6
@@ -86,7 +86,7 @@ msgid "Email"
 msgstr "E-pošta"
 
 #: ../desktop/org.gnome.Geary.desktop.in.h:3
-msgid "Geary Email"
+msgid "Epistola Email"
 msgstr "Gerijeva e-pošta"
 
 #. Translators: These are desktop search terms. Do not translate semicolons, end line with a semicolon.
@@ -104,7 +104,7 @@ msgid "Mail Client"
 msgstr "Program za e-poštu"
 
 #: ../desktop/geary-autostart.desktop.in.h:3
-msgid "Geary Mail"
+msgid "Epistola Mail"
 msgstr "Gerijeva pošta"
 
 #: ../desktop/geary-autostart.desktop.in.h:5
@@ -116,7 +116,7 @@ msgid "Send by email"
 msgstr "Pošalji e-poštom"
 
 #: ../desktop/geary-attach.contract.in.h:2
-msgid "Send files using Geary"
+msgid "Send files using Epistola"
 msgstr "Pošaljite datoteke pomoću Gerija"
 
 #: ../src/client/accounts/account-dialog-add-edit-pane.vala:51
@@ -153,7 +153,7 @@ msgid "First Last"
 msgstr "Ime i prezime"
 
 #: ../src/client/accounts/add-edit-page.vala:235
-msgid "Welcome to Geary."
+msgid "Welcome to Epistola."
 msgstr "Dobro došli u Geri."
 
 #: ../src/client/accounts/add-edit-page.vala:235
@@ -219,7 +219,7 @@ msgid "        • Invalid account nickname.\n"
 msgstr "        • Neispravan nadimak naloga.\n"
 
 #: ../src/client/accounts/add-edit-page.vala:797
-msgid "        • Email address already added to Geary.\n"
+msgid "        • Email address already added to Epistola.\n"
 msgstr "        • Adresa e-pošte je već dodata u Geri.\n"
 
 #: ../src/client/accounts/add-edit-page.vala:801
@@ -251,7 +251,7 @@ msgid "Copyright 2016 Software Freedom Conservancy Inc."
 msgstr "Autorska prava 2016 Software Freedom Conservancy Inc."
 
 #: ../src/client/application/geary-application.vala:24
-msgid "Visit the Geary web site"
+msgid "Visit the Epistola web site"
 msgstr "Posetite veb stranicu Gerija"
 
 #: ../src/client/application/geary-application.vala:445
@@ -272,7 +272,7 @@ msgstr ""
 "http://prevod.org — prevod na srpski jezik"
 
 #: ../src/client/application/geary-args.vala:10
-msgid "Start Geary with hidden main window"
+msgid "Start Epistola with hidden main window"
 msgstr "Pokreće Gerija sa skrivenim glavnim prozorom"
 
 #: ../src/client/application/geary-args.vala:11
@@ -529,7 +529,7 @@ msgstr "Greška povezivanja na server"
 
 #: ../src/client/application/geary-controller.vala:1042
 msgid ""
-"Geary encountered an error while connecting to the server.  Please try again "
+"Epistola encountered an error while connecting to the server.  Please try again "
 "in a few moments."
 msgstr ""
 "Geri je naišao na grešku prilikom povezivanja na server. Pokušajte opet za "
@@ -543,7 +543,7 @@ msgstr "Greška slanja e-pošte"
 
 #: ../src/client/application/geary-controller.vala:1080
 msgid ""
-"Geary encountered an error sending an email.  If the problem persists, "
+"Epistola encountered an error sending an email.  If the problem persists, "
 "please manually delete the email from your Outbox folder."
 msgstr ""
 "Geri je naišao na grešku prilikom slanja e-pošte.  Ako se problem ponovi, "
@@ -558,7 +558,7 @@ msgstr "Greška prilikom čuvanja poslate pošte"
 
 #: ../src/client/application/geary-controller.vala:1085
 msgid ""
-"Geary encountered an error saving a sent message to Sent Mail.  The message "
+"Epistola encountered an error saving a sent message to Sent Mail.  The message "
 "will stay in your Outbox folder until you delete it."
 msgstr ""
 "Geri je naišao na grešku prilikom čuvanja poruke u „Poslato“.  Poruka će "
@@ -584,7 +584,7 @@ msgid ""
 "\n"
 "%s\n"
 "\n"
-"Geary can rebuild the database and re-synchronize with the server or exit.\n"
+"Epistola can rebuild the database and re-synchronize with the server or exit.\n"
 "\n"
 "Rebuilding the database will destroy all local email and its attachments. "
 "<b>The mail on the your server will not be affected.</b>"
@@ -655,10 +655,10 @@ msgstr ""
 #: ../src/client/application/geary-controller.vala:1212
 msgid ""
 "The version number of the local mail database is formatted for a newer "
-"version of Geary. Unfortunately, the database cannot be “rolled back” to "
-"work with this version of Geary.\n"
+"version of Epistola. Unfortunately, the database cannot be “rolled back” to "
+"work with this version of Epistola.\n"
 "\n"
-"Please install the latest version of Geary and try again."
+"Please install the latest version of Epistola and try again."
 msgstr ""
 "Broj izdanja lokane baze pošte je oblikovan za novije izdanje Gerija. "
 "Nažalost, baza podataka ne može biti „vraćena nazad“ da bi radila sa ovim "
@@ -671,7 +671,7 @@ msgid ""
 "There was an error opening the local account. This is probably due to "
 "connectivity issues.\n"
 "\n"
-"Please check your network connection and restart Geary."
+"Please check your network connection and restart Epistola."
 msgstr ""
 "Došlo je do greške prilikom otvaranja lokalnog naloga. Verovatno postoji "
 "problem sa mrežnom vezom.\n"
@@ -726,7 +726,7 @@ msgid "Empty all email from your %s folder?"
 msgstr "Da ispraznim e-poštu iz fascikle „%s“?"
 
 #: ../src/client/application/geary-controller.vala:2521
-msgid "This removes the email from Geary and your email server."
+msgid "This removes the email from Epistola and your email server."
 msgstr "Ovo će ukloniti poštu iz Gerija i na serverima vaše e-pošte."
 
 #: ../src/client/application/geary-controller.vala:2522
@@ -1098,25 +1098,25 @@ msgstr ""
 
 #: ../src/client/dialogs/certificate-warning-dialog.vala:52
 msgid ""
-"Selecting “Don’t Trust This Server” will cause Geary not to access this "
+"Selecting “Don’t Trust This Server” will cause Epistola not to access this "
 "server."
 msgstr ""
 "Ako izaberete „Ne veruj ovom serveru“ tada Geri neće pristupiti ovom serveru."
 
 #: ../src/client/dialogs/certificate-warning-dialog.vala:54
-msgid "Geary will not add or update this email account."
+msgid "Epistola will not add or update this email account."
 msgstr "Geri neće dodati ili osvežiti ovaj nalog e-pošte."
 
 #: ../src/client/dialogs/certificate-warning-dialog.vala:59
 msgid ""
-"Selecting “Don’t Trust This Server” will cause Geary to stop accessing this "
+"Selecting “Don’t Trust This Server” will cause Epistola to stop accessing this "
 "account."
 msgstr ""
 "Ako izaberete „Ne veruj ovom serveru“ tada će Geri zaustaviti pristupanje "
 "ovom serveru."
 
 #: ../src/client/dialogs/certificate-warning-dialog.vala:61
-msgid "Geary will exit if you have no other open email accounts."
+msgid "Epistola will exit if you have no other open email accounts."
 msgstr "Geri će izaći ako nemate drugih otvorenih naloga e-pošte."
 
 #: ../src/client/dialogs/certificate-warning-dialog.vala:66
@@ -1159,7 +1159,7 @@ msgstr "Došlo je do greške prilikom obrade uverenja servera"
 #. strings, and Glade doesn't support the "larger" size attribute. See this bug report for
 #. details: https://bugzilla.gnome.org/show_bug.cgi?id=679006
 #: ../src/client/dialogs/password-dialog.vala:16
-msgid "Geary requires your email password to continue"
+msgid "Epistola requires your email password to continue"
 msgstr "Geri zahteva lozinku vaše e-pošte da bi nastavio"
 
 #. Label displaying total number of email messages in a folder
@@ -1738,7 +1738,7 @@ msgid "Remove account"
 msgstr "Ukloni nalog"
 
 #: ../ui/account_spinner.glade.h:1
-msgid "Please wait while Geary validates your account."
+msgid "Please wait while Epistola validates your account."
 msgstr "Sačekajte dok Geri ne potvrdi vaš nalog."
 
 #: ../ui/certificate_warning_dialog.glade.h:1
@@ -2623,7 +2623,7 @@ msgid "Always _watch for new mail"
 msgstr "Uvek _osluškuj za nove poruke"
 
 #: ../ui/preferences-dialog.ui.h:9
-msgid "Geary will run in the background and notify of new mail"
+msgid "Epistola will run in the background and notify of new mail"
 msgstr "Geri će raditi u pozadini i slati obaveštenja kada dođe nova e-poruka"
 
 #: ../ui/preferences-dialog.ui.h:10
@@ -2655,7 +2655,7 @@ msgid "Email address:"
 msgstr "Adrese e-pošte:"
 
 #: ../ui/upgrade_dialog.glade.h:1
-msgid "Geary update in progress…"
+msgid "Epistola update in progress…"
 msgstr "Ažuriranje Gerija je u toku…"
 
 #~ msgid "none"

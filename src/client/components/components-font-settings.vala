@@ -77,7 +77,7 @@ public class Components.FontSettings : GLib.Object {
 
 
     private FontSettings() {
-        this.settings = new GLib.Settings(Application.Client.SCHEMA_ID);
+        this.settings = Application.Client.new_settings();
         this.desktop = new GLib.Settings("org.gnome.desktop.interface");
         this.settings.changed[FAMILY_KEY].connect(on_changed);
         this.settings.changed[SIZE_KEY].connect(on_changed);
@@ -162,7 +162,7 @@ public class Components.FontSettings : GLib.Object {
         var session = new Soup.Session();
         session.timeout = 20;
         // A plain user agent gets TrueType files, not WOFF ones
-        session.user_agent = "Geary";
+        session.user_agent = "Epistola";
 
         string query = GLib.Uri.escape_string(name, null, false).replace("%20", "+");
         string[] variants = {

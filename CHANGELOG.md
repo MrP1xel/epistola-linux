@@ -1,11 +1,23 @@
 # Changelog
 
-Les nouveautés de cette version modifiée de Geary, de la plus récente à la plus ancienne. Chaque section correspond à un paquet publié dans les [Releases](https://github.com/MrP1xel/geary-customized/releases). Le détail technique est dans [docs/CHANGEMENTS.md](docs/CHANGEMENTS.md).
+Toutes les différences avec [Geary](https://gitlab.gnome.org/GNOME/geary) 44.1 (paquet Ubuntu `44.1-2build2`), de la plus récente à la plus ancienne. Le détail technique est dans [docs/CHANGEMENTS.md](docs/CHANGEMENTS.md), et les nouveautés de Geary lui-même dans [docs/geary/NEWS](docs/geary/NEWS).
 
-## À venir
+## 1.0.0 : première version d'Epistola (23 décembre 2026)
+
+### Ajouté
+- Nouveau nom et nouveau logo, le même que celui d'[Epistola pour Android](https://github.com/MrP1xel/epistola-android).
+- Installation à côté de Geary, avec reprise des comptes, mots de passe, réglages et emails au premier lancement.
+- Paquet `.deb` compilé et publié à chaque version.
 
 ### Corrigé
 - Un email refusé par le serveur, par exemple avec une pièce jointe `.apk` vers Gmail, ne bloque plus les suivants dans la boîte d'envoi. Un message explique le refus.
+
+### Aussi inclus
+- Tout ce qui suit, développé dans [geary-customized](https://github.com/MrP1xel/geary-customized) avant le changement de nom.
+
+---
+
+# Avant Epistola : geary-customized
 
 ## 22 décembre 2026 (soir) : signatures
 

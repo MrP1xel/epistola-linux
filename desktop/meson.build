@@ -8,8 +8,8 @@ desktop_conf.set('appid', geary_id)
 
 desktop_file = i18n.merge_file(
   input: configure_file(
-    input: 'org.gnome.Geary.desktop.in.in',
-    output: 'org.gnome.Geary.desktop.in',
+    input: 'io.github.mrp1xel.Epistola.desktop.in.in',
+    output: 'io.github.mrp1xel.Epistola.desktop.in',
     configuration: desktop_conf
   ),
   output: '@0@.desktop'.format(geary_id),
@@ -22,11 +22,11 @@ desktop_output += desktop_file
 
 autostart_file = i18n.merge_file(
   input: configure_file(
-    input: 'geary-autostart.desktop.in.in',
-    output: 'geary-autostart.desktop.in',
+    input: 'epistola-autostart.desktop.in.in',
+    output: 'epistola-autostart.desktop.in',
     configuration: desktop_conf
   ),
-  output: 'geary-autostart.desktop',
+  output: 'epistola-autostart.desktop',
   type: 'desktop',
   po_dir: po_dir,
   install: true,
@@ -51,7 +51,7 @@ endforeach
 # Appdata file
 #
 
-appdata_file = 'org.gnome.Geary.appdata.xml'
+appdata_file = 'io.github.mrp1xel.Epistola.appdata.xml'
 
 appdata_merged = i18n.merge_file(
   input: configure_file(
@@ -88,15 +88,15 @@ if get_option('contractor').enabled()
   # Description field. See merge req !50.
   msgfmt = find_program('msgfmt')
 
-  custom_target('geary-attach-contract',
-    input: 'geary-attach.contract.desktop.in',
-    output: 'geary-attach.contract',
+  custom_target('epistola-attach-contract',
+    input: 'epistola-attach.contract.desktop.in',
+    output: 'epistola-attach.contract',
     command: [msgfmt, '--desktop', '--keyword=Description', '--template', '@INPUT@', '-d', po_dir, '-o', '@OUTPUT@'],
     install: true,
     install_dir: join_paths(data_dir, 'contractor')
   )
 
-  install_data('geary-attach',
+  install_data('epistola-attach',
     install_dir: bin_dir,
   )
 endif
@@ -111,9 +111,9 @@ endif
 # by Meson but it works, so request for official support has been
 # added, see: https://github.com/mesonbuild/meson/issues/2770
 geary_compiled_schema = gnome.compile_schemas(
-  depend_files: files('org.gnome.Geary.gschema.xml'),
+  depend_files: files('io.github.mrp1xel.Epistola.gschema.xml'),
 )
-install_data('org.gnome.Geary.gschema.xml',
+install_data('io.github.mrp1xel.Epistola.gschema.xml',
   install_dir: join_paths(data_dir, 'glib-2.0', 'schemas'),
 )
 
@@ -126,7 +126,7 @@ service_conf.set('bindir', bin_dir)
 service_conf.set('appid', geary_id)
 
 configure_file(
-  input: 'org.gnome.Geary.service.in',
+  input: 'io.github.mrp1xel.Epistola.service.in',
   output: '@0@.service'.format(geary_id),
   configuration: service_conf,
   install: true,

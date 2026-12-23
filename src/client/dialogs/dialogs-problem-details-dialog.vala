@@ -222,7 +222,7 @@ public class Dialogs.ProblemDetailsDialog : Gtk.Dialog {
         );
         chooser.set_current_name(
             new GLib.DateTime.now_local().format(
-                "Geary Problem Report - %F %T.txt"
+                "Epistola Problem Report - %F %T.txt"
             )
         );
 

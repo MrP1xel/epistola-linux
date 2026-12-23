@@ -41,13 +41,13 @@ msgstr "Éditeur de comptes"
 #: C/accounts.page:15
 msgid ""
 "Your email accounts can be added, updated, and removed using the "
-"<em>accounts editor</em>. To open it, click Geary’s application menu button "
+"<em>accounts editor</em>. To open it, click Epistola’s application menu button "
 "in the main window above the folder list, then click <gui>Accounts</gui> in "
 "the pop-up menu."
 msgstr ""
 "Vos comptes de courriel peuvent être ajoutés, mis à jour et retirés depuis "
 "l’<em>éditeur de comptes</em>. Pour l’ouvrir, cliquez sur le bouton menu "
-"d’application de Geary dans la fenêtre principale au dessus de la liste de "
+"d’application d’Epistola dans la fenêtre principale au dessus de la liste de "
 "dossiers, puis cliquez sur <gui>Comptes</gui> dans le menu déroulant."
 
 #. (itstool) path: section/p
@@ -74,15 +74,15 @@ msgstr "Ajout d’un compte"
 #. (itstool) path: section/p
 #: C/accounts.page:31
 msgid ""
-"Geary will automatically use any email accounts you have added via the "
+"Epistola will automatically use any email accounts you have added via the "
 "<app>Online Accounts</app> panel of <app>GNOME Settings</app>. If you do not "
 "have any accounts added to <app>Online Accounts</app>, you will be prompted "
-"to add an account the first time you run Geary."
+"to add an account the first time you run Epistola."
 msgstr ""
-"Geary utilisera automatiquement n’importe quel compte de courriel que vous "
+"Epistola utilisera automatiquement n’importe quel compte de courriel que vous "
 "avez ajouté via le panneau <app>Comptes en ligne</app> des <app>Paramètres</"
 "app>. Si vous n’avez pas de comptes ajoutés à <app>Comptes en ligne</app>, "
-"vous serez invités à en ajouter un lors du premier démarrage de Geary."
+"vous serez invités à en ajouter un lors du premier démarrage d’Epistola."
 
 #. (itstool) path: section/p
 #: C/accounts.page:37
@@ -92,14 +92,14 @@ msgid ""
 "providers supported by <app>Online Accounts</app>, <app>GNOME Settings</app> "
 "will be opened and you will be asked for your account information there. For "
 "other email providers, you will be asked for your account information by "
-"Geary. Once entered, click <gui>Create</gui> and the account information "
+"Epistola. Once entered, click <gui>Create</gui> and the account information "
 "will be checked and then added."
 msgstr ""
 "Pour ajouter des comptes supplémentaires, ouvrez l’éditeur de comptes puis "
 "choisissez le fournisseur de courriels qui convient dans la liste en bas de "
 "la fenêtre. Pour les fournisseur pris en charge par <app>Comptes en ligne</"
 "app>, les <app>Paramètres</app> s’ouvriront et vous aurez à donner là les "
-"informations du compte. Pour les autres fournisseurs de courriels, Geary "
+"informations du compte. Pour les autres fournisseurs de courriels, Epistola "
 "vous demandera les informations de votre compte. Une fois saisies, cliquez "
 "sur <gui>Créer</gui> et les informations du compte seront vérifiées puis "
 "ajoutées."
@@ -113,12 +113,12 @@ msgstr "Mettre à jour les comptes existants"
 #: C/accounts.page:50
 msgid ""
 "To update existing accounts, open the accounts editor and choose the account "
-"you wish to update. Geary will display settings for the account. From there, "
+"you wish to update. Epistola will display settings for the account. From there, "
 "you can add and remove additional sender email addresses, edit your email "
 "signature, and various other settings."
 msgstr ""
 "Pour mettre à jour les comptes existants, ouvrez l’éditeur de comptes et "
-"choisissez le compte que vous souhaitez mettre à jour. Geary affiche les "
+"choisissez le compte que vous souhaitez mettre à jour. Epistola affiche les "
 "paramètres de ce compte. Dès lors, vous pouvez ajouter et retirer les "
 "adresses de messagerie des fournisseurs de courriel supplémentaires, "
 "modifier votre signature de courriel, et divers autres paramètres."
@@ -127,11 +127,11 @@ msgstr ""
 #: C/accounts.page:56
 msgid ""
 "The <gui>Download mail</gui> setting allows you to configure how much mail "
-"Geary will download and store locally. Geary can only use locally available "
+"Epistola will download and store locally. Epistola can only use locally available "
 "mail when displaying and searching for conversations."
 msgstr ""
 "Le paramètre <gui>Télécharger les messages</gui> permet de configurer le "
-"nombre de courriels que Geary téléchargera et stockera localement. Geary "
+"nombre de courriels qu’Epistola téléchargera et stockera localement. Epistola "
 "peut seulement utiliser les courriels disponibles localement lors de "
 "l’affichage et la recherche de conversations."
 
@@ -141,7 +141,7 @@ msgid ""
 "To edit the server settings for the account, scroll to the bottom of the "
 "window and click <gui>Server Settings</gui>. The server settings will be "
 "displayed and you can click to edit them. Once done, click <gui>Apply</gui> "
-"and Geary will check the settings, then update the account. Note that "
+"and Epistola will check the settings, then update the account. Note that "
 "accounts added via the <app>Online Accounts</app> panel of <app>GNOME "
 "Settings</app> cannot have their server name, security, login, or password "
 "settings changed."
@@ -149,7 +149,7 @@ msgstr ""
 "Pour modifier les paramètres de serveur du compte, faites défiler vers le "
 "bas de la fenêtre et cliquez sur <gui>Paramètres du serveur</gui>. Vous "
 "pouvez cliquer sur les paramètres affichés pour les modifier. Cela fait, "
-"cliquez sur <gui>Appliquer</gui> et Geary vérifiera les paramètres puis "
+"cliquez sur <gui>Appliquer</gui> et Epistola vérifiera les paramètres puis "
 "mettra à jour le compte. Veuillez noter que, pour les comptes ajoutés à "
 "l’aide du panneau <app>Comptes en ligne</app> des <app>Paramètres</app>, on "
 "ne peut pas changer les paramètres nom de serveur, sécurité, identifiant, "
@@ -172,13 +172,13 @@ msgstr ""
 #. (itstool) path: section/p
 #: C/accounts.page:75
 msgid ""
-"The <gui>Save sent email on server</gui> checkbox controls whether Geary "
+"The <gui>Save sent email on server</gui> checkbox controls whether Epistola "
 "will save copies of email that have been sent to the <gui>Sent</gui> folder. "
 "If de-selected, you will no be able to see any email messages you have sent, "
 "unless your server automatically saves them for you."
 msgstr ""
 "La case à cocher <gui>Enregistrer les messages envoyés sur le serveur</gui> "
-"contrôle si Geary enregistre une copie des courriels qui ont été transmis au "
+"contrôle si Epistola enregistre une copie des courriels qui ont été transmis au "
 "dossier <gui>Messages envoyés</gui>. Si elle n’est pas cochée, vous n’aurez "
 "plus la possibilité de voir les messages de courriel que vous avez envoyés, "
 "sauf si votre serveur les enregistre automatiquement pour vous."
@@ -203,16 +203,16 @@ msgstr ""
 #. (itstool) path: section/p
 #: C/accounts.page:90
 msgid ""
-"To remove an account added via Geary, open the accounts editor and choose "
-"the account you wish to remove. Geary will display settings for the account. "
+"To remove an account added via Epistola, open the accounts editor and choose "
+"the account you wish to remove. Epistola will display settings for the account. "
 "Scroll to the bottom of the window and click <gui>Remove Account</gui>. You "
 "will be prompted to confirm removing the account. Once confirmed, if you "
 "change your mind you can still undo removing the account by clicking "
 "<gui>Undo</gui> in the popup notification, or by typing <keyseq><key>Ctrl</"
 "key><key>U</key></keyseq>."
 msgstr ""
-"Pour supprimer un compte ajouté via Geary, ouvrez l’éditeur de comptes et "
-"choisissez le compte que vous souhaitez supprimer. Geary affiche les "
+"Pour supprimer un compte ajouté via Epistola, ouvrez l’éditeur de comptes et "
+"choisissez le compte que vous souhaitez supprimer. Epistola affiche les "
 "paramètres du compte. Faites défiler la fenêtre vers le bas et cliquez sur "
 "<gui>Supprimer le compte</gui>. Il vous sera demandé de confirmer la "
 "suppression du compte. Après confirmation, si vous avez changé d’avis vous "
@@ -228,13 +228,13 @@ msgstr "Archiver, mettre à la corbeille et supprimer des messages"
 #. (itstool) path: page/p
 #: C/archive.page:10
 msgid ""
-"Geary lets you archive messages if your server supports it. Clicking the "
+"Epistola lets you archive messages if your server supports it. Clicking the "
 "<gui style=\"button\">Archive</gui> toolbar button moves the conversation "
 "from the current folder to the <gui>Archive</gui> folder for most email "
 "services, or to <gui>All Mail</gui> for GMail. Archiving helps keep your "
 "email organised by moving old and replied-to email out of the way."
 msgstr ""
-"Geary vous permet d’archiver des messages si votre serveur l’autorise. "
+"Epistola vous permet d’archiver des messages si votre serveur l’autorise. "
 "Cliquer sur le bouton <gui style=\"button\">Archiver</gui> de la barre "
 "d’outils déplace la conversation depuis le dossier actuel vers le dossier "
 "<gui>Archives</gui> pour la plupart des services de courriel, ou vers "
@@ -307,12 +307,12 @@ msgstr "Trouvé une anomalie ?"
 #. (itstool) path: page/p
 #: C/bugs.page:12
 msgid ""
-"If you suspect you've found a bug in Geary, please <link href=\"https://wiki."
+"If you suspect you've found a bug in Epistola, please <link href=\"https://wiki."
 "gnome.org/Apps/Geary/Contact\">get in touch</link> about it so it can be "
 "fixed."
 msgstr ""
-"Si vous soupçonnez avoir trouvé une anomalie dans Geary, <link href="
-"\"https://wiki.gnome.org/Apps/Geary/Contact\">contactez-nous</link> à son "
+"Si vous soupçonnez avoir trouvé une anomalie dans Epistola, <link href="
+"\"https://github.com/MrP1xel/epistola-linux/issues\">contactez-nous</link> à son "
 "propos afin que cela puisse être réparé."
 
 #. (itstool) path: page/p
@@ -326,9 +326,9 @@ msgstr ""
 
 #. (itstool) path: item/p
 #: C/bugs.page:20
-msgid "Geary version and installation method (Package? Flathub? Source code?)"
+msgid "Epistola version and installation method (Package? Flathub? Source code?)"
 msgstr ""
-"Version de Geary et méthode d’installation (Paquet ? Flathub ? Code source ?)"
+"Version d’Epistola et méthode d’installation (Paquet ? Flathub ? Code source ?)"
 
 #. (itstool) path: item/p
 #: C/bugs.page:22
@@ -371,24 +371,24 @@ msgstr "Merci pour votre aide !"
 
 #. (itstool) path: page/title
 #: C/contributing.page:10
-msgid "Contribute to Geary"
-msgstr "Contribuer à Geary"
+msgid "Contribute to Epistola"
+msgstr "Contribuer à Epistola"
 
 #. (itstool) path: page/p
 #: C/contributing.page:12
 msgid ""
-"Want to help improve Geary? There are a number of ways you can contribute:"
+"Want to help improve Epistola? There are a number of ways you can contribute:"
 msgstr ""
-"Vous souhaitez aider à améliorer Geary ? Vous pouvez contribuer de "
+"Vous souhaitez aider à améliorer Epistola ? Vous pouvez contribuer de "
 "nombreuses manières :"
 
 #. (itstool) path: item/p
 #: C/contributing.page:16
 msgid ""
-"<link href=\"https://wiki.gnome.org/Apps/Geary/ReportingABug\">Bug "
+"<link href=\"https://github.com/MrP1xel/epistola-linux/issues\">Bug "
 "reporting</link>—report new bugs or request new features"
 msgstr ""
-"<link href=\"https://wiki.gnome.org/Apps/Geary/ReportingABug\">Rapport "
+"<link href=\"https://github.com/MrP1xel/epistola-linux/issues\">Rapport "
 "d’anomalies</link> — rapportez de nouvelles anomalies ou demandez de "
 "nouvelles fonctionnalités"
 
@@ -396,49 +396,49 @@ msgstr ""
 #: C/contributing.page:19
 msgid ""
 "<link href=\"https://wiki.gnome.org/Apps/Geary/Design\">User Experience "
-"Design</link>—research and develop Geary’s user experience"
+"Design</link>—research and develop Epistola’s user experience"
 msgstr ""
 "<link href=\"https://wiki.gnome.org/Apps/Geary/Design\">Conception de "
 "l’expérience utilisateur</link> — recherchez et développez l’expérience "
-"utilisateur de Geary"
+"utilisateur d’Epistola"
 
 #. (itstool) path: item/p
 #: C/contributing.page:20
 msgid ""
-"<link href=\"https://wiki.gnome.org/Apps/Geary/Development\">Development</"
+"<link href=\"https://github.com/MrP1xel/epistola-linux\">Development</"
 "link>—fix bugs and add new features"
 msgstr ""
-"<link href=\"https://wiki.gnome.org/Apps/Geary/Development\">Développement</"
+"<link href=\"https://github.com/MrP1xel/epistola-linux\">Développement</"
 "link> — résolvez des anomalies et ajoutez de nouvelles fonctionnalités"
 
 #. (itstool) path: item/p
 #: C/contributing.page:21
 msgid ""
-"<link href=\"https://wiki.gnome.org/Apps/Geary/Translating\">Translating</"
-"link>—translate Geary’s user interface and user manual into new languages"
+"<link href=\"https://github.com/MrP1xel/epistola-linux\">Translating</"
+"link>—translate Epistola’s user interface and user manual into new languages"
 msgstr ""
-"<link href=\"https://wiki.gnome.org/Apps/Geary/Translating\">Traduction</"
-"link> — traduisez l’interface utilisateur de Geary et le manuel utilisateur "
+"<link href=\"https://github.com/MrP1xel/epistola-linux\">Traduction</"
+"link> — traduisez l’interface utilisateur d’Epistola et le manuel utilisateur "
 "dans de nouvelles langues"
 
 #. (itstool) path: item/p
 #: C/contributing.page:22
 msgid ""
-"<link href=\"https://wiki.gnome.org/Apps/Geary/Contact\">Join the "
+"<link href=\"https://github.com/MrP1xel/epistola-linux/issues\">Join the "
 "discussion</link>—on the mailing list or IRC channel"
 msgstr ""
-"<link href=\"https://wiki.gnome.org/Apps/Geary/Contact\">Rejoignez la "
+"<link href=\"https://github.com/MrP1xel/epistola-linux/issues\">Rejoignez la "
 "discussion</link> — sur la liste de diffusion ou sur le canal IRC"
 
 #. (itstool) path: page/p
 #: C/contributing.page:25
-msgid "Thanks for your help making Geary better!"
-msgstr "Merci pour votre aide à rendre Geary meilleur !"
+msgid "Thanks for your help making Epistola better!"
+msgstr "Merci pour votre aide à rendre Epistola meilleur !"
 
 #. (itstool) path: page/title
 #: C/index.page:6
-msgid "<_:media-1/> <span>Geary</span>"
-msgstr "<_:media-1/> <span>Geary</span>"
+msgid "<_:media-1/> <span>Epistola</span>"
+msgstr "<_:media-1/> <span>Epistola</span>"
 
 #. (itstool) path: section/title
 #: C/index.page:12
@@ -447,8 +447,8 @@ msgstr "Introduction"
 
 #. (itstool) path: section/title
 #: C/index.page:16
-msgid "Using Geary"
-msgstr "Utilisation de Geary"
+msgid "Using Epistola"
+msgstr "Utilisation d’Epistola"
 
 #. (itstool) path: section/title
 #: C/index.page:20
@@ -468,12 +468,12 @@ msgstr "Ajouter une étiquette à une conversation"
 #. (itstool) path: section/p
 #: C/label.page:13
 msgid ""
-"Geary lets you apply one or more <em>labels</em> to each conversation. Geary "
+"Epistola lets you apply one or more <em>labels</em> to each conversation. Epistola "
 "labels correspond to labels in Gmail, or ordinary folders in other mail "
 "services."
 msgstr ""
-"Geary vous permet de marquer les conversations avec une ou plusieurs "
-"<em>étiquettes</em>. Les étiquettes dans Geary correspondent aux catégories "
+"Epistola vous permet de marquer les conversations avec une ou plusieurs "
+"<em>étiquettes</em>. Les étiquettes dans Epistola correspondent aux catégories "
 "de Gmail, ou aux dossiers des autres services de messagerie."
 
 #. (itstool) path: section/p
@@ -543,29 +543,29 @@ msgstr "Limitations"
 #. (itstool) path: page/p
 #: C/limits.page:11
 msgid ""
-"Geary is still in early development. Geary supports IMAP and has been tested "
+"Epistola is still in early development. Epistola supports IMAP and has been tested "
 "with Gmail, Yahoo, and the free Dovecot mail server. Experimental support "
-"for Outlook.com is provided. Geary may not yet work well with some IMAP "
-"servers. At this time Geary is still missing numerous features including "
+"for Outlook.com is provided. Epistola may not yet work well with some IMAP "
+"servers. At this time Epistola is still missing numerous features including "
 "offline mode."
 msgstr ""
-"Geary est encore à un stade précoce de développement. Geary accepte le "
+"Epistola est encore à un stade précoce de développement. Epistola accepte le "
 "protocole IMAP et a été testé avec Gmail, Yahoo et le service de messagerie "
-"Dovecot. La prise en compte de Outlook.com est expérimental. Geary ne "
+"Dovecot. La prise en compte de Outlook.com est expérimental. Epistola ne "
 "fonctionne peut être pas encore correctement avec certains serveur IMAP. En "
-"l’état, il manque encore de nombreuses fonctionnalités à Geary, dont le mode "
+"l’état, il manque encore de nombreuses fonctionnalités à Epistola, dont le mode "
 "hors-ligne."
 
 #. (itstool) path: page/p
 #: C/limits.page:17
 msgid ""
-"To learn more about the features we're working on and the future of Geary, "
-"please visit Geary's <link href=\"https://wiki.gnome.org/Apps/Geary\">wiki "
+"To learn more about the features we're working on and the future of Epistola, "
+"please visit Epistola's <link href=\"https://github.com/MrP1xel/epistola-linux\">wiki "
 "page</link>."
 msgstr ""
 "Pour en savoir plus sur les fonctionnalités sur lesquelles nous travaillons, "
-"et le futur de Geary, vous pouvez visiter le <link href=\"https://wiki.gnome."
-"org/Apps/Geary\">wiki </link> de Geary."
+"et le futur d’Epistola, vous pouvez visiter le <link href=\"https://wiki.gnome."
+"org/Apps/Geary\">wiki </link> d’Epistola."
 
 #. (itstool) path: page/title
 #. (itstool) path: section/title
@@ -576,11 +576,11 @@ msgstr "Aperçu"
 #. (itstool) path: page/p
 #: C/overview.page:11
 msgid ""
-"Geary is an email application built around conversations, for the GNOME 3 "
+"Epistola is an email application built around conversations, for the GNOME 3 "
 "desktop. It allows you to read, find and send email with a straightforward, "
 "modern interface."
 msgstr ""
-"Geary est une application de courriel construite autour de conversations, "
+"Epistola est une application de courriel construite autour de conversations, "
 "pour le bureau GNOME 3. Elle vous permet de lire, trouver et envoyer des "
 "courriels avec une interface moderne et facile à utiliser."
 
@@ -596,10 +596,10 @@ msgstr ""
 #. (itstool) path: page/p
 #: C/overview.page:18
 msgid ""
-"The main Geary window is divided into several areas: The folder list, the "
+"The main Epistola window is divided into several areas: The folder list, the "
 "conversation list, and the conversation viewer."
 msgstr ""
-"La fenêtre principale de Geary est divisée en plusieurs zones : la liste de "
+"La fenêtre principale d’Epistola est divisée en plusieurs zones : la liste de "
 "dossiers, la liste des conversations et le visionneur de conversation."
 
 #. (itstool) path: section/title
@@ -611,11 +611,11 @@ msgstr "Liste des dossiers"
 #: C/overview.page:24
 msgid ""
 "The <em>folder list</em> displays all <em>folders</em> and <em>labels</em> "
-"for your email accounts. Geary uses the term <em>label</em> for any folder "
+"for your email accounts. Epistola uses the term <em>label</em> for any folder "
 "that you have created to organize your email messages."
 msgstr ""
 "La <em>liste des dossiers</em> affiche tous les <em>dossiers</em> et "
-"<em>étiquettes</em> pour votre compte de courriel. Geary utilise le terme "
+"<em>étiquettes</em> pour votre compte de courriel. Epistola utilise le terme "
 "<em>étiquette</em> pour n’importe quel dossier que vous avez créé afin "
 "d’organiser vos messages."
 
@@ -646,38 +646,38 @@ msgstr ""
 #: C/overview.page:40
 msgid ""
 "Each sender’s name appears bold if there are unread messages from that "
-"sender. If a conversation has more than one message, Geary displays a count "
+"sender. If a conversation has more than one message, Epistola displays a count "
 "of messages in the conversation."
 msgstr ""
 "Chaque nom d’expéditeur figure en gras s’il y a des messages non lus qui "
-"proviennent de lui. Si une conversation contient plusieurs messages, Geary "
+"proviennent de lui. Si une conversation contient plusieurs messages, Epistola "
 "affiche leur nombre."
 
 #. (itstool) path: section/p
 #: C/overview.page:44
 msgid ""
-"Geary does not automatically download all messages in all of your mail "
-"folders. When you first visit your Inbox or any other folder, Geary "
+"Epistola does not automatically download all messages in all of your mail "
+"folders. When you first visit your Inbox or any other folder, Epistola "
 "downloads the most recent messages in that folder. To see more messages, "
-"simply scroll down the conversation list and Geary will fetch more messages "
+"simply scroll down the conversation list and Epistola will fetch more messages "
 "automatically."
 msgstr ""
-"Geary ne télécharge pas automatiquement tous les messages dans tous les "
+"Epistola ne télécharge pas automatiquement tous les messages dans tous les "
 "dossiers de messagerie. Quand vous ouvrez la boîte de réception ou tout "
-"autre dossier pour la première fois, Geary télécharge les messages les plus "
+"autre dossier pour la première fois, Epistola télécharge les messages les plus "
 "récents dans ce dossier. Pour voir plus de messages, faites défiler la liste "
-"des conversations et Geary téléchargera automatiquement plus de messages."
+"des conversations et Epistola téléchargera automatiquement plus de messages."
 
 #. (itstool) path: section/p
 #: C/overview.page:50
 msgid ""
-"Some commands in Geary can act on a group of conversations. To select "
+"Some commands in Epistola can act on a group of conversations. To select "
 "multiple conversations, hold down the <key>Ctrl</key> key and click each "
 "conversation in turn in the conversation list. Alternatively, click the "
 "first conversation in a range, then hold down <key>Shift</key> and click the "
 "last conversation."
 msgstr ""
-"Certaines commandes de Geary peuvent être appliquées à un groupe de "
+"Certaines commandes d’Epistola peuvent être appliquées à un groupe de "
 "conversations. Pour sélectionner plusieurs conversations, gardez la touche "
 "<key>Ctrl</key> enfoncée et cliquez sur chaque conversation à sélectionner. "
 "Vous pouvez aussi cliquer sur la première conversation d’une série, garder "
@@ -700,11 +700,11 @@ msgstr ""
 #. (itstool) path: section/p
 #: C/overview.page:63
 msgid ""
-"When you view a conversation, Geary collapses messages that you’ve already "
+"When you view a conversation, Epistola collapses messages that you’ve already "
 "read. Click collapsed messages to expand them. Click an expanded message’s "
 "header to collapse it."
 msgstr ""
-"Quand vous visionnez une conversation, Geary replie les messages que vous "
+"Quand vous visionnez une conversation, Epistola replie les messages que vous "
 "avez déjà lus. Cliquez sur les messages repliés pour les déplier. Cliquez "
 "sur l’en-tête d’un message déplié pour le replier."
 
@@ -740,12 +740,12 @@ msgstr ""
 msgid ""
 "Click the star button present on each message to mark or un-mark a message "
 "as being starred. Staring a message will mark the whole conversation as "
-"starred, and Geary will display the first starred message in a conversation "
+"starred, and Epistola will display the first starred message in a conversation "
 "when returning to it."
 msgstr ""
 "Cliquez sur le bouton étoile présent sur chaque message pour marquer ou dé-"
 "marquer un message avec une étoile. Marquer un message d’une étoile marquera "
-"l’ensemble de la conversation avec une étoile, et Geary affichera le premier "
+"l’ensemble de la conversation avec une étoile, et Epistola affichera le premier "
 "message marqué d’une étoile dans une conversation quand il y revient."
 
 #. (itstool) path: section/p
@@ -780,12 +780,12 @@ msgstr "Préférences"
 #. (itstool) path: page/p
 #: C/preferences.page:12
 msgid ""
-"Geary allows you to customise how it works via its <gui style=\"group"
+"Epistola allows you to customise how it works via its <gui style=\"group"
 "\">Preferences</gui> window. To open the window, select <gui style=\"menuitem"
 "\">Preferences</gui> from the application menu on the main window's toolbar. "
 "You can change the following options:"
 msgstr ""
-"Geary vous permet de personnaliser son fonctionnement avec sa fenêtre <gui "
+"Epistola vous permet de personnaliser son fonctionnement avec sa fenêtre <gui "
 "style=\"group\">Préférences</gui>. Pour ouvrir la fenêtre, sélectionnez <gui "
 "style=\"menuitem\">Préférences</gui> depuis le menu de l’application dans la "
 "barre d’outils de la fenêtre principale. Vous pouvez changer les options "
@@ -799,13 +799,13 @@ msgstr "<gui>Sélectionner automatiquement le message suivant</gui>"
 #. (itstool) path: item/p
 #: C/preferences.page:20
 msgid ""
-"When this option is enabled, Geary automatically selects the latest message "
+"When this option is enabled, Epistola automatically selects the latest message "
 "in a folder when you enter the folder. In addition, after archiving a "
-"message, Geary automatically selects an adjacent message."
+"message, Epistola automatically selects an adjacent message."
 msgstr ""
-"Si cette option est activée, Geary sélectionne automatiquement le dernier "
+"Si cette option est activée, Epistola sélectionne automatiquement le dernier "
 "message quand vous sélectionnez un dossier. De plus, après avoir archivé un "
-"message, Geary sélectionne automatiquement un message adjacent."
+"message, Epistola sélectionne automatiquement un message adjacent."
 
 #. (itstool) path: item/title
 #: C/preferences.page:26
@@ -865,11 +865,11 @@ msgstr "<gui>Vérifier s’il y a de nouveaux messages après la fermeture</gui>
 #. (itstool) path: item/p
 #: C/preferences.page:45
 msgid ""
-"Geary will watch your accounts for new mail even when the main window is not "
+"Epistola will watch your accounts for new mail even when the main window is not "
 "open. To do this, it will silently start when you log in to your computer, "
 "and it will continue to run after you close all windows."
 msgstr ""
-"Geary surveillera vos comptes pour de nouveaux courriels même lorsque la "
+"Epistola surveillera vos comptes pour de nouveaux courriels même lorsque la "
 "fenêtre principale n’est pas ouverte. "
 
 #. (itstool) path: page/title
@@ -880,12 +880,12 @@ msgstr "Recherche"
 #. (itstool) path: page/p
 #: C/search.page:12
 msgid ""
-"Geary supports a per-account full text search. To start a search, select a "
+"Epistola supports a per-account full text search. To start a search, select a "
 "folder associated with the account you'd like to search against. Then click "
 "the search box in the toolbar (or press <keyseq><key>Ctrl</key><key>S</key></"
 "keyseq>) and start typing. Results will appear after a brief delay."
 msgstr ""
-"Geary propose une recherche de texte par comptes. Pour débuter, sélectionnez "
+"Epistola propose une recherche de texte par comptes. Pour débuter, sélectionnez "
 "un dossier associé au compte où vous voulez faire la recherche. Puis cliquez "
 "dans la barre de recherche de la barre d’outils (ou appuyez sur "
 "<keyseq><key>Ctrl</key><key>S</key></keyseq>) et commencez la saisie. Les "
@@ -903,12 +903,12 @@ msgstr ""
 #. (itstool) path: page/p
 #: C/search.page:19
 msgid ""
-"Keywords that match your search are highlighted in the message view. Geary "
+"Keywords that match your search are highlighted in the message view. Epistola "
 "will match different forms of the same word, for example searching for \"walk"
 "\" will also match \"walking\" and \"walked.\""
 msgstr ""
 "Les mots clefs correspondants à votre recherche sont mis en évidence dans le "
-"panneau message. Geary détecte les formes analogues au mot recherché. Par "
+"panneau message. Epistola détecte les formes analogues au mot recherché. Par "
 "exemple la recherche pour « marche » renverra aussi « marcher » et "
 "« marcheur »."
 
@@ -919,9 +919,9 @@ msgstr "Filtres de recherche"
 
 #. (itstool) path: section/p
 #: C/search.page:24
-msgid "Geary supports the following operators to limit the scope of searches:"
+msgid "Epistola supports the following operators to limit the scope of searches:"
 msgstr ""
-"Geary permet d’utiliser les filtres suivants pour limiter les recherches :"
+"Epistola permet d’utiliser les filtres suivants pour limiter les recherches :"
 
 # pièce-jointe ?
 #. (itstool) path: td/p
@@ -1055,12 +1055,12 @@ msgstr "Raccourcis clavier"
 #. (itstool) path: section/p
 #: C/shortcuts.page:14
 msgid ""
-"Geary has keyboard shortcuts for most common operations. Use the built-in "
+"Epistola has keyboard shortcuts for most common operations. Use the built-in "
 "help to discover the full list. To open the shortcuts help, select <gui "
 "style=\"menuitem\">Keyboard Shortcuts</gui> from the application menu on the "
 "main window's toolbar, or using the keyboard shortcuts listed below."
 msgstr ""
-"Geary a des raccourcis clavier pour la plupart des actions courantes. "
+"Epistola a des raccourcis clavier pour la plupart des actions courantes. "
 "Utilisez l’aide intégrée pour en découvrir la liste entière. Pour ouvrir "
 "l’aide des raccourcis, sélectionnez <gui style=\"menuitem\">Raccourcis "
 "clavier</gui> depuis le menu de l’application dans la barre d’outils de la "
@@ -1070,10 +1070,10 @@ msgstr ""
 #: C/shortcuts.page:20
 msgid ""
 "The following keyboard shortcuts can be used to access on-line help from "
-"Geary:"
+"Epistola:"
 msgstr ""
 "Les raccourcis clavier suivants peuvent être utilisés pour accéder à l’aide "
-"en ligne de Geary :"
+"en ligne d’Epistola :"
 
 #. (itstool) path: td/p
 #: C/shortcuts.page:24
@@ -1162,11 +1162,11 @@ msgstr "Marquage des messages comme lus ou non lus"
 #. (itstool) path: section/p
 #: C/star.page:19
 msgid ""
-"Geary marks messages as read automatically as you read them. To manually "
+"Epistola marks messages as read automatically as you read them. To manually "
 "toggle a conversation as read or unread, click the circle icon in the "
 "conversation list."
 msgstr ""
-"Geary marque automatiquement les messages comme lus quand vous les lisez. "
+"Epistola marque automatiquement les messages comme lus quand vous les lisez. "
 "Pour marquer manuellement une conversation comme lue ou non lue, cliquez sur "
 "l’icône en forme de cercle dans la liste des conversations."
 
@@ -1228,13 +1228,13 @@ msgstr "Annulation de l’envoi"
 #. (itstool) path: note/p
 #: C/write.page:24
 msgid ""
-"When sending an email, Geary will wait 5 seconds before delivering the "
+"When sending an email, Epistola will wait 5 seconds before delivering the "
 "message. During this time, you will be able to click <gui style=\"button"
 "\">Undo</gui> on the pop-up notification that appears or type "
 "<keyseq><key>Ctrl</key><key>Z</key></keyseq> to re-open the email, and make "
 "more changes to it."
 msgstr ""
-"Lorsque vous envoyez un courriel, Geary attendra 5 secondes avant d’envoyer "
+"Lorsque vous envoyez un courriel, Epistola attendra 5 secondes avant d’envoyer "
 "le message. Pendant ce temps, vous pourrez cliquer <gui style=\"button"
 "\">Annuler</gui> dans la fenêtre de notification qui surgit ou "
 "taper <keyseq><key>Ctrl</key><key>Z</key></keyseq> pour ré-ouvrir le "
@@ -1244,7 +1244,7 @@ msgstr ""
 #: C/write.page:32
 msgid ""
 "When entering an email address in the <gui style=\"input\">To</gui> and <gui "
-"style=\"input\">Cc</gui> fields, Geary will provide suggestions from your "
+"style=\"input\">Cc</gui> fields, Epistola will provide suggestions from your "
 "desktop address book and from previously sent and received email messages. "
 "To choose one of these suggestions, simply click on it. In addition, <gui "
 "style=\"input\">Bcc</gui> and <gui style=\"input\">Reply-to</gui> fields can "
@@ -1252,7 +1252,7 @@ msgid ""
 "the formatting toolbar menu."
 msgstr ""
 "Lorsque vous saisissez une adresse de courriel dans les champs <gui style="
-"\"input\">À</gui> et <gui style=\"input\">Cc</gui>, Geary fournit des "
+"\"input\">À</gui> et <gui style=\"input\">Cc</gui>, Epistola fournit des "
 "suggestions tirés de votre carnet d’adresse de bureau et de vos messages "
 "de courriel précédemment reçus et envoyés. Pour choisir une des suggestions, "
 "cliquez simplement dessus. De plus, les champs <gui style=\"input\">Cci</"
@@ -1311,11 +1311,11 @@ msgstr "Formatage du texte, images et pièces jointes"
 #. (itstool) path: section/p
 #: C/write.page:63
 msgid ""
-"Geary's email composer lets you use text styles such as <em>bold</em> and "
+"Epistola's email composer lets you use text styles such as <em>bold</em> and "
 "<em>italic</em>, indent text to quote it and links to web pages. Simply "
 "select the text and click the appropriate button on the formatting toolbar."
 msgstr ""
-"L’éditeur de courriel de Geary vous permet d’utiliser des styles de textes "
+"L’éditeur de courriel d’Epistola vous permet d’utiliser des styles de textes "
 "comme le <em>gras</em> et l’<em>italique</em>, l’indentation du texte pour "
 "le citer, et des liens vers des pages web. Sélectionnez simplement le texte "
 "et cliquez sur le bouton approprié dans la barre d’outils de formatage."
@@ -1396,12 +1396,12 @@ msgstr "Vérification de l’orthographe"
 #. (itstool) path: section/p
 #: C/write.page:100
 msgid ""
-"Geary supports spell-checking your composed email in one or more languages, "
+"Epistola supports spell-checking your composed email in one or more languages, "
 "as you type. To enable spell-checking, first ensure your computer has spell-"
 "check dictionaries installed for the desired languages. Consult your "
 "computer's help to determine how to install dictionaries if not present."
 msgstr ""
-"Geary prend en charge la vérification de l’orthographe des courriels en "
+"Epistola prend en charge la vérification de l’orthographe des courriels en "
 "cours de rédaction dans une ou plusieurs langues durant la frappe. Pour "
 "activer cette vérification, assurez-vous tout d’abord que l’ordinateur "
 "possède des dictionnaires de vérification orthographique installés pour la "
@@ -1437,10 +1437,10 @@ msgstr ""
 #. (itstool) path: section/p
 #: C/write.page:119
 msgid ""
-"For mail servers that support drafts, Geary will automatically save the "
+"For mail servers that support drafts, Epistola will automatically save the "
 "message as you type on the server after a short delay."
 msgstr ""
-"Pour les serveurs de courriel qui prennent en compte les brouillons, Geary "
+"Pour les serveurs de courriel qui prennent en compte les brouillons, Epistola "
 "enregistrera automatiquement sur le serveur le message que vous êtes en "
 "train de taper après à un court délai."
 
@@ -1457,8 +1457,8 @@ msgstr ""
 
 #. (itstool) path: section/p
 #: C/write.page:127
-msgid "Geary will delete the draft when you send the message."
-msgstr "Geary supprimera le brouillon lorsque vous enverrez le message."
+msgid "Epistola will delete the draft when you send the message."
+msgstr "Epistola supprimera le brouillon lorsque vous enverrez le message."
 
 #. (itstool) path: note/p
 #: C/write.page:130
@@ -1485,18 +1485,18 @@ msgstr "Messages de texte simple"
 #. (itstool) path: section/p
 #: C/write.page:143
 msgid ""
-"Geary can also send plain text messages. In the drop-down menu, check or "
+"Epistola can also send plain text messages. In the drop-down menu, check or "
 "uncheck <gui style=\"menu\">Rich Text</gui> to toggle between plain text and "
 "rich text mode. Plain text mode is useful when sending email to mailing "
 "lists that prohibit rich text (HTML) messages, or when sending email to "
-"people that do no use modern clients like Geary."
+"people that do no use modern clients like Epistola."
 msgstr ""
-"Geary peut aussi envoyer des messages en texte simple. Dans le menu "
+"Epistola peut aussi envoyer des messages en texte simple. Dans le menu "
 "déroulant, sélectionnez ou désélectionnez <gui style=\"menu\">Texte riche</"
 "gui> pour basculer entre le mode texte simple et texte riche. Le mode texte "
 "simple est utile lorsqu’une liste de diffusion refuse l’envoi de courriels "
 "en texte riche (HTML) ou lors de l’envoi de courriel à des personnes qui "
-"n’utilisent pas un client moderne comme Geary."
+"n’utilisent pas un client moderne comme Epistola."
 
 #. (itstool) path: section/p
 #: C/write.page:150

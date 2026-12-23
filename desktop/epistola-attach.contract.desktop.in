@@ -2,6 +2,6 @@
 Name=Send by email
 # Translators: Do NOT translate or transliterate this text (this is an icon file name)!
 Icon=mail-send
-Description=Send files using Geary
+Description=Send files using Epistola
 MimeType=!inode;
-Exec=geary-attach %F
+Exec=epistola-attach %F

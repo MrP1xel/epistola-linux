@@ -53,14 +53,14 @@ public class CertificateWarningDialog {
             // could be a new or existing account
             dont_trust_label.label =
                 "<b>"
-                + _("Selecting “Don’t Trust This Server” will cause Geary not to access this server.")
+                + _("Selecting “Don’t Trust This Server” will cause Epistola not to access this server.")
                 + "</b> "
-                + _("Geary will not add or update this email account.");
+                + _("Epistola will not add or update this email account.");
         } else {
             // a registered account
             dont_trust_label.label =
                 "<b>"
-                + _("Selecting “Don’t Trust This Server” will cause Geary to stop accessing this account.")
+                + _("Selecting “Don’t Trust This Server” will cause Epistola to stop accessing this account.")
                 + "</b> ";
         }
         dont_trust_label.use_markup = true;

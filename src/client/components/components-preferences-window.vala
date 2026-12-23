@@ -172,7 +172,7 @@ public class Components.PreferencesWindow : Hdy.PreferencesWindow {
         startup_notifications_row.use_underline = true;
         /// Translators: Preferences tooltip
         startup_notifications_row.tooltip_text = _(
-            "Geary will keep running after all windows are closed"
+            "Epistola will keep running after all windows are closed"
         );
         startup_notifications_row.activatable_widget = startup_notifications;
         startup_notifications_row.add(startup_notifications);
@@ -277,7 +277,7 @@ public class Components.PreferencesWindow : Hdy.PreferencesWindow {
         /// Translators: Preferences group title
         group.title = _("Colour theme");
         /// Translators: Preferences group description
-        group.description = _("Colours of Geary's interface, applied straight away.");
+        group.description = _("Colours of Epistola's interface, applied straight away.");
         group.add(flow);
         return group;
     }

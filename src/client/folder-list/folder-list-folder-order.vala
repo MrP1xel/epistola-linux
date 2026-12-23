@@ -16,7 +16,7 @@ namespace FolderList.FolderOrder {
     private void ensure_loaded() {
         if (positions == null) {
             positions = new Gee.HashMap<string,int>();
-            settings = new GLib.Settings("org.gnome.Geary");
+            settings = Application.Client.new_settings();
             int i = 0;
             foreach (string key in settings.get_strv(KEY)) {
                 positions.set(key, i++);

@@ -170,6 +170,18 @@ internal class Application.Controller :
             this.application.get_app_plugins_dir()
         );
 
+        // Import the accounts and email of Geary, the first time
+        Util.Migrate.geary_accounts(
+            GLib.File.new_for_path(
+                GLib.Environment.get_user_config_dir()
+            ).get_child("geary"),
+            GLib.File.new_for_path(
+                GLib.Environment.get_user_data_dir()
+            ).get_child("geary"),
+            config_dir,
+            data_dir
+        );
+
         // Create standard config directory
         try {
             config_dir.make_directory_with_parents();
@@ -1542,7 +1554,7 @@ internal class Application.Controller :
             text = _("The server refused it: %s").printf(reason);
         }
         // Translators: Follows the explanation of why an email was refused
-        text += " " + _("It is still in the Outbox: delete it, or it will be tried again the next time Geary starts.");
+        text += " " + _("It is still in the Outbox: delete it, or it will be tried again the next time Epistola starts.");
 
         var info_bar = new Components.InfoBar(title, text);
         info_bar.message_type = WARNING;

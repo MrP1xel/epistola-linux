@@ -27,8 +27,8 @@ msgstr ""
 
 #: ../desktop/geary.appdata.xml.in.h:1 ../desktop/geary.desktop.in.h:1
 #: ../desktop/geary-autostart.desktop.in.h:1
-msgid "Geary"
-msgstr "Geary"
+msgid "Epistola"
+msgstr "Epistola"
 
 #: ../desktop/geary.appdata.xml.in.h:2 ../desktop/geary.desktop.in.h:4
 #: ../desktop/geary-autostart.desktop.in.h:4
@@ -37,11 +37,11 @@ msgstr "Siųsti ir gauti paštą"
 
 #: ../desktop/geary.appdata.xml.in.h:3
 msgid ""
-"Geary is an email application built around conversations, for the GNOME 3 "
+"Epistola is an email application built around conversations, for the GNOME 3 "
 "desktop. It allows you to read, find and send email with a straightforward, "
 "modern interface."
 msgstr ""
-"Geary yra el. pašto programa GNOME 3 darbalaukiui, sukurta pokalbių "
+"Epistola yra el. pašto programa GNOME 3 darbalaukiui, sukurta pokalbių "
 "pagrindu. Ji leidžia skaityti, surasti bei išsiųsti el. laiškus naudojant "
 "paprastą bei šiuolaikišką sąsają."
 
@@ -54,8 +54,8 @@ msgstr ""
 "spaudinėjimo ant jų."
 
 #: ../desktop/geary.appdata.xml.in.h:5
-msgid "Geary's features include:"
-msgstr "Kai kurios Geary savybės:"
+msgid "Epistola's features include:"
+msgstr "Kai kurios Epistola savybės:"
 
 #: ../desktop/geary.appdata.xml.in.h:6
 msgid "Quick email account setup"
@@ -90,8 +90,8 @@ msgstr "El. paštas"
 
 #: ../desktop/geary.desktop.in.h:3
 #| msgid "Geary Mail"
-msgid "Geary Email"
-msgstr "Geary el. paštas"
+msgid "Epistola Email"
+msgstr "Epistola el. paštas"
 
 #. Translators: These are desktop search terms. Do not translate semicolons, end line with a semicolon.
 #: ../desktop/geary.desktop.in.h:6
@@ -108,8 +108,8 @@ msgid "Mail Client"
 msgstr "Pašto klientas"
 
 #: ../desktop/geary-autostart.desktop.in.h:3
-msgid "Geary Mail"
-msgstr "Geary Mail"
+msgid "Epistola Mail"
+msgstr "Epistola Mail"
 
 #: ../desktop/geary-autostart.desktop.in.h:5
 msgid "Email;E-mail;Mail;"
@@ -120,8 +120,8 @@ msgid "Send by email"
 msgstr "Siųsti el. paštu"
 
 #: ../desktop/geary-attach.contract.in.h:2
-msgid "Send files using Geary"
-msgstr "Siųsti failus naudojant Geary"
+msgid "Send files using Epistola"
+msgstr "Siųsti failus naudojant Epistola"
 
 #: ../src/client/accounts/account-dialog-add-edit-pane.vala:51
 #: ../src/client/components/stock.vala:31
@@ -156,8 +156,8 @@ msgid "First Last"
 msgstr "Pirmas paskutinis"
 
 #: ../src/client/accounts/add-edit-page.vala:235
-msgid "Welcome to Geary."
-msgstr "Sveiki įsijungę Geary."
+msgid "Welcome to Epistola."
+msgstr "Sveiki įsijungę Epistola."
 
 #: ../src/client/accounts/add-edit-page.vala:235
 msgid "Enter your account information to get started."
@@ -222,8 +222,8 @@ msgid "        &#8226; Invalid account nickname.\n"
 msgstr "        &#8226; Neteisingas naudotojo vardas.\n"
 
 #: ../src/client/accounts/add-edit-page.vala:784
-msgid "        &#8226; Email address already added to Geary.\n"
-msgstr "        &#8226; Pašto adresas pridėtas į Geary.\n"
+msgid "        &#8226; Email address already added to Epistola.\n"
+msgstr "        &#8226; Pašto adresas pridėtas į Epistola.\n"
 
 #: ../src/client/accounts/add-edit-page.vala:788
 msgid "        &#8226; IMAP connection error.\n"
@@ -254,12 +254,12 @@ msgid "Copyright 2016 Software Freedom Conservancy Inc."
 msgstr "Autorių teisės 2016 Software Freedom Conservancy Inc."
 
 #: ../src/client/application/geary-application.vala:21
-msgid "Visit the Geary web site"
-msgstr "Aplankykite Geary internetinį puslapį"
+msgid "Visit the Epistola web site"
+msgstr "Aplankykite Epistola internetinį puslapį"
 
 #: ../src/client/application/geary-args.vala:10
-msgid "Start Geary with hidden main window"
-msgstr "Įjungiant Geary paslėpti pagrindinį langą"
+msgid "Start Epistola with hidden main window"
+msgstr "Įjungiant Epistola paslėpti pagrindinį langą"
 
 #: ../src/client/application/geary-args.vala:11
 msgid "Output debugging information"
@@ -543,10 +543,10 @@ msgstr "Siuntimo klaida"
 
 #: ../src/client/application/geary-controller.vala:1053
 msgid ""
-"Geary encountered an error sending an email.  If the problem persists, "
+"Epistola encountered an error sending an email.  If the problem persists, "
 "please manually delete the email from your Outbox folder."
 msgstr ""
-"Geary įvyko klaida siunčiant laišką.  Jeigu klaida išlieka, prašome ištrinti "
+"Epistola įvyko klaida siunčiant laišką.  Jeigu klaida išlieka, prašome ištrinti "
 "laišką iš Siunčiamieji aplanko."
 
 #. Displayed in the space-limited status bar when a message fails to be uploaded
@@ -558,10 +558,10 @@ msgstr "Pašto siuntimo klaida"
 
 #: ../src/client/application/geary-controller.vala:1058
 msgid ""
-"Geary encountered an error saving a sent message to Sent Mail.  The message "
+"Epistola encountered an error saving a sent message to Sent Mail.  The message "
 "will stay in your Outbox folder until you delete it."
 msgstr ""
-"Geary įvyko klaida įrašant laišką į siunčiamų laiškų aplanką.  Jeigu klaida "
+"Epistola įvyko klaida įrašant laišką į siunčiamų laiškų aplanką.  Jeigu klaida "
 "išlieka, prašome ištrinti laišką iš Siunčiamieji aplanko."
 
 #: ../src/client/application/geary-controller.vala:1127
@@ -584,7 +584,7 @@ msgid ""
 "\n"
 "%s\n"
 "\n"
-"Geary can rebuild the database and re-synchronize with the server or exit.\n"
+"Epistola can rebuild the database and re-synchronize with the server or exit.\n"
 "\n"
 "Rebuilding the database will destroy all local email and its attachments. "
 "<b>The mail on the your server will not be affected.</b>"
@@ -594,7 +594,7 @@ msgstr ""
 "\n"
 "%s\n"
 "\n"
-"Geary gali perkurti duomenų bazę ir susinchronizuoti ją su serveriu ar "
+"Epistola gali perkurti duomenų bazę ir susinchronizuoti ją su serveriu ar "
 "išeiti.\n"
 "\n"
 "Duomenų bazės perkūrimas pašalins visus lokalius laiškus bei prisegtukus. "
@@ -655,28 +655,28 @@ msgstr ""
 #: ../src/client/application/geary-controller.vala:1185
 msgid ""
 "The version number of the local mail database is formatted for a newer "
-"version of Geary. Unfortunately, the database cannot be \"rolled back\" to "
-"work with this version of Geary.\n"
+"version of Epistola. Unfortunately, the database cannot be \"rolled back\" to "
+"work with this version of Epistola.\n"
 "\n"
-"Please install the latest version of Geary and try again."
+"Please install the latest version of Epistola and try again."
 msgstr ""
 "Lokalios laiškų duomenų bazės versijos numers yra specialiai suformuotas "
-"naujesnei Geary versijai. Deja, duomenų bazė negali būti \"atstatyta\" su "
-"šia Geary versija.\n"
+"naujesnei Epistola versijai. Deja, duomenų bazė negali būti \"atstatyta\" su "
+"šia Epistola versija.\n"
 "\n"
-"Prašome įdiegti naujausią Geary versiją ir bandyti dar kartą."
+"Prašome įdiegti naujausią Epistola versiją ir bandyti dar kartą."
 
 #: ../src/client/application/geary-controller.vala:1196
 msgid ""
 "There was an error opening the local account. This is probably due to "
 "connectivity issues.\n"
 "\n"
-"Please check your network connection and restart Geary."
+"Please check your network connection and restart Epistola."
 msgstr ""
 "Įvyko klaida pasirenkant lokalų naudotoją. Turbūt tai atsitiko dėl "
 "prisijungimo klaidos.\n"
 "\n"
-"Prašome patikrinti tinklą ir iš naujo paleisti Geary."
+"Prašome patikrinti tinklą ir iš naujo paleisti Epistola."
 
 #: ../src/client/application/geary-controller.vala:1708
 #, c-format
@@ -737,8 +737,8 @@ msgid "Empty all email from your %s folder?"
 msgstr "Išvalyti visus laiškus iš %s katalogo?"
 
 #: ../src/client/application/geary-controller.vala:2432
-msgid "This removes the email from Geary and your email server."
-msgstr "Tai pašalina laiškus iš Geary ir jūsų el. pašto serverio."
+msgid "This removes the email from Epistola and your email server."
+msgstr "Tai pašalina laiškus iš Epistola ir jūsų el. pašto serverio."
 
 #: ../src/client/application/geary-controller.vala:2433
 msgid "This cannot be undone."
@@ -1197,26 +1197,26 @@ msgstr ""
 
 #: ../src/client/dialogs/certificate-warning-dialog.vala:52
 msgid ""
-"Selecting \"Don't Trust This Server\" will cause Geary not to access this "
+"Selecting \"Don't Trust This Server\" will cause Epistola not to access this "
 "server."
 msgstr ""
-"Pasirinkus \"Nepasitikėti šiuo serveriu\" Geary nebesijungs prie šio "
+"Pasirinkus \"Nepasitikėti šiuo serveriu\" Epistola nebesijungs prie šio "
 "serverio."
 
 #: ../src/client/dialogs/certificate-warning-dialog.vala:54
-msgid "Geary will not add or update this email account."
-msgstr "Geary nepridės ir neatnaujins šios el. pašto paskyros."
+msgid "Epistola will not add or update this email account."
+msgstr "Epistola nepridės ir neatnaujins šios el. pašto paskyros."
 
 #: ../src/client/dialogs/certificate-warning-dialog.vala:59
 msgid ""
-"Selecting \"Don't Trust This Server\" will cause Geary to stop accessing "
+"Selecting \"Don't Trust This Server\" will cause Epistola to stop accessing "
 "this account."
 msgstr ""
-"Pasirinkus \"Nepasitikėti šiuo serveriu\" Geary nebeaptarnaus šios paskyros."
+"Pasirinkus \"Nepasitikėti šiuo serveriu\" Epistola nebeaptarnaus šios paskyros."
 
 #: ../src/client/dialogs/certificate-warning-dialog.vala:61
-msgid "Geary will exit if you have no other open email accounts."
-msgstr "Geary išsijungs jei neturėsite jokių kitų atvertų el. pašto paskyrų."
+msgid "Epistola will exit if you have no other open email accounts."
+msgstr "Epistola išsijungs jei neturėsite jokių kitų atvertų el. pašto paskyrų."
 
 #: ../src/client/dialogs/certificate-warning-dialog.vala:66
 msgid ""
@@ -1258,8 +1258,8 @@ msgstr "Tikrinant serverio liudijimą įvyko klaida"
 #. strings, and Glade doesn't support the "larger" size attribute. See this bug report for
 #. details: https://bugzilla.gnome.org/show_bug.cgi?id=679006
 #: ../src/client/dialogs/password-dialog.vala:16
-msgid "Geary requires your email password to continue"
-msgstr "Norint tęsti, Geary reikalingas jūsų el. pašto slaptažodis"
+msgid "Epistola requires your email password to continue"
+msgstr "Norint tęsti, Epistola reikalingas jūsų el. pašto slaptažodis"
 
 #. Label displaying total number of email messages in a folder
 #: ../src/client/folder-list/folder-list-folder-entry.vala:32
@@ -1828,8 +1828,8 @@ msgid "Remove account"
 msgstr "Ištrinti naudotoją"
 
 #: ../ui/account_spinner.glade.h:1
-msgid "Please wait while Geary validates your account."
-msgstr "Prašome palaukti, kol Geary patikrins jūsų naudotoją."
+msgid "Please wait while Epistola validates your account."
+msgstr "Prašome palaukti, kol Epistola patikrins jūsų naudotoją."
 
 #: ../ui/certificate_warning_dialog.glade.h:1
 msgid "Untrusted Connection"
@@ -2313,8 +2313,8 @@ msgid "Always _watch for new mail"
 msgstr "Rodyti _pranešimus gavus naują laišką"
 
 #: ../ui/preferences.glade.h:11
-msgid "Geary will run in the background and notify of new mail"
-msgstr "Geary veiks fone ir praneš apie naujus laiškus"
+msgid "Epistola will run in the background and notify of new mail"
+msgstr "Epistola veiks fone ir praneš apie naujus laiškus"
 
 #: ../ui/preferences.glade.h:12
 msgid "Preferences"
@@ -2345,8 +2345,8 @@ msgid "Email address:"
 msgstr "Pašto adresas:"
 
 #: ../ui/upgrade_dialog.glade.h:1
-msgid "Geary update in progress…"
-msgstr "Vykdomas Geary atnaujinimas..."
+msgid "Epistola update in progress…"
+msgstr "Vykdomas Epistola atnaujinimas..."
 
 #~ msgid "Copyright 2011-2015 Yorba Foundation"
 #~ msgstr "Autorinės teisės priklauso 2011-2015 Yorba Foundation"

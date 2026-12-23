@@ -1,5 +1,5 @@
-project('geary', [ 'vala', 'c' ],
-  version: '44.1',
+project('epistola', [ 'vala', 'c' ],
+  version: '1.0.0',
   license: 'LGPL2.1+',
   meson_version: '>= 0.59',
 )
@@ -12,7 +12,7 @@ if profile == 'auto'
   if run_command('[', '-d', '.git', ']').returncode() == 0
     profile = 'development'
   else
-    error('No build profile specified, see BUILDING.md')
+    error('No build profile specified, see docs/geary/BUILDING.md')
   endif
 endif
 
@@ -23,7 +23,7 @@ elif profile == 'beta'
   appid_suffix = '.Beta'
   name_suffix = ' (Beta)'
 elif profile != 'release'
-  error('Unknown build profile specified, see BUILDING.md')
+  error('Unknown build profile specified, see docs/geary/BUILDING.md')
 endif
 
 # Configurable install dirs
@@ -144,7 +144,7 @@ if not libhandy.found()
     'libhandy',
     default_options: [
       'examples=false',
-      'package_subdir=geary',
+      'package_subdir=epistola',
       'tests=false',
     ]
   )
@@ -167,7 +167,7 @@ libmessagingmenu_dep = dependency('messaging-menu', version: '>= 12.10', require
 #
 
 # Build variables
-geary_id = 'org.gnome.Geary@0@'.format(appid_suffix)
+geary_id = 'io.github.mrp1xel.Epistola@0@'.format(appid_suffix)
 geary_version = meson.project_version()
 revno = get_option('revno')
 if revno == ''
@@ -179,16 +179,16 @@ i18n = import('i18n')
 
 # Static install dirs
 dbus_services_dir = data_dir / 'dbus-1' / 'services'
-client_lib_dir = lib_dir / 'geary'
+client_lib_dir = lib_dir / 'epistola'
 plugins_dir = client_lib_dir / 'plugins'
 web_extensions_dir = client_lib_dir / 'web-extensions'
 
 # Ensure SQLite was built correctly
 if not cc.has_header_symbol('sqlite3.h', 'SQLITE_DBCONFIG_ENABLE_FTS3_TOKENIZER', dependencies: sqlite)
-  error('SQLite3 was not built with FTS3 support. See BUILDING.md for details.')
+  error('SQLite3 was not built with FTS3 support. See docs/geary/BUILDING.md for details.')
 endif
 if not cc.has_header_symbol('sqlite3.h', 'Fts5ExtensionApi', dependencies: sqlite)
-  error('SQLite3 was not built with FTS5 support. See BUILDING.md for details.')
+  error('SQLite3 was not built with FTS5 support. See docs/geary/BUILDING.md for details.')
 endif
 
 #

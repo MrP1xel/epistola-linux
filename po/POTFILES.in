@@ -1,10 +1,10 @@
 # List of source files containing translatable strings.
 # Please keep this file sorted alphabetically.
-desktop/geary-attach.contract.desktop.in
-desktop/geary-autostart.desktop.in.in
-desktop/org.gnome.Geary.appdata.xml.in.in
-desktop/org.gnome.Geary.desktop.in.in
-desktop/org.gnome.Geary.gschema.xml
+desktop/epistola-attach.contract.desktop.in
+desktop/epistola-autostart.desktop.in.in
+desktop/io.github.mrp1xel.Epistola.appdata.xml.in.in
+desktop/io.github.mrp1xel.Epistola.desktop.in.in
+desktop/io.github.mrp1xel.Epistola.gschema.xml
 src/client/accounts/accounts-editor.vala
 src/client/accounts/accounts-editor-add-pane.vala
 src/client/accounts/accounts-editor-edit-pane.vala
@@ -148,7 +148,7 @@ src/engine/api/geary-abstract-local-folder.vala
 src/engine/api/geary-account-information.vala
 src/engine/api/geary-account.vala
 src/engine/api/geary-aggregated-folder-properties.vala
-src/engine/api/geary-attachment.vala
+src/engine/api/epistola-attachment.vala
 src/engine/api/geary-base-object.vala
 src/engine/api/geary-client-service.vala
 src/engine/api/geary-composed-email.vala

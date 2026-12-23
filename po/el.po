@@ -31,8 +31,8 @@ msgid "Send by email"
 msgstr "Αποστολή μέσω ηλεκτρονικού ταχυδρομείου"
 
 #: desktop/geary-attach.contract.desktop.in:6
-msgid "Send files using Geary"
-msgstr "Αποστολή αρχείων χρησιμοποιώντας το Geary"
+msgid "Send files using Epistola"
+msgstr "Αποστολή αρχείων χρησιμοποιώντας το Epistola"
 
 #. Translators: The application name
 #: desktop/geary-autostart.desktop.in.in:3
@@ -40,8 +40,8 @@ msgstr "Αποστολή αρχείων χρησιμοποιώντας το Gear
 #: desktop/org.gnome.Geary.desktop.in.in:3
 #: src/client/accounts/accounts-editor-servers-pane.vala:560
 #: src/client/application/application-main-window.vala:608
-msgid "Geary"
-msgstr "Geary"
+msgid "Epistola"
+msgstr "Epistola"
 
 #: desktop/geary-autostart.desktop.in.in:4
 #: desktop/org.gnome.Geary.desktop.in.in:4
@@ -68,11 +68,11 @@ msgstr "Ομάδα ανάπτυξης Geary"
 
 #: desktop/org.gnome.Geary.appdata.xml.in.in:17
 msgid ""
-"Geary is an email application built around conversations, for the GNOME 3 "
+"Epistola is an email application built around conversations, for the GNOME 3 "
 "desktop. It allows you to read, find and send email with a straightforward, "
 "modern interface."
 msgstr ""
-"Το Geary είναι μια εφαρμογή ηλεκτρονικού ταχυδρομείου που βασίζεται σε "
+"Το Epistola είναι μια εφαρμογή ηλεκτρονικού ταχυδρομείου που βασίζεται σε "
 "συνομιλίες για το GNOME 3. Σας επιτρέπει να διαβάζετε, να βρίσκετε και να "
 "στέλνετε μηνύματα ηλεκτρονικού ταχυδρομείου με μια απλή, σύγχρονη διεπαφή."
 
@@ -85,8 +85,8 @@ msgstr ""
 "χρειαστεί να βρείτε και να κάνετε κλικ από μήνυμα σε μήνυμα."
 
 #: desktop/org.gnome.Geary.appdata.xml.in.in:26
-msgid "Geary’s features include:"
-msgstr "Τα χαρακτηριστικά του Geary περιλαμβάνουν:"
+msgid "Epistola’s features include:"
+msgstr "Τα χαρακτηριστικά του Epistola περιλαμβάνουν:"
 
 #: desktop/org.gnome.Geary.appdata.xml.in.in:28
 msgid "Quick email account setup"
@@ -117,12 +117,12 @@ msgstr ""
 #: desktop/org.gnome.Geary.appdata.xml.in.in:47
 #, fuzzy
 #| msgid "_Display conversation preview"
-msgid "Geary displaying a conversation"
+msgid "Epistola displaying a conversation"
 msgstr "Να ε_μφανίζεται η προεπισκόπηση συνομιλίας"
 
 #. Translators: A screenshot description.
 #: desktop/org.gnome.Geary.appdata.xml.in.in:58
-msgid "Geary showing the rich text composer"
+msgid "Epistola showing the rich text composer"
 msgstr ""
 
 #. Translators: These are desktop search terms. Do not translate semicolons, end line with a semicolon.
@@ -841,8 +841,8 @@ msgid "Copyright 2016-2020 Geary Development Team."
 msgstr "Πνευματικά διακαιώματα 2016-2020 Ομάδα ανάπτυξης Geary"
 
 #: src/client/application/application-client.vala:37
-msgid "Visit the Geary web site"
-msgstr "Επισκεφθείτε την ιστοσελίδα του Geary"
+msgid "Visit the Epistola web site"
+msgstr "Επισκεφθείτε την ιστοσελίδα του Epistola"
 
 #. / Command line option
 #: src/client/application/application-client.vala:97
@@ -854,7 +854,7 @@ msgstr ""
 #, fuzzy
 #| msgid "Start Geary with hidden main window"
 msgid "Start with the main window hidden (deprecated)"
-msgstr "Εκκίνηση του Geary με κρυφό κύριο παράθυρο"
+msgstr "Εκκίνηση του Epistola με κρυφό κύριο παράθυρο"
 
 #. / Command line option
 #: src/client/application/application-client.vala:103
@@ -928,13 +928,13 @@ msgstr "Εμφάνιση έκδοσης του προγράμματος"
 
 #. / Application runtime information label
 #: src/client/application/application-client.vala:262
-msgid "Geary version"
-msgstr "Έκδοση Geary"
+msgid "Epistola version"
+msgstr "Έκδοση Epistola"
 
 #. / Application runtime information label
 #: src/client/application/application-client.vala:264
-msgid "Geary revision"
-msgstr "Αναθεώρηση Geary"
+msgid "Epistola revision"
+msgstr "Αναθεώρηση Epistola"
 
 #. / Application runtime information label
 #: src/client/application/application-client.vala:266
@@ -1139,7 +1139,7 @@ msgid ""
 "\n"
 "%s\n"
 "\n"
-"Geary can rebuild the database and re-synchronize with the server or exit.\n"
+"Epistola can rebuild the database and re-synchronize with the server or exit.\n"
 "\n"
 "Rebuilding the database will destroy all local email and its attachments. "
 "<b>The mail on the your server will not be affected.</b>"
@@ -1150,7 +1150,7 @@ msgstr ""
 "\n"
 "%s\n"
 "\n"
-"Το Geary μπορεί να αναδομήσει τη βάση δεδομένων και να επανασυγχρονιστεί με "
+"Το Epistola μπορεί να αναδομήσει τη βάση δεδομένων και να επανασυγχρονιστεί με "
 "τον διακομιστή ή να εξέλθει.\n"
 "\n"
 "Η αναδόμηση της βάσης δεδομένων θα καταστρέψει όλη την τοπική αλληλογραφία "
@@ -1283,9 +1283,9 @@ msgid "Empty all email from your %s folder?"
 msgstr "Άδειασμα όλης της ηλεκτρονικής αλληλογγραφίας από το φάκελο %s;"
 
 #: src/client/application/application-main-window.vala:1294
-msgid "This removes the email from Geary and your email server."
+msgid "This removes the email from Epistola and your email server."
 msgstr ""
-"Αυτό αφαιρεί το email από το  Geary και τον διακομιστή ηλεκτρονικής "
+"Αυτό αφαιρεί το email από το  Epistola και τον διακομιστή ηλεκτρονικής "
 "αλληλογγραφίας σας."
 
 #: src/client/application/application-main-window.vala:1295
@@ -1420,7 +1420,7 @@ msgstr "Εμφάνιση ειδοποιήσεων για _νέα μηνύματ�
 
 #. / Translators: Preferences tooltip
 #: src/client/components/components-preferences-window.vala:171
-msgid "Geary will keep running after all windows are closed"
+msgid "Epistola will keep running after all windows are closed"
 msgstr ""
 
 #. / Translators: Preferences page title
@@ -1443,7 +1443,7 @@ msgstr "Πρόβλημα λογαριασμού"
 #. problem. String substitution is the account name.
 #: src/client/components/components-problem-report-info-bar.vala:40
 #, c-format
-msgid "Geary has encountered a problem with %s."
+msgid "Epistola has encountered a problem with %s."
 msgstr ""
 
 #. Translators: Info bar sub-title for a generic
@@ -1451,7 +1451,7 @@ msgstr ""
 #. account name.
 #: src/client/components/components-problem-report-info-bar.vala:53
 #, c-format
-msgid "Geary encountered a problem checking mail for %s."
+msgid "Epistola encountered a problem checking mail for %s."
 msgstr ""
 
 #. Translators: Tooltip label for Retry button
@@ -1464,7 +1464,7 @@ msgstr "Δοκιμή επανασύνδεσης"
 #. account name
 #: src/client/components/components-problem-report-info-bar.vala:65
 #, c-format
-msgid "Geary encountered a problem sending email for %s."
+msgid "Epistola encountered a problem sending email for %s."
 msgstr ""
 
 #. Translators: Tooltip label for Retry button
@@ -1475,7 +1475,7 @@ msgstr ""
 #. Translators: Info bar title for a generic application
 #. problem.
 #: src/client/components/components-problem-report-info-bar.vala:76
-msgid "Geary has encountered a problem"
+msgid "Epistola has encountered a problem"
 msgstr ""
 
 #. Translators: Info bar sub-title for a generic
@@ -2059,16 +2059,16 @@ msgstr ""
 #| "Selecting \"Don't Trust This Server\" will cause Geary not to access this "
 #| "server."
 msgid ""
-"Selecting “Don’t Trust This Server” will cause Geary not to access this "
+"Selecting “Don’t Trust This Server” will cause Epistola not to access this "
 "server."
 msgstr ""
 "Η επιλογή \"Μη έμπιστος διακομιστής\" δεν θα επιτρέψει την πρόσβαση του "
-"Geary σε αυτόν τον διακομιστή."
+"Epistola σε αυτόν τον διακομιστή."
 
 #: src/client/dialogs/certificate-warning-dialog.vala:58
-msgid "Geary will not add or update this email account."
+msgid "Epistola will not add or update this email account."
 msgstr ""
-"Το Geary δεν θα προσθέσει ή θα ενημερώσει αυτόν τον λογαριασμό ηλεκτρονικής "
+"Το Epistola δεν θα προσθέσει ή θα ενημερώσει αυτόν τον λογαριασμό ηλεκτρονικής "
 "αλληλογγραφίας."
 
 #: src/client/dialogs/certificate-warning-dialog.vala:63
@@ -2077,10 +2077,10 @@ msgstr ""
 #| "Selecting \"Don't Trust This Server\" will cause Geary to stop accessing "
 #| "this account."
 msgid ""
-"Selecting “Don’t Trust This Server” will cause Geary to stop accessing this "
+"Selecting “Don’t Trust This Server” will cause Epistola to stop accessing this "
 "account."
 msgstr ""
-"Η επιλογή \"Μη έμπιστος διακομιστής\" θα διακόψει την πρόσβαση του Geary σε "
+"Η επιλογή \"Μη έμπιστος διακομιστής\" θα διακόψει την πρόσβαση του Epistola σε "
 "αυτόν τον λογαριασμό."
 
 #: src/client/dialogs/certificate-warning-dialog.vala:69
@@ -2146,9 +2146,9 @@ msgstr "Λεπτομέρειες"
 #. strings, and Glade doesn't support the "larger" size attribute. See this bug report for
 #. details: https://bugzilla.gnome.org/show_bug.cgi?id=679006
 #: src/client/dialogs/password-dialog.vala:16
-msgid "Geary requires your email password to continue"
+msgid "Epistola requires your email password to continue"
 msgstr ""
-"Το Geary απαιτεί τον κωδικό πρόσβασης του ηλεκτρονικού ταχυδρομείου σας για "
+"Το Epistola απαιτεί τον κωδικό πρόσβασης του ηλεκτρονικού ταχυδρομείου σας για "
 "να συνεχίσει"
 
 #. Translators: Label displaying total number of email
@@ -2921,8 +2921,8 @@ msgid "Remove Account"
 msgstr "Αφαίρεση λογαριασμού"
 
 #: ui/accounts_editor_edit_pane.ui:262 ui/accounts_editor_remove_pane.ui:27
-msgid "Remove this account from Geary"
-msgstr "Αφαίρεση λογαριασμού από το Geary"
+msgid "Remove this account from Epistola"
+msgstr "Αφαίρεση λογαριασμού από το Epistola"
 
 #: ui/accounts_editor_list_pane.ui:8
 msgid "Accounts"
@@ -2933,8 +2933,8 @@ msgid "To get started, select an email provider below."
 msgstr ""
 
 #: ui/accounts_editor_list_pane.ui:75
-msgid "Welcome to Geary"
-msgstr "Καλώς ήλθατε στο Geary"
+msgid "Welcome to Epistola"
+msgstr "Καλώς ήλθατε στο Epistola"
 
 #. This title is shown to users when confirming if they want to remove an account. The string substitution is replaced with the account's name.
 #: ui/accounts_editor_remove_pane.ui:73
@@ -2944,7 +2944,7 @@ msgstr "Επιβεβαίωση κατάργησης: %s"
 
 #: ui/accounts_editor_remove_pane.ui:91
 msgid ""
-"Removing an account will remove it from Geary and delete locally cached "
+"Removing an account will remove it from Epistola and delete locally cached "
 "email data from your computer, but not from your service provider."
 msgstr ""
 
@@ -3251,9 +3251,9 @@ msgstr "Αποθήκευση ό_λων"
 #: ui/components-inspector-error-view.ui:31
 msgid ""
 "If the problem is serious or persists, please save and send these details to "
-"one of the <a href=\"https://wiki.gnome.org/Apps/Geary/Contact\">contact "
-"channels</a> or attach to a <a href=\"https://wiki.gnome.org/Apps/Geary/"
-"ReportingABug\">new bug report</a>."
+"one of the <a href=\"https://github.com/MrP1xel/epistola-linux/issues\">contact "
+"channels</a> or attach to a <a href=\"https://github.com/MrP1xel/epistola-linux/"
+"issues\">new bug report</a>."
 msgstr ""
 
 #: ui/components-inspector-error-view.ui:47
@@ -3873,8 +3873,8 @@ msgid "_Keyboard Shortcuts"
 msgstr "_Συντομεύσεις πληκτρολογίου"
 
 #: ui/main-toolbar-menus.ui:47
-msgid "_About Geary"
-msgstr "_Περί του Geary"
+msgid "_About Epistola"
+msgstr "_Περί του Epistola"
 
 #: ui/password-dialog.glade:74
 msgid "SMTP Credentials"
@@ -3893,8 +3893,8 @@ msgid "_Authenticate"
 msgstr "_Πιστοποίηση"
 
 #: ui/upgrade_dialog.glade:60
-msgid "Geary update in progress…"
-msgstr "Η αναβάθμιση του Geary είναι σε εξέλιξη…"
+msgid "Epistola update in progress…"
+msgstr "Η αναβάθμιση του Epistola είναι σε εξέλιξη…"
 
 #~ msgid "Log periodic activity"
 #~ msgstr "Καταγραφή περιοδικής δραστηριότητας"

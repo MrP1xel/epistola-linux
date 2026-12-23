@@ -27,7 +27,7 @@ class Application.ClientTest : TestCase {
 
     public void paths_when_installed() throws GLib.Error {
         string[] args = new string[] {
-            _INSTALL_PREFIX + "/bin/geary",
+            _INSTALL_PREFIX + "/bin/epistola",
             // Specify this so the app doesn't actually attempt
             // to start up
             "-v"
@@ -38,7 +38,7 @@ class Application.ClientTest : TestCase {
 
         assert_equal(
             this.test_article.get_resource_directory().get_path(),
-            _INSTALL_PREFIX + "/share/geary"
+            _INSTALL_PREFIX + "/share/epistola"
         );
         assert_equal(
             this.test_article.get_desktop_directory().get_path(),

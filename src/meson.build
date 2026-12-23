@@ -105,7 +105,7 @@ bin_dependencies = [
   webkit2gtk,
 ]
 
-bin = executable('geary',
+bin = executable('epistola',
   bin_sources,
   dependencies: bin_dependencies,
   vala_args: geary_vala_args,

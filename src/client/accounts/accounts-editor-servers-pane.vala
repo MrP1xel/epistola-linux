@@ -548,7 +548,7 @@ private class Accounts.AccountProviderRow :
             source = _("GNOME Online Accounts");
             enabled = true;
         } else {
-            source = _("Geary");
+            source = _("Epistola");
         }
 
         this.value.set_text(source);

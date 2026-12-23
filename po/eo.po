@@ -36,7 +36,7 @@ msgid "mail-send"
 msgstr ""
 
 #: desktop/geary-attach.contract.desktop.in:6
-msgid "Send files using Geary"
+msgid "Send files using Epistola"
 msgstr ""
 
 #. Translators: The application name
@@ -44,8 +44,8 @@ msgstr ""
 #: desktop/org.gnome.Geary.appdata.xml.in:11
 #: desktop/org.gnome.Geary.desktop.in:3
 #| msgid "Geary Mail"
-msgid "Geary"
-msgstr "Geary"
+msgid "Epistola"
+msgstr "Epistola"
 
 #: desktop/geary-autostart.desktop.in:4 desktop/org.gnome.Geary.desktop.in:4
 #| msgid "Gmail"
@@ -77,7 +77,7 @@ msgstr ""
 
 #: desktop/org.gnome.Geary.appdata.xml.in:17
 msgid ""
-"Geary is an email application built around conversations, for the GNOME 3 "
+"Epistola is an email application built around conversations, for the GNOME 3 "
 "desktop. It allows you to read, find and send email with a straightforward, "
 "modern interface."
 msgstr ""
@@ -89,7 +89,7 @@ msgid ""
 msgstr ""
 
 #: desktop/org.gnome.Geary.appdata.xml.in:26
-msgid "Geary’s features include:"
+msgid "Epistola’s features include:"
 msgstr ""
 
 #: desktop/org.gnome.Geary.appdata.xml.in:28
@@ -118,12 +118,12 @@ msgstr ""
 
 #. Translators: A screenshot description.
 #: desktop/org.gnome.Geary.appdata.xml.in:47
-msgid "Geary displaying a conversation"
+msgid "Epistola displaying a conversation"
 msgstr ""
 
 #. Translators: A screenshot description.
 #: desktop/org.gnome.Geary.appdata.xml.in:52
-msgid "Geary showing the rich text composer"
+msgid "Epistola showing the rich text composer"
 msgstr ""
 
 #. Translators: These are desktop search terms. Do not translate semicolons, end line with a semicolon.
@@ -361,8 +361,8 @@ msgid "First Last"
 msgstr ""
 
 #: src/client/accounts/add-edit-page.vala:235
-msgid "Welcome to Geary."
-msgstr "Bonvenon en Geary."
+msgid "Welcome to Epistola."
+msgstr "Bonvenon en Epistola."
 
 #: src/client/accounts/add-edit-page.vala:235
 msgid "Enter your account information to get started."
@@ -427,7 +427,7 @@ msgid "        • Invalid account nickname.\n"
 msgstr ""
 
 #: src/client/accounts/add-edit-page.vala:797
-msgid "        • Email address already added to Geary.\n"
+msgid "        • Email address already added to Epistola.\n"
 msgstr ""
 
 #: src/client/accounts/add-edit-page.vala:801
@@ -463,7 +463,7 @@ msgid "Copyright 2016-2017 Geary Development Team."
 msgstr ""
 
 #: src/client/application/geary-application.vala:25
-msgid "Visit the Geary web site"
+msgid "Visit the Epistola web site"
 msgstr ""
 
 #: src/client/application/geary-application.vala:423
@@ -479,7 +479,7 @@ msgid "translator-credits"
 msgstr "Baptiste, elopio, R2D221, Kristjan SCHMIDT"
 
 #: src/client/application/geary-args.vala:10
-msgid "Start Geary with hidden main window"
+msgid "Start Epistola with hidden main window"
 msgstr ""
 
 #: src/client/application/geary-args.vala:11
@@ -591,7 +591,7 @@ msgstr ""
 
 #: src/client/application/geary-controller.vala:978
 msgid ""
-"Geary encountered an error sending an email.  If the problem persists, "
+"Epistola encountered an error sending an email.  If the problem persists, "
 "please manually delete the email from your Outbox folder."
 msgstr ""
 
@@ -604,7 +604,7 @@ msgstr ""
 
 #: src/client/application/geary-controller.vala:983
 msgid ""
-"Geary encountered an error saving a sent message to Sent Mail.  The message "
+"Epistola encountered an error saving a sent message to Sent Mail.  The message "
 "will stay in your Outbox folder until you delete it."
 msgstr ""
 
@@ -628,7 +628,7 @@ msgid ""
 "\n"
 "%s\n"
 "\n"
-"Geary can rebuild the database and re-synchronize with the server or exit.\n"
+"Epistola can rebuild the database and re-synchronize with the server or exit.\n"
 "\n"
 "Rebuilding the database will destroy all local email and its attachments. "
 "<b>The mail on the your server will not be affected.</b>"
@@ -679,10 +679,10 @@ msgstr ""
 #: src/client/application/geary-controller.vala:1114
 msgid ""
 "The version number of the local mail database is formatted for a newer "
-"version of Geary. Unfortunately, the database cannot be “rolled back” to "
-"work with this version of Geary.\n"
+"version of Epistola. Unfortunately, the database cannot be “rolled back” to "
+"work with this version of Epistola.\n"
 "\n"
-"Please install the latest version of Geary and try again."
+"Please install the latest version of Epistola and try again."
 msgstr ""
 
 #: src/client/application/geary-controller.vala:1125
@@ -690,7 +690,7 @@ msgid ""
 "There was an error opening the local account. This is probably due to "
 "connectivity issues.\n"
 "\n"
-"Please check your network connection and restart Geary."
+"Please check your network connection and restart Epistola."
 msgstr ""
 
 #: src/client/application/geary-controller.vala:1914
@@ -743,7 +743,7 @@ msgid "Empty all email from your %s folder?"
 msgstr ""
 
 #: src/client/application/geary-controller.vala:2389
-msgid "This removes the email from Geary and your email server."
+msgid "This removes the email from Epistola and your email server."
 msgstr ""
 
 #: src/client/application/geary-controller.vala:2390
@@ -916,7 +916,7 @@ msgstr ""
 #: src/client/components/main-window-info-bar.vala:89
 #, c-format
 msgid ""
-"Geary did not understand a message from %s or vice versa, please file a bug "
+"Epistola did not understand a message from %s or vice versa, please file a bug "
 "report"
 msgstr ""
 
@@ -992,7 +992,7 @@ msgid "Messages for %s must be downloaded again."
 msgstr ""
 
 #: src/client/components/main-window-info-bar.vala:152
-msgid "Geary has encountered a problem"
+msgid "Epistola has encountered a problem"
 msgstr ""
 
 #: src/client/components/main-window-info-bar.vala:153
@@ -1386,22 +1386,22 @@ msgstr ""
 
 #: src/client/dialogs/certificate-warning-dialog.vala:52
 msgid ""
-"Selecting “Don’t Trust This Server” will cause Geary not to access this "
+"Selecting “Don’t Trust This Server” will cause Epistola not to access this "
 "server."
 msgstr ""
 
 #: src/client/dialogs/certificate-warning-dialog.vala:54
-msgid "Geary will not add or update this email account."
+msgid "Epistola will not add or update this email account."
 msgstr ""
 
 #: src/client/dialogs/certificate-warning-dialog.vala:59
 msgid ""
-"Selecting “Don’t Trust This Server” will cause Geary to stop accessing this "
+"Selecting “Don’t Trust This Server” will cause Epistola to stop accessing this "
 "account."
 msgstr ""
 
 #: src/client/dialogs/certificate-warning-dialog.vala:61
-msgid "Geary will exit if you have no other open email accounts."
+msgid "Epistola will exit if you have no other open email accounts."
 msgstr ""
 
 #: src/client/dialogs/certificate-warning-dialog.vala:66
@@ -1444,7 +1444,7 @@ msgstr ""
 #: src/client/dialogs/password-dialog.vala:16
 #, fuzzy
 #| msgid "Please enter your email password"
-msgid "Geary requires your email password to continue"
+msgid "Epistola requires your email password to continue"
 msgstr "Bonvole enigu vian retpoŝtan pasvorton"
 
 #. Label displaying total number of email messages in a folder
@@ -2009,7 +2009,7 @@ msgid "Remove account"
 msgstr ""
 
 #: ui/account_spinner.glade:41
-msgid "Please wait while Geary validates your account."
+msgid "Please wait while Epistola validates your account."
 msgstr ""
 
 #: ui/certificate_warning_dialog.glade:7
@@ -2920,8 +2920,8 @@ msgstr ""
 #: ui/main-window-info-bar.ui:97
 msgid ""
 "If the problem is serious or persists, please copy and send these details to "
-"the <a href=\"https://wiki.gnome.org/Apps/Geary/Contact\">mailing list</a> "
-"or file a <a href=\"https://wiki.gnome.org/Apps/Geary/ReportingABug\">new "
+"the <a href=\"https://github.com/MrP1xel/epistola-linux/issues\">mailing list</a> "
+"or file a <a href=\"https://github.com/MrP1xel/epistola-linux/issues\">new "
 "bug report</a>."
 msgstr ""
 
@@ -2978,7 +2978,7 @@ msgid "Always _watch for new mail"
 msgstr ""
 
 #: ui/preferences-dialog.ui:168
-msgid "Geary will run in the background and notify of new mail"
+msgid "Epistola will run in the background and notify of new mail"
 msgstr ""
 
 #: ui/preferences-dialog.ui:195
@@ -3006,7 +3006,7 @@ msgid "Email address:"
 msgstr "Retpoŝtadreso:"
 
 #: ui/upgrade_dialog.glade:60
-msgid "Geary update in progress…"
+msgid "Epistola update in progress…"
 msgstr ""
 
 #~ msgid "Date:"

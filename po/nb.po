@@ -28,8 +28,8 @@ msgstr ""
 #: ../desktop/org.gnome.Geary.appdata.xml.in.h:1
 #: ../desktop/org.gnome.Geary.desktop.in.h:1
 #: ../desktop/geary-autostart.desktop.in.h:1
-msgid "Geary"
-msgstr "Geary"
+msgid "Epistola"
+msgstr "Epistola"
 
 #: ../desktop/org.gnome.Geary.appdata.xml.in.h:2
 #: ../desktop/org.gnome.Geary.desktop.in.h:4
@@ -39,11 +39,11 @@ msgstr "Send og motta e-post"
 
 #: ../desktop/org.gnome.Geary.appdata.xml.in.h:3
 msgid ""
-"Geary is an email application built around conversations, for the GNOME 3 "
+"Epistola is an email application built around conversations, for the GNOME 3 "
 "desktop. It allows you to read, find and send email with a straightforward, "
 "modern interface."
 msgstr ""
-"Geary er et samtaleorientert e-postprogram for skrivebordsmiljøet GNOME 3. "
+"Epistola er et samtaleorientert e-postprogram for skrivebordsmiljøet GNOME 3. "
 "Det lar deg lese, finne og sende e-post med et enkelt og moderne grensesnitt."
 
 #: ../desktop/org.gnome.Geary.appdata.xml.in.h:4
@@ -55,7 +55,7 @@ msgstr ""
 "melding til melding."
 
 #: ../desktop/org.gnome.Geary.appdata.xml.in.h:5
-msgid "Geary’s features include:"
+msgid "Epistola’s features include:"
 msgstr "Her er noen av Gearys funksjoner:"
 
 #: ../desktop/org.gnome.Geary.appdata.xml.in.h:6
@@ -87,8 +87,8 @@ msgid "Email"
 msgstr "E-post"
 
 #: ../desktop/org.gnome.Geary.desktop.in.h:3
-msgid "Geary Email"
-msgstr "Geary e-post"
+msgid "Epistola Email"
+msgstr "Epistola e-post"
 
 #. Translators: These are desktop search terms. Do not translate semicolons, end line with a semicolon.
 #: ../desktop/org.gnome.Geary.desktop.in.h:6
@@ -105,8 +105,8 @@ msgid "Mail Client"
 msgstr "E-postklient"
 
 #: ../desktop/geary-autostart.desktop.in.h:3
-msgid "Geary Mail"
-msgstr "Geary e-post"
+msgid "Epistola Mail"
+msgstr "Epistola e-post"
 
 #: ../desktop/geary-autostart.desktop.in.h:5
 msgid "Email;E-mail;Mail;"
@@ -117,8 +117,8 @@ msgid "Send by email"
 msgstr "Send via e-post"
 
 #: ../desktop/geary-attach.contract.in.h:2
-msgid "Send files using Geary"
-msgstr "Send filer med Geary"
+msgid "Send files using Epistola"
+msgstr "Send filer med Epistola"
 
 #: ../src/client/accounts/account-dialog-add-edit-pane.vala:51
 #: ../src/client/components/stock.vala:31
@@ -154,8 +154,8 @@ msgid "First Last"
 msgstr "Fornavn Etternavn"
 
 #: ../src/client/accounts/add-edit-page.vala:235
-msgid "Welcome to Geary."
-msgstr "Velkommen til Geary."
+msgid "Welcome to Epistola."
+msgstr "Velkommen til Epistola."
 
 #: ../src/client/accounts/add-edit-page.vala:235
 msgid "Enter your account information to get started."
@@ -220,8 +220,8 @@ msgid "        • Invalid account nickname.\n"
 msgstr "        • Ugyldig konto-kallenavn.\n"
 
 #: ../src/client/accounts/add-edit-page.vala:797
-msgid "        • Email address already added to Geary.\n"
-msgstr "        • Denne e-postadressen brukes av Geary allerede.\n"
+msgid "        • Email address already added to Epistola.\n"
+msgstr "        • Denne e-postadressen brukes av Epistola allerede.\n"
 
 #: ../src/client/accounts/add-edit-page.vala:801
 msgid "        • IMAP connection error.\n"
@@ -252,8 +252,8 @@ msgid "Copyright 2016 Software Freedom Conservancy Inc."
 msgstr "Opphavsrett 2016 Software Freedom Conservancy Inc."
 
 #: ../src/client/application/geary-application.vala:24
-msgid "Visit the Geary web site"
-msgstr "Besøk Geary-nettsiden"
+msgid "Visit the Epistola web site"
+msgstr "Besøk Epistola-nettsiden"
 
 #: ../src/client/application/geary-application.vala:464
 #, c-format
@@ -270,8 +270,8 @@ msgstr ""
 "net/~akrosikam>"
 
 #: ../src/client/application/geary-args.vala:10
-msgid "Start Geary with hidden main window"
-msgstr "Start Geary med skjult hovedvindu"
+msgid "Start Epistola with hidden main window"
+msgstr "Start Epistola med skjult hovedvindu"
 
 #: ../src/client/application/geary-args.vala:11
 msgid "Output debugging information"
@@ -528,10 +528,10 @@ msgstr "Feil under tilkobling til tjener"
 
 #: ../src/client/application/geary-controller.vala:1042
 msgid ""
-"Geary encountered an error while connecting to the server.  Please try again "
+"Epistola encountered an error while connecting to the server.  Please try again "
 "in a few moments."
 msgstr ""
-"Geary støtte på en feil under tilkobling til tjener. Vent litt, og prøv "
+"Epistola støtte på en feil under tilkobling til tjener. Vent litt, og prøv "
 "deretter på nytt."
 
 #. / Displayed in the space-limited status bar when a message fails to be sent due to error.
@@ -542,10 +542,10 @@ msgstr "Feil under sending av e-post"
 
 #: ../src/client/application/geary-controller.vala:1080
 msgid ""
-"Geary encountered an error sending an email.  If the problem persists, "
+"Epistola encountered an error sending an email.  If the problem persists, "
 "please manually delete the email from your Outbox folder."
 msgstr ""
-"Geary fikk et problem med å sende en e-postmelding. Slett meldingen manuelt "
+"Epistola fikk et problem med å sende en e-postmelding. Slett meldingen manuelt "
 "fra utboksen hvis problemet ikke forsvinner."
 
 #. Displayed in the space-limited status bar when a message fails to be uploaded
@@ -557,10 +557,10 @@ msgstr "Feil under lagring av sent e-postmelding"
 
 #: ../src/client/application/geary-controller.vala:1085
 msgid ""
-"Geary encountered an error saving a sent message to Sent Mail.  The message "
+"Epistola encountered an error saving a sent message to Sent Mail.  The message "
 "will stay in your Outbox folder until you delete it."
 msgstr ""
-"Geary klarte ikke å lagre en sendt melding i mappen for sendt e-post. "
+"Epistola klarte ikke å lagre en sendt melding i mappen for sendt e-post. "
 "Meldingen blir liggende i utboksen til du sletter den."
 
 #: ../src/client/application/geary-controller.vala:1154
@@ -583,7 +583,7 @@ msgid ""
 "\n"
 "%s\n"
 "\n"
-"Geary can rebuild the database and re-synchronize with the server or exit.\n"
+"Epistola can rebuild the database and re-synchronize with the server or exit.\n"
 "\n"
 "Rebuilding the database will destroy all local email and its attachments. "
 "<b>The mail on the your server will not be affected.</b>"
@@ -593,7 +593,7 @@ msgstr ""
 "\n"
 "%s\n"
 "\n"
-"Geary kan bygge opp databasen på nytt og synkronisere med tjeneren, eller "
+"Epistola kan bygge opp databasen på nytt og synkronisere med tjeneren, eller "
 "avslutte.\n"
 "\n"
 "Gjenoppbygging av database fører til at all lokalt lagret e-post inkludert "
@@ -655,27 +655,27 @@ msgstr ""
 #: ../src/client/application/geary-controller.vala:1212
 msgid ""
 "The version number of the local mail database is formatted for a newer "
-"version of Geary. Unfortunately, the database cannot be “rolled back” to "
-"work with this version of Geary.\n"
+"version of Epistola. Unfortunately, the database cannot be “rolled back” to "
+"work with this version of Epistola.\n"
 "\n"
-"Please install the latest version of Geary and try again."
+"Please install the latest version of Epistola and try again."
 msgstr ""
-"Lokal e-postdatabase kommer fra en nyere versjon av Geary. Databasen kan "
+"Lokal e-postdatabase kommer fra en nyere versjon av Epistola. Databasen kan "
 "dessverre ikke konverteres tilbake for å brukes med denne versjonen.\n"
 "\n"
-"Installer nyeste versjon av Geary, og prøv på nytt."
+"Installer nyeste versjon av Epistola, og prøv på nytt."
 
 #: ../src/client/application/geary-controller.vala:1223
 msgid ""
 "There was an error opening the local account. This is probably due to "
 "connectivity issues.\n"
 "\n"
-"Please check your network connection and restart Geary."
+"Please check your network connection and restart Epistola."
 msgstr ""
 "Det oppstod en feil under åpning av av lokal konto. Dette kan skyldes "
 "tilkoblingsproblemer.\n"
 "\n"
-"Kontroller nettverksforbindelsen, og start Geary på nytt."
+"Kontroller nettverksforbindelsen, og start Epistola på nytt."
 
 #: ../src/client/application/geary-controller.vala:1999
 msgid "Undo move (Ctrl+Z)"
@@ -726,8 +726,8 @@ msgid "Empty all email from your %s folder?"
 msgstr "Vil du tømme mappen %s for meldinger?"
 
 #: ../src/client/application/geary-controller.vala:2497
-msgid "This removes the email from Geary and your email server."
-msgstr "Denne handlingen fjerner e-post fra både Geary og e-posttjeneren."
+msgid "This removes the email from Epistola and your email server."
+msgstr "Denne handlingen fjerner e-post fra både Epistola og e-posttjeneren."
 
 #: ../src/client/application/geary-controller.vala:2498
 msgid "This cannot be undone."
@@ -1096,27 +1096,27 @@ msgstr ""
 
 #: ../src/client/dialogs/certificate-warning-dialog.vala:52
 msgid ""
-"Selecting “Don’t Trust This Server” will cause Geary not to access this "
+"Selecting “Don’t Trust This Server” will cause Epistola not to access this "
 "server."
 msgstr ""
-"Geary lar være å bruke tjeneren hvis du velger «Ikke godkjenn denne "
+"Epistola lar være å bruke tjeneren hvis du velger «Ikke godkjenn denne "
 "tjeneren»."
 
 #: ../src/client/dialogs/certificate-warning-dialog.vala:54
-msgid "Geary will not add or update this email account."
-msgstr "Geary lar være å legge til eller oppdatere denne e-postkontoen."
+msgid "Epistola will not add or update this email account."
+msgstr "Epistola lar være å legge til eller oppdatere denne e-postkontoen."
 
 #: ../src/client/dialogs/certificate-warning-dialog.vala:59
 msgid ""
-"Selecting “Don’t Trust This Server” will cause Geary to stop accessing this "
+"Selecting “Don’t Trust This Server” will cause Epistola to stop accessing this "
 "account."
 msgstr ""
-"Geary slutter å bruke denne kontoen hvis du velger «Ikke godkjenn denne "
+"Epistola slutter å bruke denne kontoen hvis du velger «Ikke godkjenn denne "
 "tjeneren»."
 
 #: ../src/client/dialogs/certificate-warning-dialog.vala:61
-msgid "Geary will exit if you have no other open email accounts."
-msgstr "Geary avsluttes hvis du ikke har andre e-postkontoer åpent."
+msgid "Epistola will exit if you have no other open email accounts."
+msgstr "Epistola avsluttes hvis du ikke har andre e-postkontoer åpent."
 
 #: ../src/client/dialogs/certificate-warning-dialog.vala:66
 msgid ""
@@ -1158,8 +1158,8 @@ msgstr "Det oppstod en feil under behandling av tjenersertifikatet"
 #. strings, and Glade doesn't support the "larger" size attribute. See this bug report for
 #. details: https://bugzilla.gnome.org/show_bug.cgi?id=679006
 #: ../src/client/dialogs/password-dialog.vala:16
-msgid "Geary requires your email password to continue"
-msgstr "Geary trenger e-post-passordet ditt for å kunne fortsette"
+msgid "Epistola requires your email password to continue"
+msgstr "Epistola trenger e-post-passordet ditt for å kunne fortsette"
 
 #. Label displaying total number of email messages in a folder
 #: ../src/client/folder-list/folder-list-folder-entry.vala:32
@@ -1720,8 +1720,8 @@ msgid "Remove account"
 msgstr "Fjern konto"
 
 #: ../ui/account_spinner.glade.h:1
-msgid "Please wait while Geary validates your account."
-msgstr "Geary kontrollerer kontoen. Vent litt."
+msgid "Please wait while Epistola validates your account."
+msgstr "Epistola kontrollerer kontoen. Vent litt."
 
 #: ../ui/certificate_warning_dialog.glade.h:1
 msgid "Untrusted Connection"
@@ -2604,8 +2604,8 @@ msgid "Always _watch for new mail"
 msgstr "Alltid s_jekk for ny e-post"
 
 #: ../ui/preferences-dialog.ui.h:9
-msgid "Geary will run in the background and notify of new mail"
-msgstr "Geary kjører i bakgrunnen og varsler deg når det kommer ny e-post"
+msgid "Epistola will run in the background and notify of new mail"
+msgstr "Epistola kjører i bakgrunnen og varsler deg når det kommer ny e-post"
 
 #: ../ui/preferences-dialog.ui.h:10
 msgid "Preferences"
@@ -2636,5 +2636,5 @@ msgid "Email address:"
 msgstr "E-postadresse:"
 
 #: ../ui/upgrade_dialog.glade.h:1
-msgid "Geary update in progress…"
-msgstr "Geary-oppdatering pågår …"
+msgid "Epistola update in progress…"
+msgstr "Epistola-oppdatering pågår …"

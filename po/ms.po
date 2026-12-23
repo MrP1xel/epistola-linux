@@ -25,8 +25,8 @@ msgid "        &#8226; Connection error.\n"
 msgstr "&#8226; Ralat sambungan.\n"
 
 #: ../../src/client/accounts/add-edit-page.vala:624
-msgid "        &#8226; Email address already added to Geary.\n"
-msgstr "&#8226; Alamat emel sudah ditambah ke Geary.\n"
+msgid "        &#8226; Email address already added to Epistola.\n"
+msgstr "&#8226; Alamat emel sudah ditambah ke Epistola.\n"
 
 #: ../../src/client/accounts/add-edit-page.vala:628
 msgid "        &#8226; IMAP connection error.\n"
@@ -579,15 +579,15 @@ msgid "GB"
 msgstr "GB"
 
 #: ../../src/client/geary-application.vala:25
-msgid "Geary Mail"
-msgstr "Mel Geary"
+msgid "Epistola Mail"
+msgstr "Mel Epistola"
 
 #: ../../src/client/geary-controller.vala:626
 msgid ""
-"Geary encountered an error sending an email.  If the problem persists, "
+"Epistola encountered an error sending an email.  If the problem persists, "
 "please manually delete the email from your Outbox folder."
 msgstr ""
-"Geary menghadapi ralat semasa menghantar emel. Jika masalah berlanjutan, "
+"Epistola menghadapi ralat semasa menghantar emel. Jika masalah berlanjutan, "
 "sila padam emel secara manual dari folder Kotak Keluar anda."
 
 #: ../../ui/password-dialog.glade:315
@@ -861,8 +861,8 @@ msgid "Please report comments, suggestions and bugs to:"
 msgstr "Sila laporkan ulasan, cadangan dan pepijat ke:"
 
 #: ../../ui/account_spinner.glade:41
-msgid "Please wait while Geary validates your account."
-msgstr "Sila tunggu semasa Geary mengesahkan akaun anda."
+msgid "Please wait while Epistola validates your account."
+msgstr "Sila tunggu semasa Epistola mengesahkan akaun anda."
 
 #: ../../ui/login.glade:421
 msgid "Por_t:"
@@ -1107,27 +1107,27 @@ msgstr ""
 #: ../../src/client/geary-controller.vala:747
 msgid ""
 "The version number of the local mail database is formatted for a newer "
-"version of Geary. Unfortunately, the database cannot be \"rolled back\" to "
-"work with this version of Geary.\n"
+"version of Epistola. Unfortunately, the database cannot be \"rolled back\" to "
+"work with this version of Epistola.\n"
 "\n"
-"Please install the latest version of Geary and try again."
+"Please install the latest version of Epistola and try again."
 msgstr ""
 "Nombor versi bagi pangkalan data mel setempat diformat untuk versi lebih "
-"baharu Geary. Malangnya, pangkalan data tidak dapat di\"kembalikan\" untuk "
-"dijalankan dengan versi Geary ini.\n"
+"baharu Epistola. Malangnya, pangkalan data tidak dapat di\"kembalikan\" untuk "
+"dijalankan dengan versi Epistola ini.\n"
 "\n"
-"Sila pasang versi terkini Geary dan cuba lagi."
+"Sila pasang versi terkini Epistola dan cuba lagi."
 
 #: ../../src/client/geary-controller.vala:758
 msgid ""
 "There was an error opening the local account. This is probably due to "
 "connectivity issues.\n"
 "\n"
-"Please check your network connection and restart Geary."
+"Please check your network connection and restart Epistola."
 msgstr ""
 "Terdapat ralat membuka akaun setempat. Ia berkemungkinan isu kesambungan.\n"
 "\n"
-"Sila semak sambungan rangkaian anda dan mula semula Geary."
+"Sila semak sambungan rangkaian anda dan mula semula Epistola."
 
 #: ../../src/client/geary-controller.vala:737
 #, c-format
@@ -1156,7 +1156,7 @@ msgid ""
 "\n"
 "%s\n"
 "\n"
-"Geary can rebuild the database and re-synchronize with the server or exit.\n"
+"Epistola can rebuild the database and re-synchronize with the server or exit.\n"
 "\n"
 "Rebuilding the database will destroy all local email and its attachments. "
 "<b>The mail on the your server will not be affected.</b>"
@@ -1167,7 +1167,7 @@ msgstr ""
 "\n"
 "%s\n"
 "\n"
-"Geary dapat membina semula pangkalan data dan segerak-semula dengan pelayan "
+"Epistola dapat membina semula pangkalan data dan segerak-semula dengan pelayan "
 "atau keluar.\n"
 "\n"
 "Membina semula pangkalan data akan memusnahkan semua emel setempat dan "
@@ -1254,8 +1254,8 @@ msgstr "Lawati laman sesawang Yorba"
 
 #: ../../src/client/accounts/add-edit-page.vala:190
 #, c-format
-msgid "Welcome to Geary."
-msgstr "Selamat datang ke Geary."
+msgid "Welcome to Epistola."
+msgstr "Selamat datang ke Epistola."
 
 #: ../../ui/login.glade:252
 msgid "Work, Home, etc."

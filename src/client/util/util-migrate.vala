@@ -216,7 +216,12 @@ namespace Util.Migrate {
             } catch (GLib.IOError.EXISTS err) {
                 // fine
             }
-            src.copy_attributes(dest, NONE, cancellable);
+            try {
+                src.copy_attributes(dest, NONE, cancellable);
+            } catch (GLib.Error err) {
+                // Not all attributes can be set, such as metadata
+                debug("Could not copy attributes: %s", err.message);
+            }
 
             GLib.FileEnumerator children = src.enumerate_children(
                 GLib.FileAttribute.STANDARD_NAME,
@@ -243,34 +248,116 @@ namespace Util.Migrate {
         }
     }
 
-    public const string OLD_APP_ID = "org.yorba.geary";
     private const string MIGRATED_CONFIG_KEY = "migrated-config";
+    private const string RUN_IN_BACKGROUND_KEY = "run-in-background";
 
-    public static void old_app_config(Settings newSettings, string old_app_id = OLD_APP_ID) {
-        SettingsSchemaSource schemaSource = SettingsSchemaSource.get_default();
-        if (Application.Client.GSETTINGS_DIR != null) {
-            try {
-                schemaSource = new SettingsSchemaSource.from_directory(Application.Client.GSETTINGS_DIR, null, false);
-            } catch (Error e) {
-                // If it didn't work, do nothing (i.e. use the default GSettings dir)
+    /**
+     * Imports the settings of Geary, the first time only.
+     *
+     * Only settings changed by the person are copied.
+     */
+    public static void geary_settings(GLib.Settings settings) {
+        if (settings.get_boolean(MIGRATED_CONFIG_KEY)) {
+            return;
+        }
+        var geary = new GLib.Settings.with_path(
+            settings.schema_id, Application.Client.GEARY_SETTINGS_PATH
+        );
+        foreach (string key in settings.settings_schema.list_keys()) {
+            // Running in the background also needs a file to be
+            // installed, so has to be chosen again
+            if (key == MIGRATED_CONFIG_KEY || key == RUN_IN_BACKGROUND_KEY) {
+                continue;
+            }
+            GLib.Variant? value = geary.get_user_value(key);
+            if (value != null) {
+                settings.set_value(key, value);
             }
         }
-        SettingsSchema oldSettingsSchema = schemaSource.lookup(old_app_id, false);
+        settings.set_boolean(MIGRATED_CONFIG_KEY, true);
+    }
 
-        if (newSettings.get_boolean(MIGRATED_CONFIG_KEY))
+    /**
+     * Copies the accounts and email of Geary, if there are none yet.
+     *
+     * Geary's own files are not changed. If Geary is running its
+     * database can't be copied safely: only the accounts are, and
+     * their email is downloaded again.
+     */
+    public static void geary_accounts(GLib.File geary_config,
+                                      GLib.File geary_data,
+                                      GLib.File config_dir,
+                                      GLib.File data_dir) {
+        if (!is_directory_empty(config_dir) ||
+            is_directory_empty(geary_config)) {
             return;
-
-        if (oldSettingsSchema != null) {
-            Settings oldSettings = new Settings.full(oldSettingsSchema, null, null);
-            foreach (string key in newSettings.settings_schema.list_keys()) {
-                if (oldSettingsSchema.has_key(key)) {
-                    newSettings.set_value(key, oldSettings.get_value(key));
+        }
+        if (!is_directory_empty(geary_data) &&
+            is_directory_empty(data_dir) &&
+            !is_geary_running()) {
+            // Copy elsewhere first, so that an interrupted copy is
+            // never taken for a complete one
+            GLib.File partial = data_dir.get_parent().get_child(
+                data_dir.get_basename() + ".import"
+            );
+            try {
+                delete_all(partial);
+                recursive_copy(geary_data, partial);
+                try {
+                    data_dir.delete();
+                } catch (GLib.IOError.NOT_FOUND err) {
+                    // fine
+                }
+                partial.move(data_dir, NONE);
+            } catch (GLib.Error err) {
+                warning("Could not import Geary's email: %s", err.message);
+                try {
+                    delete_all(partial);
+                } catch (GLib.Error delete_err) {
+                    debug("Could not clean up: %s", delete_err.message);
                 }
             }
         }
-
-        newSettings.set_boolean(MIGRATED_CONFIG_KEY, true);
+        try {
+            GLib.DirUtils.create_with_parents(config_dir.get_path(), 0700);
+            recursive_copy(geary_config, config_dir);
+        } catch (GLib.Error err) {
+            warning("Could not import Geary's accounts: %s", err.message);
+        }
     }
 
+    private bool is_geary_running() {
+        try {
+            var bus = GLib.Bus.get_sync(SESSION);
+            var reply = bus.call_sync(
+                "org.freedesktop.DBus", "/org/freedesktop/DBus",
+                "org.freedesktop.DBus", "NameHasOwner",
+                new GLib.Variant("(s)", Application.Client.GEARY_APP_ID),
+                new GLib.VariantType("(b)"), NONE, 2000
+            );
+            return reply.get_child_value(0).get_boolean();
+        } catch (GLib.Error err) {
+            debug("Could not look for Geary: %s", err.message);
+            return true;
+        }
+    }
+
+    private void delete_all(GLib.File target) throws GLib.Error {
+        if (target.query_file_type(NOFOLLOW_SYMLINKS) == DIRECTORY) {
+            var children = target.enumerate_children(
+                GLib.FileAttribute.STANDARD_NAME, NOFOLLOW_SYMLINKS
+            );
+            GLib.FileInfo? child = children.next_file();
+            while (child != null) {
+                delete_all(target.get_child(child.get_name()));
+                child = children.next_file();
+            }
+        }
+        try {
+            target.delete();
+        } catch (GLib.IOError.NOT_FOUND err) {
+            // fine
+        }
+    }
 
 }

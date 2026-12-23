@@ -1,7 +1,7 @@
 #!/bin/bash
-verstring="$(LC_ALL=C geary --version)"
-instvers="$(dpkg-query -f '${Version}' --show geary | cut -f1 -d-)"
-expected="geary: $instvers"
+verstring="$(LC_ALL=C epistola --version)"
+instvers="$(dpkg-query -f '${Version}' --show epistola | cut -f1 -d-)"
+expected="epistola: $instvers"
 if [ "$verstring" != "$expected" ]; then
     printf >&2  "Expected: %s\n     Got: %s\n" "$expected" "$verstring"
     exit 1

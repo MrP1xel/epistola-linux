@@ -1,9 +1,13 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: geary
-Source: https://download.gnome.org/sources/geary/
+Upstream-Name: epistola
+Source: https://github.com/MrP1xel/epistola-linux
+Comment: Epistola is a modified version of Geary 44.1,
+ https://gitlab.gnome.org/GNOME/geary
 
 Files: *
 Copyright: 2016 Software Freedom Conservancy Inc.
+           2016-2023 Geary Development Team
+           2026 MrP1xel and Epistola contributors
 License: LGPL-2.1+
 
 Files: src/engine/rfc822/rfc822-utils.vala
@@ -34,6 +38,10 @@ Copyright: SuperAtic LABS from The Noun Project
            Icomatic from The Noun Project
            2013 Sam Hewitt
 License: CC-BY-3.0
+
+Files: icons/hicolor/*/apps/*
+Copyright: 2026 MrP1xel
+License: LGPL-2.1+
 
 Files: icons/tag-symbolic.svg
 Copyright: 2012 Ian Hamilton

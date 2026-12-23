@@ -27,8 +27,8 @@ msgid "Send by email"
 msgstr "Elküldés levélben"
 
 #: desktop/geary-attach.contract.desktop.in:6
-msgid "Send files using Geary"
-msgstr "Fájlok küldése a Geary használatával"
+msgid "Send files using Epistola"
+msgstr "Fájlok küldése a Epistola használatával"
 
 #. Translators: The application name
 #: desktop/geary-autostart.desktop.in.in:3
@@ -36,8 +36,8 @@ msgstr "Fájlok küldése a Geary használatával"
 #: desktop/org.gnome.Geary.desktop.in.in:3
 #: src/client/accounts/accounts-editor-servers-pane.vala:551
 #: src/client/application/application-main-window.vala:710
-msgid "Geary"
-msgstr "Geary"
+msgid "Epistola"
+msgstr "Epistola"
 
 #: desktop/geary-autostart.desktop.in.in:4
 #: desktop/org.gnome.Geary.desktop.in.in:4
@@ -64,11 +64,11 @@ msgstr "Geary fejlesztőcsapat"
 
 #: desktop/org.gnome.Geary.appdata.xml.in.in:17
 msgid ""
-"Geary is an email application built around conversations, for the GNOME 3 "
+"Epistola is an email application built around conversations, for the GNOME 3 "
 "desktop. It allows you to read, find and send email with a straightforward, "
 "modern interface."
 msgstr ""
-"A Geary egy e-mail alkalmazás, amely a társalgások köré szerveződik, és a "
+"A Epistola egy e-mail alkalmazás, amely a társalgások köré szerveződik, és a "
 "GNOME 3 asztalhoz készült. Segítségével e-maileket olvashat, kereshet és "
 "küldhet egy lényegre törő és modern felületen."
 
@@ -81,8 +81,8 @@ msgstr ""
 "egyesével végig kellene kattintania a leveleken."
 
 #: desktop/org.gnome.Geary.appdata.xml.in.in:26
-msgid "Geary’s features include:"
-msgstr "A Geary néhány funkciója:"
+msgid "Epistola’s features include:"
+msgstr "A Epistola néhány funkciója:"
 
 #: desktop/org.gnome.Geary.appdata.xml.in.in:28
 msgid "Quick email account setup"
@@ -112,13 +112,13 @@ msgstr ""
 
 #. Translators: A screenshot description.
 #: desktop/org.gnome.Geary.appdata.xml.in.in:50
-msgid "Geary displaying a conversation"
-msgstr "A Geary egy beszélgetést jelenít meg"
+msgid "Epistola displaying a conversation"
+msgstr "A Epistola egy beszélgetést jelenít meg"
 
 #. Translators: A screenshot description.
 #: desktop/org.gnome.Geary.appdata.xml.in.in:55
-msgid "Geary showing the rich text composer"
-msgstr "A Geary gazdag szövegszerkesztője"
+msgid "Epistola showing the rich text composer"
+msgstr "A Epistola gazdag szövegszerkesztője"
 
 #. Translators: These are desktop search terms. Do not translate semicolons, end line with a semicolon.
 #: desktop/org.gnome.Geary.desktop.in.in:7
@@ -480,10 +480,10 @@ msgstr "Fiók eltávolítása: %s"
 
 #: src/client/accounts/accounts-editor-edit-pane.vala:221
 msgid ""
-"This will remove it from Geary and delete locally cached email data from "
+"This will remove it from Epistola and delete locally cached email data from "
 "your computer. Nothing will be deleted from your service provider."
 msgstr ""
-"Ez eltávolítja azt a Geary programból, és törli a helyileg gyorsítótárazott "
+"Ez eltávolítja azt a Epistola programból, és törli a helyileg gyorsítótárazott "
 "e-mail adatokat a számítógépéről. Semmi sem lesz törölve a szolgáltatójától."
 
 #: src/client/accounts/accounts-editor-edit-pane.vala:223
@@ -822,8 +822,8 @@ msgid "Copyright © 2016-2021 Geary Development Team."
 msgstr "Copyright © 2016-2021 A Geary fejlesztőcsapat."
 
 #: src/client/application/application-client.vala:37
-msgid "Visit the Geary web site"
-msgstr "Keresse fel a Geary weboldalát"
+msgid "Visit the Epistola web site"
+msgstr "Keresse fel a Epistola weboldalát"
 
 #. / Command line option
 #: src/client/application/application-client.vala:101
@@ -894,13 +894,13 @@ msgstr "A program verziójának megjelenítése"
 
 #. / Application runtime information label
 #: src/client/application/application-client.vala:267
-msgid "Geary version"
-msgstr "Geary verzió"
+msgid "Epistola version"
+msgstr "Epistola verzió"
 
 #. / Application runtime information label
 #: src/client/application/application-client.vala:269
-msgid "Geary revision"
-msgstr "Geary revízió"
+msgid "Epistola revision"
+msgstr "Epistola revízió"
 
 #. / Application runtime information label
 #: src/client/application/application-client.vala:271
@@ -1084,7 +1084,7 @@ msgid ""
 "\n"
 "%s\n"
 "\n"
-"Geary can rebuild the database and re-synchronize with the server or exit.\n"
+"Epistola can rebuild the database and re-synchronize with the server or exit.\n"
 "\n"
 "Rebuilding the database will destroy all local email and its attachments. "
 "<b>The mail on the your server will not be affected.</b>"
@@ -1094,7 +1094,7 @@ msgstr ""
 "\n"
 "%s\n"
 "\n"
-"A Geary képes újjáépíteni az adatbázist és újra szinkronizálni a "
+"A Epistola képes újjáépíteni az adatbázist és újra szinkronizálni a "
 "kiszolgálóval, vagy kilép.\n"
 "\n"
 "Az adatbázis újjáépítése törölni fogja az összes helyi levelet és azok "
@@ -1234,9 +1234,9 @@ msgid "Empty all email from your %s folder?"
 msgstr "Minden levelet kiürít a(z) %s mappából?"
 
 #: src/client/application/application-main-window.vala:1425
-msgid "This removes the email from Geary and your email server."
+msgid "This removes the email from Epistola and your email server."
 msgstr ""
-"Ez eltávolítja a levelet a Geary programból és a levelezőkiszolgálóról."
+"Ez eltávolítja a levelet a Epistola programból és a levelezőkiszolgálóról."
 
 #: src/client/application/application-main-window.vala:1426
 msgid "This cannot be undone."
@@ -1272,8 +1272,8 @@ msgid "%s (%d)"
 msgstr "%s (%d)"
 
 #: src/client/application/application-startup-manager.vala:78
-msgid "Geary wants to run in background"
-msgstr "A Geary a háttérben szeretne futni"
+msgid "Epistola wants to run in background"
+msgstr "A Epistola a háttérben szeretne futni"
 
 #. Translators: The first argument will be a
 #. description of the document type, the second will
@@ -1418,8 +1418,8 @@ msgstr "Zárt állapotban is _figyeljen az új levél érkezésére"
 
 #. / Translators: Preferences tooltip
 #: src/client/components/components-preferences-window.vala:162
-msgid "Geary will keep running after all windows are closed"
-msgstr "A Geary továbbra is futni fog az összes ablak bezárása után"
+msgid "Epistola will keep running after all windows are closed"
+msgstr "A Epistola továbbra is futni fog az összes ablak bezárása után"
 
 #. / Translators: Preferences label
 #: src/client/components/components-preferences-window.vala:172
@@ -1446,16 +1446,16 @@ msgstr "Fiókprobléma"
 #. problem. String substitution is the account name.
 #: src/client/components/components-problem-report-info-bar.vala:40
 #, c-format
-msgid "Geary has encountered a problem with %s."
-msgstr "A Geary problémát észlelt ezzel: %s."
+msgid "Epistola has encountered a problem with %s."
+msgstr "A Epistola problémát észlelt ezzel: %s."
 
 #. Translators: Info bar sub-title for a generic
 #. account problem. String substitution is the
 #. account name.
 #: src/client/components/components-problem-report-info-bar.vala:53
 #, c-format
-msgid "Geary encountered a problem checking mail for %s."
-msgstr "A Geary problémába ütközött a(z) %s fiók leveleinek ellenőrzésekor."
+msgid "Epistola encountered a problem checking mail for %s."
+msgstr "A Epistola problémába ütközött a(z) %s fiók leveleinek ellenőrzésekor."
 
 #. Translators: Tooltip label for Retry button
 #: src/client/components/components-problem-report-info-bar.vala:57
@@ -1467,8 +1467,8 @@ msgstr "Próbáljon meg újrakapcsolódni"
 #. account name
 #: src/client/components/components-problem-report-info-bar.vala:65
 #, c-format
-msgid "Geary encountered a problem sending email for %s."
-msgstr "A Geary problémába ütközött a(z) %s fiók leveleinek elküldésekor."
+msgid "Epistola encountered a problem sending email for %s."
+msgstr "A Epistola problémába ütközött a(z) %s fiók leveleinek elküldésekor."
 
 #. Translators: Tooltip label for Retry button
 #: src/client/components/components-problem-report-info-bar.vala:69
@@ -1478,8 +1478,8 @@ msgstr "Postázandó levelek elküldésének újrapróbálása"
 #. Translators: Info bar title for a generic application
 #. problem.
 #: src/client/components/components-problem-report-info-bar.vala:76
-msgid "Geary has encountered a problem"
-msgstr "A Geary problémát észlelt"
+msgid "Epistola has encountered a problem"
+msgstr "A Epistola problémát észlelt"
 
 #. Translators: Info bar sub-title for a generic
 #. application problem.
@@ -2044,22 +2044,22 @@ msgstr ""
 
 #: src/client/dialogs/certificate-warning-dialog.vala:56
 msgid ""
-"Selecting “Don’t Trust This Server” will cause Geary not to access this "
+"Selecting “Don’t Trust This Server” will cause Epistola not to access this "
 "server."
 msgstr ""
-"A „Nem bízom meg a kiszolgálóban” választása azt fogja okozni, hogy a Geary "
+"A „Nem bízom meg a kiszolgálóban” választása azt fogja okozni, hogy a Epistola "
 "nem férhet hozzá ehhez a kiszolgálóhoz."
 
 #: src/client/dialogs/certificate-warning-dialog.vala:58
-msgid "Geary will not add or update this email account."
-msgstr "A Geary nem fogja hozzáadni vagy frissíteni ezt az e-mail fiókot."
+msgid "Epistola will not add or update this email account."
+msgstr "A Epistola nem fogja hozzáadni vagy frissíteni ezt az e-mail fiókot."
 
 #: src/client/dialogs/certificate-warning-dialog.vala:63
 msgid ""
-"Selecting “Don’t Trust This Server” will cause Geary to stop accessing this "
+"Selecting “Don’t Trust This Server” will cause Epistola to stop accessing this "
 "account."
 msgstr ""
-"A „Nem bízom meg a kiszolgálóban” választása azt fogja okozni, hogy a Geary "
+"A „Nem bízom meg a kiszolgálóban” választása azt fogja okozni, hogy a Epistola "
 "leállítja a hozzáférést ehhez a fiókhoz."
 
 #: src/client/dialogs/certificate-warning-dialog.vala:69
@@ -2112,8 +2112,8 @@ msgstr "Részletek"
 #. strings, and Glade doesn't support the "larger" size attribute. See this bug report for
 #. details: https://bugzilla.gnome.org/show_bug.cgi?id=679006
 #: src/client/dialogs/password-dialog.vala:16
-msgid "Geary requires your email password to continue"
-msgstr "A Geary az e-mail jelszavát igényli a folytatáshoz"
+msgid "Epistola requires your email password to continue"
+msgstr "A Epistola az e-mail jelszavát igényli a folytatáshoz"
 
 #: src/client/folder-list/folder-list-account-branch.vala:53
 msgid "Folders"
@@ -2862,8 +2862,8 @@ msgid "Server Settings"
 msgstr "Kiszolgáló beállításai"
 
 #: ui/accounts_editor_edit_pane.ui:243
-msgid "Remove this account from Geary"
-msgstr "Fiók eltávolítása a Geary programból"
+msgid "Remove this account from Epistola"
+msgstr "Fiók eltávolítása a Epistola programból"
 
 #: ui/accounts_editor_list_pane.ui:7
 msgid "Accounts"
@@ -2874,8 +2874,8 @@ msgid "To get started, select an email provider below."
 msgstr "Kezdéshez válasszon egy e-mail szolgáltatót lent."
 
 #: ui/accounts_editor_list_pane.ui:86
-msgid "Welcome to Geary"
-msgstr "Üdvözli a Geary"
+msgid "Welcome to Epistola"
+msgstr "Üdvözli a Epistola"
 
 #: ui/accounts_editor_servers_pane.ui:42
 msgid "Apply"
@@ -3165,14 +3165,14 @@ msgstr "Keresősáv ki- vagy bekapcsolása"
 #: ui/components-inspector-error-view.ui:27
 msgid ""
 "If the problem is serious or persists, please save and send these details to "
-"one of the <a href=\"https://wiki.gnome.org/Apps/Geary/Contact\">contact "
-"channels</a> or attach to a <a href=\"https://wiki.gnome.org/Apps/Geary/"
-"ReportingABug\">new bug report</a>."
+"one of the <a href=\"https://github.com/MrP1xel/epistola-linux/issues\">contact "
+"channels</a> or attach to a <a href=\"https://github.com/MrP1xel/epistola-linux/"
+"issues\">new bug report</a>."
 msgstr ""
 "Ha a probléma komoly, és továbbra is fennáll, akkor mentse el és küldje el a "
-"részleteket a <a href=\"https://wiki.gnome.org/Apps/Geary/"
-"Contact\">kapcsoalti csatornák egyikére</a>, vagy mellékelje egy <a "
-"href=\"https://wiki.gnome.org/Apps/Geary/ReportingABug\">új hibajelentéshez</"
+"részleteket a <a href=\"https://github.com/MrP1xel/epistola-linux/"
+"issues\">kapcsoalti csatornák egyikére</a>, vagy mellékelje egy <a "
+"href=\"https://github.com/MrP1xel/epistola-linux/issues\">új hibajelentéshez</"
 "a>."
 
 #: ui/components-inspector-error-view.ui:42
@@ -3221,8 +3221,8 @@ msgid "_Keyboard Shortcuts"
 msgstr "Gyorsbille_ntyűk"
 
 #: ui/components-menu-application.ui:25
-msgid "_About Geary"
-msgstr "A Geary _névjegye"
+msgid "_About Epistola"
+msgstr "A Epistola _névjegye"
 
 #: ui/components-menu-conversation.ui:21
 msgid "Toggle as _Junk"

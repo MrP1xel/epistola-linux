@@ -15,7 +15,7 @@ geary_help_pages = [
 ]
 
 geary_help_media = [
-  'figures/geary.svg'
+  'figures/epistola.svg'
 ]
 
 gnome.yelp(meson.project_name(),

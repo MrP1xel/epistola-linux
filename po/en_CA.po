@@ -25,7 +25,7 @@ msgid "        &#8226; Connection error.\n"
 msgstr ""
 
 #: ../../src/client/accounts/add-edit-page.vala:624
-msgid "        &#8226; Email address already added to Geary.\n"
+msgid "        &#8226; Email address already added to Epistola.\n"
 msgstr ""
 
 #: ../../src/client/accounts/add-edit-page.vala:628
@@ -573,12 +573,12 @@ msgid "GB"
 msgstr "GB"
 
 #: ../../src/client/geary-application.vala:25
-msgid "Geary Mail"
-msgstr "Geary Mail"
+msgid "Epistola Mail"
+msgstr "Epistola Mail"
 
 #: ../../src/client/geary-controller.vala:626
 msgid ""
-"Geary encountered an error sending an email.  If the problem persists, "
+"Epistola encountered an error sending an email.  If the problem persists, "
 "please manually delete the email from your Outbox folder."
 msgstr ""
 
@@ -853,7 +853,7 @@ msgid "Please report comments, suggestions and bugs to:"
 msgstr "Please report comments, suggestions and bugs to:"
 
 #: ../../ui/account_spinner.glade:41
-msgid "Please wait while Geary validates your account."
+msgid "Please wait while Epistola validates your account."
 msgstr ""
 
 #: ../../ui/login.glade:421
@@ -1100,10 +1100,10 @@ msgstr ""
 #: ../../src/client/geary-controller.vala:747
 msgid ""
 "The version number of the local mail database is formatted for a newer "
-"version of Geary. Unfortunately, the database cannot be \"rolled back\" to "
-"work with this version of Geary.\n"
+"version of Epistola. Unfortunately, the database cannot be \"rolled back\" to "
+"work with this version of Epistola.\n"
 "\n"
-"Please install the latest version of Geary and try again."
+"Please install the latest version of Epistola and try again."
 msgstr ""
 
 #: ../../src/client/geary-controller.vala:758
@@ -1111,7 +1111,7 @@ msgid ""
 "There was an error opening the local account. This is probably due to "
 "connectivity issues.\n"
 "\n"
-"Please check your network connection and restart Geary."
+"Please check your network connection and restart Epistola."
 msgstr ""
 
 #: ../../src/client/geary-controller.vala:737
@@ -1134,7 +1134,7 @@ msgid ""
 "\n"
 "%s\n"
 "\n"
-"Geary can rebuild the database and re-synchronize with the server or exit.\n"
+"Epistola can rebuild the database and re-synchronize with the server or exit.\n"
 "\n"
 "Rebuilding the database will destroy all local email and its attachments. "
 "<b>The mail on the your server will not be affected.</b>"
@@ -1221,8 +1221,8 @@ msgstr "Visit the Yorba web site"
 
 #: ../../src/client/accounts/add-edit-page.vala:190
 #, c-format
-msgid "Welcome to Geary."
-msgstr "Welcome to Geary."
+msgid "Welcome to Epistola."
+msgstr "Welcome to Epistola."
 
 #: ../../ui/login.glade:252
 msgid "Work, Home, etc."

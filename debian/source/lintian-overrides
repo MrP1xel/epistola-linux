@@ -1,2 +1,0 @@
-# This is an example file for libstemmer, but is not an example for geary:
-geary source: package-does-not-install-examples src/sqlite3-unicodesn/libstemmer_c/examples/

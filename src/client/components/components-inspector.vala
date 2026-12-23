@@ -223,7 +223,7 @@ public class Components.Inspector : Gtk.ApplicationWindow {
             _("Cancel")
         );
         chooser.set_current_name(
-            new GLib.DateTime.now_local().format("Geary Inspector - %F %T.txt")
+            new GLib.DateTime.now_local().format("Epistola Inspector - %F %T.txt")
         );
 
         if (chooser.run() == Gtk.ResponseType.ACCEPT) {

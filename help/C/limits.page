@@ -8,14 +8,14 @@
 
   <title>Limitations</title>
 
-  <p>Geary is still in early development. Geary supports IMAP and has
+  <p>Epistola is still in early development. Epistola supports IMAP and has
   been tested with Gmail, Yahoo, and the free Dovecot mail server.
-  Experimental support for Outlook.com is provided.  Geary may not yet
-  work well with some IMAP servers.  At this time Geary is still
+  Experimental support for Outlook.com is provided.  Epistola may not yet
+  work well with some IMAP servers.  At this time Epistola is still
   missing numerous features including offline mode.</p>
 
   <p>To learn more about the features we're working on and the future
-  of Geary, please visit Geary's <link
-  href="https://wiki.gnome.org/Apps/Geary">wiki page</link>.</p>
+  of Epistola, please visit Epistola's <link
+  href="https://github.com/MrP1xel/epistola-linux">wiki page</link>.</p>
 
 </page>

@@ -92,7 +92,7 @@ public class Components.InterfaceTheme : GLib.Object {
 
 
     private InterfaceTheme() {
-        this.settings = new GLib.Settings(Application.Client.SCHEMA_ID);
+        this.settings = Application.Client.new_settings();
         this.settings.changed[THEME_KEY].connect(apply);
         this.desktop_scheme = Hdy.StyleManager.get_default().color_scheme;
 

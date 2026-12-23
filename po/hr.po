@@ -29,8 +29,8 @@ msgid "Send by email"
 msgstr "Pošalji putem e-pošte"
 
 #: desktop/geary-attach.contract.desktop.in:6
-msgid "Send files using Geary"
-msgstr "Pošalji datoteke koristeći Geary"
+msgid "Send files using Epistola"
+msgstr "Pošalji datoteke koristeći Epistola"
 
 #. Translators: The application name
 #: desktop/geary-autostart.desktop.in.in:3
@@ -38,8 +38,8 @@ msgstr "Pošalji datoteke koristeći Geary"
 #: desktop/org.gnome.Geary.desktop.in.in:3
 #: src/client/accounts/accounts-editor-servers-pane.vala:551
 #: src/client/application/application-main-window.vala:706
-msgid "Geary"
-msgstr "Geary"
+msgid "Epistola"
+msgstr "Epistola"
 
 #: desktop/geary-autostart.desktop.in.in:4
 #: desktop/org.gnome.Geary.desktop.in.in:4
@@ -66,11 +66,11 @@ msgstr "Geary razvojni tim"
 
 #: desktop/org.gnome.Geary.appdata.xml.in.in:17
 msgid ""
-"Geary is an email application built around conversations, for the GNOME 3 "
+"Epistola is an email application built around conversations, for the GNOME 3 "
 "desktop. It allows you to read, find and send email with a straightforward, "
 "modern interface."
 msgstr ""
-"Geary je aplikacija e-pošte izgrađena oko razgovora, za GNOME 3 radno "
+"Epistola je aplikacija e-pošte izgrađena oko razgovora, za GNOME 3 radno "
 "okruženje. Omogućuje vam čitanje, pronalazak i slanje e-pošte iz "
 "jednostavnog, modernog sučelja."
 
@@ -83,7 +83,7 @@ msgstr ""
 "pronalaženjem i klikanjem iz poruke u poruku."
 
 #: desktop/org.gnome.Geary.appdata.xml.in.in:26
-msgid "Geary’s features include:"
+msgid "Epistola’s features include:"
 msgstr "Gearyjeve značajke uključuju:"
 
 #: desktop/org.gnome.Geary.appdata.xml.in.in:28
@@ -114,13 +114,13 @@ msgstr ""
 
 #. Translators: A screenshot description.
 #: desktop/org.gnome.Geary.appdata.xml.in.in:50
-msgid "Geary displaying a conversation"
-msgstr "Geary prikazuje razgovor"
+msgid "Epistola displaying a conversation"
+msgstr "Epistola prikazuje razgovor"
 
 #. Translators: A screenshot description.
 #: desktop/org.gnome.Geary.appdata.xml.in.in:55
-msgid "Geary showing the rich text composer"
-msgstr "Geary prikazuje sastavljača obogaćenog tekstom"
+msgid "Epistola showing the rich text composer"
+msgstr "Epistola prikazuje sastavljača obogaćenog tekstom"
 
 #. Translators: These are desktop search terms. Do not translate semicolons, end line with a semicolon.
 #: desktop/org.gnome.Geary.desktop.in.in:7
@@ -477,7 +477,7 @@ msgstr "Ukloni račun: %s"
 
 #: src/client/accounts/accounts-editor-edit-pane.vala:221
 msgid ""
-"This will remove it from Geary and delete locally cached email data from "
+"This will remove it from Epistola and delete locally cached email data from "
 "your computer. Nothing will be deleted from your service provider."
 msgstr ""
 "To će ga ukloniti iz Gearya i obrisati lokalno spremljene podatke e-pošte s "
@@ -819,8 +819,8 @@ msgid "Copyright © 2016-2021 Geary Development Team."
 msgstr "Autorsko pravo © 2016-2021 Geary razvojni tim."
 
 #: src/client/application/application-client.vala:37
-msgid "Visit the Geary web site"
-msgstr "Posjetite Geary web stranicu"
+msgid "Visit the Epistola web site"
+msgstr "Posjetite Epistola web stranicu"
 
 #. / Command line option
 #: src/client/application/application-client.vala:101
@@ -891,13 +891,13 @@ msgstr "Prikaži inačicu programa"
 
 #. / Application runtime information label
 #: src/client/application/application-client.vala:267
-msgid "Geary version"
-msgstr "Geary inačica"
+msgid "Epistola version"
+msgstr "Epistola inačica"
 
 #. / Application runtime information label
 #: src/client/application/application-client.vala:269
-msgid "Geary revision"
-msgstr "Geary revizija"
+msgid "Epistola revision"
+msgstr "Epistola revizija"
 
 #. / Application runtime information label
 #: src/client/application/application-client.vala:271
@@ -1092,7 +1092,7 @@ msgid ""
 "\n"
 "%s\n"
 "\n"
-"Geary can rebuild the database and re-synchronize with the server or exit.\n"
+"Epistola can rebuild the database and re-synchronize with the server or exit.\n"
 "\n"
 "Rebuilding the database will destroy all local email and its attachments. "
 "<b>The mail on the your server will not be affected.</b>"
@@ -1103,7 +1103,7 @@ msgstr ""
 "\n"
 "%s\n"
 "\n"
-"Geary može ponovno izgraditi bazu podataka i uskladiti je s poslužiteljem "
+"Epistola može ponovno izgraditi bazu podataka i uskladiti je s poslužiteljem "
 "pri izlazu.\n"
 "\n"
 "Ponovna izgradnja baze podataka uništiti će sve lokalne poruke e-pošte i "
@@ -1244,7 +1244,7 @@ msgid "Empty all email from your %s folder?"
 msgstr "Želite li isprazniti svu e-poštu iz vaše %s mape?"
 
 #: src/client/application/application-main-window.vala:1446
-msgid "This removes the email from Geary and your email server."
+msgid "This removes the email from Epistola and your email server."
 msgstr "Ovo uklanja e-poštu iz Gearya i vaših poslužitelja e-pošte."
 
 #: src/client/application/application-main-window.vala:1447
@@ -1283,8 +1283,8 @@ msgid "%s (%d)"
 msgstr "%s (%d)"
 
 #: src/client/application/application-startup-manager.vala:78
-msgid "Geary wants to run in background"
-msgstr "Geary se želi pokrenuti u pozadini"
+msgid "Epistola wants to run in background"
+msgstr "Epistola se želi pokrenuti u pozadini"
 
 #. Translators: The first argument will be a
 #. description of the document type, the second will
@@ -1443,8 +1443,8 @@ msgstr "_Nadgledaj novu e-poštu kada se zatvori"
 
 #. / Translators: Preferences tooltip
 #: src/client/components/components-preferences-window.vala:161
-msgid "Geary will keep running after all windows are closed"
-msgstr "Geary će nastaviti biti pokrenut nakon što se svi prozori zatvore"
+msgid "Epistola will keep running after all windows are closed"
+msgstr "Epistola će nastaviti biti pokrenut nakon što se svi prozori zatvore"
 
 #. / Translators: Preferences label
 #: src/client/components/components-preferences-window.vala:171
@@ -1471,16 +1471,16 @@ msgstr "Problem s računom"
 #. problem. String substitution is the account name.
 #: src/client/components/components-problem-report-info-bar.vala:40
 #, c-format
-msgid "Geary has encountered a problem with %s."
-msgstr "Geary je naišao na problem s %s."
+msgid "Epistola has encountered a problem with %s."
+msgstr "Epistola je naišao na problem s %s."
 
 #. Translators: Info bar sub-title for a generic
 #. account problem. String substitution is the
 #. account name.
 #: src/client/components/components-problem-report-info-bar.vala:53
 #, c-format
-msgid "Geary encountered a problem checking mail for %s."
-msgstr "Geary je naišao na problem pri provjeri e-pošte na %s."
+msgid "Epistola encountered a problem checking mail for %s."
+msgstr "Epistola je naišao na problem pri provjeri e-pošte na %s."
 
 #. Translators: Tooltip label for Retry button
 #: src/client/components/components-problem-report-info-bar.vala:57
@@ -1492,8 +1492,8 @@ msgstr "Pokušajte se ponovno povezati"
 #. account name
 #: src/client/components/components-problem-report-info-bar.vala:65
 #, c-format
-msgid "Geary encountered a problem sending email for %s."
-msgstr "Geary je naišao na problem pri slanju e-pošte na %s."
+msgid "Epistola encountered a problem sending email for %s."
+msgstr "Epistola je naišao na problem pri slanju e-pošte na %s."
 
 #. Translators: Tooltip label for Retry button
 #: src/client/components/components-problem-report-info-bar.vala:69
@@ -1503,8 +1503,8 @@ msgstr "Pokušaj ponovno poslati poruke na čekanju"
 #. Translators: Info bar title for a generic application
 #. problem.
 #: src/client/components/components-problem-report-info-bar.vala:76
-msgid "Geary has encountered a problem"
-msgstr "Geary je naišao na problem"
+msgid "Epistola has encountered a problem"
+msgstr "Epistola je naišao na problem"
 
 #. Translators: Info bar sub-title for a generic
 #. application problem.
@@ -2058,19 +2058,19 @@ msgstr ""
 
 #: src/client/dialogs/certificate-warning-dialog.vala:56
 msgid ""
-"Selecting “Don’t Trust This Server” will cause Geary not to access this "
+"Selecting “Don’t Trust This Server” will cause Epistola not to access this "
 "server."
 msgstr ""
 "Odabirom \"Ne vjeruj ovom poslužitelju\" može prouzrokovati uskraćivanje "
 "pristupa ovom poslužitelju."
 
 #: src/client/dialogs/certificate-warning-dialog.vala:58
-msgid "Geary will not add or update this email account."
-msgstr "Geary neće dodati ili nadopuniti ovaj račun e-pošte."
+msgid "Epistola will not add or update this email account."
+msgstr "Epistola neće dodati ili nadopuniti ovaj račun e-pošte."
 
 #: src/client/dialogs/certificate-warning-dialog.vala:63
 msgid ""
-"Selecting “Don’t Trust This Server” will cause Geary to stop accessing this "
+"Selecting “Don’t Trust This Server” will cause Epistola to stop accessing this "
 "account."
 msgstr ""
 "Odabirom \"Ne vjeruj ovom poslužitelju\" može prouzrokovati zaustavljanje "
@@ -2126,8 +2126,8 @@ msgstr "Pojediosti"
 #. strings, and Glade doesn't support the "larger" size attribute. See this bug report for
 #. details: https://bugzilla.gnome.org/show_bug.cgi?id=679006
 #: src/client/dialogs/password-dialog.vala:16
-msgid "Geary requires your email password to continue"
-msgstr "Geary zahtijeva vašu lozinku e-pošte za nastavak"
+msgid "Epistola requires your email password to continue"
+msgstr "Epistola zahtijeva vašu lozinku e-pošte za nastavak"
 
 #: src/client/folder-list/folder-list-account-branch.vala:53
 msgid "Folders"
@@ -2878,7 +2878,7 @@ msgid "Server Settings"
 msgstr "Postavke poslužitelja"
 
 #: ui/accounts_editor_edit_pane.ui:242
-msgid "Remove this account from Geary"
+msgid "Remove this account from Epistola"
 msgstr "Ukloni ovaj račun iz Gearya"
 
 #: ui/accounts_editor_list_pane.ui:7
@@ -2890,8 +2890,8 @@ msgid "To get started, select an email provider below."
 msgstr "Kako bi započeli, odaberite račun ispod."
 
 #: ui/accounts_editor_list_pane.ui:86
-msgid "Welcome to Geary"
-msgstr "Dobrodošli u Geary"
+msgid "Welcome to Epistola"
+msgstr "Dobrodošli u Epistola"
 
 #: ui/accounts_editor_servers_pane.ui:42
 msgid "Apply"
@@ -3164,14 +3164,14 @@ msgstr "_Arhiva"
 #: ui/components-inspector-error-view.ui:27
 msgid ""
 "If the problem is serious or persists, please save and send these details to "
-"one of the <a href=\"https://wiki.gnome.org/Apps/Geary/Contact\">contact "
-"channels</a> or attach to a <a href=\"https://wiki.gnome.org/Apps/Geary/"
-"ReportingABug\">new bug report</a>."
+"one of the <a href=\"https://github.com/MrP1xel/epistola-linux/issues\">contact "
+"channels</a> or attach to a <a href=\"https://github.com/MrP1xel/epistola-linux/"
+"issues\">new bug report</a>."
 msgstr ""
 "Ako je problem ozbiljan i nastavi se, spremite i pošaljite ove pojedinosti "
-"na <a href=\"https://wiki.gnome.org/Apps/Geary/Contact\">kanal kontakta</a> "
-"ili priložite kao <a href=\"https://wiki.gnome.org/Apps/Geary/"
-"ReportingABug\">novi izvještaj greške</a>."
+"na <a href=\"https://github.com/MrP1xel/epistola-linux/issues\">kanal kontakta</a> "
+"ili priložite kao <a href=\"https://github.com/MrP1xel/epistola-linux/"
+"issues\">novi izvještaj greške</a>."
 
 #: ui/components-inspector-error-view.ui:42
 msgid "Details:"
@@ -3240,7 +3240,7 @@ msgid "_Keyboard Shortcuts"
 msgstr "_Prečaci tipkovnice"
 
 #: ui/components-main-toolbar-menus.ui:47
-msgid "_About Geary"
+msgid "_About Epistola"
 msgstr "_O Gearyu"
 
 #: ui/conversation-contact-popover.ui:134

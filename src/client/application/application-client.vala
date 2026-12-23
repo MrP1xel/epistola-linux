@@ -26,16 +26,22 @@ extern const string _WEB_EXTENSIONS_DIR;
  */
 public class Application.Client : Gtk.Application {
 
-    public const string NAME = "Geary" + _NAME_SUFFIX;
+    public const string NAME = "Epistola" + _NAME_SUFFIX;
     public const string APP_ID = _APP_ID;
     public const string RESOURCE_BASE_PATH = "/org/gnome/Geary";
-    public const string SCHEMA_ID = "org.gnome.Geary";
+    public const string SCHEMA_ID = "io.github.mrp1xel.Epistola";
+    public const string SETTINGS_PATH = "/io/github/mrp1xel/Epistola/";
+
+    /** Identifiers of Geary, which this application is based on. */
+    public const string GEARY_APP_ID = "org.gnome.Geary";
+    public const string GEARY_SETTINGS_PATH = "/org/gnome/Geary/";
+
     public const string DESCRIPTION = _("Send and receive email");
     public const string COPYRIGHT_1 = _("Copyright © 2016 Software Freedom Conservancy Inc.");
     public const string COPYRIGHT_2 = _("Copyright © 2016-2021 Geary Development Team.");
-    public const string WEBSITE = "https://wiki.gnome.org/Apps/Geary";
-    public const string WEBSITE_LABEL = _("Visit the Geary web site");
-    public const string BUGREPORT = "https://wiki.gnome.org/Apps/Geary/ReportingABug";
+    public const string WEBSITE = "https://github.com/MrP1xel/epistola-linux";
+    public const string WEBSITE_LABEL = _("Visit the Epistola web site");
+    public const string BUGREPORT = "https://github.com/MrP1xel/epistola-linux/issues";
 
     public const string VERSION = _VERSION;
     public const string INSTALL_PREFIX = _INSTALL_PREFIX;
@@ -264,9 +270,9 @@ public class Application.Client : Gtk.Application {
             new Gee.LinkedList<RuntimeDetail?>();
 
         /// Application runtime information label
-        info.add({ _("Geary version"), VERSION });
+        info.add({ _("Epistola version"), VERSION });
         /// Application runtime information label
-        info.add({ _("Geary revision"), _REVNO });
+        info.add({ _("Epistola revision"), _REVNO });
         /// Application runtime information label
         info.add({ _("GTK version"),
                     "%u.%u.%u".printf(
@@ -466,7 +472,7 @@ public class Application.Client : Gtk.Application {
                 // and b) we can run under gdb with
                 // G_DEBUG=fatal-warnings and have it break when
                 // this happens, and maybe debug it.
-                warning("Forcing shutdown of Geary, %ss passed...",
+                warning("Forcing shutdown of Epistola, %ss passed...",
                         (delta_usec / USEC_PER_SEC).to_string());
                 Posix.exit(2);
             }
@@ -562,7 +568,11 @@ public class Application.Client : Gtk.Application {
             "program-name", NAME,
             "comments", DESCRIPTION,
             "authors", AUTHORS,
-            "copyright", string.join("\n", COPYRIGHT_1, COPYRIGHT_2),
+            // Translators: Credits of the original application
+            "copyright", string.join(
+                "\n", _("Based on Geary, by the Geary Development Team."),
+                COPYRIGHT_1, COPYRIGHT_2
+            ),
             "license-type", Gtk.License.LGPL_2_1,
             "logo-icon-name", APP_ID,
             "version", _REVNO == "" ? VERSION : "%s (%s)".printf(VERSION, _REVNO),
@@ -774,6 +784,11 @@ public class Application.Client : Gtk.Application {
         }
     }
 
+    /** Returns the application's settings. */
+    public static GLib.Settings new_settings() {
+        return new GLib.Settings.with_path(SCHEMA_ID, SETTINGS_PATH);
+    }
+
     /** Returns the application's base home configuration directory. */
     public GLib.File get_home_config_directory() {
         return GLib.File.new_for_path(
@@ -798,7 +813,7 @@ public class Application.Client : Gtk.Application {
     /** Returns the application's base static resources directory. */
     public GLib.File get_resource_directory() {
         return (is_installed)
-            ? this.install_prefix.get_child("share").get_child("geary")
+            ? this.install_prefix.get_child("share").get_child("epistola")
             : GLib.File.new_for_path(SOURCE_ROOT_DIR);
     }
 
@@ -885,18 +900,18 @@ public class Application.Client : Gtk.Application {
         paths += home.get_child(
             ".config"
         ).get_child(
-            "geary"
+            "epistola"
         );
         paths += home.get_child(
             ".var"
         ).get_child(
             "app"
         ).get_child(
-            "org.gnome.Geary"
+            "io.github.mrp1xel.Epistola"
         ).get_child(
             "config"
         ).get_child(
-            "geary"
+            "epistola"
         );
         return paths;
     }
@@ -1165,8 +1180,8 @@ public class Application.Client : Gtk.Application {
         // hence don't need the suffix.
         return (
             _PROFILE == PROFILE_RELEASE || this.is_flatpak_sandboxed
-            ? "geary"
-            : "geary-" + _PROFILE
+            ? "epistola"
+            : "epistola-" + _PROFILE
         );
     }
 
@@ -1226,7 +1241,7 @@ public class Application.Client : Gtk.Application {
     private void on_activate_help() {
         try {
             if (this.is_installed) {
-                this.show_uri.begin("help:geary");
+                this.show_uri.begin("help:epistola");
             } else {
                 Pid pid;
                 File exec_dir = this.exec_dir;

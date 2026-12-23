@@ -21,6 +21,17 @@ public class SecretMediator : Geary.CredentialsMediator, Object {
         null
     );
 
+    // Passwords saved by Geary. They are only read, so that Geary
+    // keeps working.
+    private static Secret.Schema geary_schema = new Secret.Schema(
+        Application.Client.GEARY_APP_ID,
+        Secret.SchemaFlags.NONE,
+        ATTR_LOGIN, Secret.SchemaAttributeType.STRING,
+        ATTR_HOST, Secret.SchemaAttributeType.STRING,
+        ATTR_PROTO, Secret.SchemaAttributeType.STRING,
+        null
+    );
+
     // See Bug 697681
     private static Secret.Schema compat_schema = new Secret.Schema(
         "org.gnome.keyring.NetworkPassword",
@@ -145,7 +156,7 @@ public class SecretMediator : Geary.CredentialsMediator, Object {
             SecretMediator.schema,
             new_attrs(service),
             Secret.COLLECTION_DEFAULT,
-            "Geary %s password".printf(to_proto_value(service.protocol)),
+            "Epistola %s password".printf(to_proto_value(service.protocol)),
             password,
             cancellable
         );
@@ -168,6 +179,14 @@ public class SecretMediator : Geary.CredentialsMediator, Object {
     private async string? migrate_old_password(Geary.ServiceInformation service,
                                                GLib.Cancellable? cancellable)
         throws GLib.Error {
+        string? geary = yield Secret.password_lookupv(
+            geary_schema, new_attrs(service), cancellable
+        );
+        if (geary != null) {
+            yield do_store(service, geary, cancellable);
+            return geary;
+        }
+
         // <= 0.11
         string user = get_legacy_user(service, service.credentials.user);
         string? password = yield Secret.password_lookup(
