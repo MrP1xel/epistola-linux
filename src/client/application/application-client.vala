@@ -57,7 +57,7 @@ public class Application.Client : Gtk.Application {
 
     public const string[] EPISTOLA_AUTHORS = {
         "MrP1xel https://github.com/MrP1xel",
-        "Twitter https://twitter.com/MrP1xel",
+        "Twitter https://twitter.com/mr_p1xel",
         null
     };
 

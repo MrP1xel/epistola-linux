@@ -569,7 +569,7 @@ Vérifié avec de faux comptes sur une session séparée, Geary fermé puis ouve
 
 **Icône.** Le logo est celui d'[epistola-android](https://github.com/MrP1xel/epistola-android), avec une version monochrome pour les notifications.
 
-**Fenêtre « À propos » (1.1.0).** Le bouton **Nouveautés** ouvre `Dialogs.ChangelogDialog`, qui affiche `CHANGELOG.md`. Le fichier est inclus dans le programme à la compilation : il n'y a donc rien d'autre à mettre à jour à chaque version.
+**Fenêtre « À propos » (1.1.1).** Le bouton **Nouveautés** ouvre `Dialogs.ChangelogDialog`, qui affiche `CHANGELOG.md`. Le fichier est inclus dans le programme à la compilation : il n'y a donc rien d'autre à mettre à jour à chaque version.
 
 ## 4. Empaquetage
 

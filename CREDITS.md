@@ -2,7 +2,7 @@
 
 ## Epistola
 
-Epistola est créée par **MrP1xel** : [GitHub](https://github.com/MrP1xel), [Twitter](https://twitter.com/MrP1xel).
+Epistola est créée par **MrP1xel** : [GitHub](https://github.com/MrP1xel), [Twitter](https://twitter.com/mr_p1xel).
 
 - © 2026 MrP1xel
 
