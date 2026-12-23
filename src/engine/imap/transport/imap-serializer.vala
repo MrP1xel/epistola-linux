@@ -27,6 +27,12 @@ public class Geary.Imap.Serializer : BaseObject {
 
     private GLib.OutputStream output;
 
+    // Local patch (geary-customized): a server can reply to a command,
+    // and the connection be closed, before the end of the async call
+    // that sent it. Closing the stream then would fail with "Stream has
+    // outstanding operation".
+    private Nonblocking.Mutex output_mutex = new Nonblocking.Mutex();
+
 
     public Serializer(GLib.OutputStream output) {
         this.output = output;
@@ -114,12 +120,17 @@ public class Geary.Imap.Serializer : BaseObject {
                                         GLib.Cancellable? cancellable = null)
         throws GLib.Error {
         if (buffer.length > 0) {
-            yield this.output.write_all_async(
-                buffer,
-                Priority.DEFAULT,
-                cancellable,
-                null
-            );
+            int token = yield this.output_mutex.claim_async(cancellable);
+            try {
+                yield this.output.write_all_async(
+                    buffer,
+                    Priority.DEFAULT,
+                    cancellable,
+                    null
+                );
+            } finally {
+                release_output(token);
+            }
         }
     }
 
@@ -128,15 +139,33 @@ public class Geary.Imap.Serializer : BaseObject {
      */
     public async void flush_stream(GLib.Cancellable? cancellable = null)
         throws GLib.Error {
-        yield this.output.flush_async(GLib.Priority.DEFAULT, cancellable);
+        int token = yield this.output_mutex.claim_async(cancellable);
+        try {
+            yield this.output.flush_async(GLib.Priority.DEFAULT, cancellable);
+        } finally {
+            release_output(token);
+        }
     }
 
     /**
      * Closes the stream, ensuring a command has been sent.
      */
     public async void close_stream(GLib.Cancellable? cancellable)
-        throws GLib.IOError {
-        yield this.output.close_async(GLib.Priority.DEFAULT, cancellable);
+        throws GLib.Error {
+        int token = yield this.output_mutex.claim_async(cancellable);
+        try {
+            yield this.output.close_async(GLib.Priority.DEFAULT, cancellable);
+        } finally {
+            release_output(token);
+        }
+    }
+
+    private void release_output(int token) {
+        try {
+            this.output_mutex.release(ref token);
+        } catch (GLib.Error err) {
+            debug("Error releasing the output stream: %s", err.message);
+        }
     }
 
 }

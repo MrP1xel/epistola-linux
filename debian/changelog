@@ -2,6 +2,7 @@ epistola (1.1.1) noble; urgency=medium
 
   * Show the changes made in each version from the About window.
   * Credit MrP1xel in the About window.
+  * Fix closing an IMAP connection while a command is still being sent.
 
  -- MrP1xel <MrP1xel@users.noreply.github.com>  Wed, 23 Dec 2026 14:35:00 +0100
 

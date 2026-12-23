@@ -8,6 +8,9 @@ Toutes les différences avec [Geary](https://gitlab.gnome.org/GNOME/geary) 44.1 
 - Bouton **Nouveautés** dans la fenêtre « À propos » : il ouvre la liste des changements de chaque version.
 - MrP1xel dans les crédits, avec les liens vers GitHub et Twitter.
 
+### Corrigé
+- Erreur rare à la fermeture d'une connexion au serveur, quand il répondait très vite.
+
 ## 1.0.2 (23 décembre 2026)
 
 ### Modifié

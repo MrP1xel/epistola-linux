@@ -571,6 +571,8 @@ Vérifié avec de faux comptes sur une session séparée, Geary fermé puis ouve
 
 **Fenêtre « À propos » (1.1.1).** Le bouton **Nouveautés** ouvre `Dialogs.ChangelogDialog`, qui affiche `CHANGELOG.md`. Le fichier est inclus dans le programme à la compilation : il n'y a donc rien d'autre à mettre à jour à chaque version.
 
+**Fermeture de la connexion IMAP (1.1.1).** Un serveur peut répondre avant la fin de l'appel asynchrone qui a envoyé la commande. Fermer la connexion à ce moment échouait (« Stream has outstanding operation »), ce qui faisait parfois échouer les tests du moteur. `Imap.Serializer` attend maintenant la fin de l'envoi avant de fermer. Ce défaut vient de Geary.
+
 ## 4. Empaquetage
 
 - Le code part du source Ubuntu `geary_44.1-2build2.dsc`, téléchargé depuis `archive.ubuntu.com` (sommes SHA-256 vérifiées), au commit `19af281`. Le patch Ubuntu `Support-GNOME-42-dark-theme-preference.patch` y est déjà appliqué.
