@@ -980,6 +980,28 @@ msgstr "Préfixe d’installation"
 msgid "About %s"
 msgstr "À propos de %s"
 
+#. Translators: Title of a list of people in the credits
+#: src/client/application/application-client.vala
+msgid "Geary created by"
+msgstr "Geary créé par"
+
+#. Translators: Title of a list of people in the credits
+#: src/client/application/application-client.vala
+msgid "Translated by"
+msgstr "Traduit par"
+
+#. Translators: Button in the About dialog, showing the changes
+#. made in each version
+#: src/client/application/application-client.vala
+msgid "_What’s new"
+msgstr "_Nouveautés"
+
+#. Translators: Title of the window listing the changes made
+#. in each version
+#: src/client/dialogs/dialogs-changelog-dialog.vala
+msgid "What’s new"
+msgstr "Nouveautés"
+
 #. Translators: add your name and email address to receive
 #. credit in the About dialog For example: Yamada Taro
 #. <yamada.taro@example.com>

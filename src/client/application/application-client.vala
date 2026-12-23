@@ -37,6 +37,7 @@ public class Application.Client : Gtk.Application {
     public const string GEARY_SETTINGS_PATH = "/org/gnome/Geary/";
 
     public const string DESCRIPTION = _("Send and receive email");
+    public const string COPYRIGHT_EPISTOLA = "Copyright © 2026 MrP1xel";
     public const string COPYRIGHT_1 = _("Copyright © 2016 Software Freedom Conservancy Inc.");
     public const string COPYRIGHT_2 = _("Copyright © 2016-2021 Geary Development Team.");
     public const string WEBSITE = "https://github.com/MrP1xel/epistola-linux";
@@ -54,6 +55,13 @@ public class Application.Client : Gtk.Application {
     public const string PROFILE_BETA = "beta";
     public const string PROFILE_DEVEL = "development";
 
+    public const string[] EPISTOLA_AUTHORS = {
+        "MrP1xel https://github.com/MrP1xel",
+        "Twitter https://twitter.com/mr_p1xel",
+        null
+    };
+
+    /** Authors of Geary. */
     public const string[] AUTHORS = {
         "Jim Nelson <jim@yorba.org>",
         "Eric Gregory <eric@yorba.org>",
@@ -564,26 +572,55 @@ public class Application.Client : Gtk.Application {
     public async void show_about() {
         yield this.present();
 
-        Gtk.show_about_dialog(get_active_window(),
-            "program-name", NAME,
-            "comments", DESCRIPTION,
-            "authors", AUTHORS,
-            // Translators: Credits of the original application
-            "copyright", string.join(
-                "\n", _("Based on Geary, by the Geary Development Team."),
-                COPYRIGHT_1, COPYRIGHT_2
-            ),
-            "license-type", Gtk.License.LGPL_2_1,
-            "logo-icon-name", APP_ID,
-            "version", _REVNO == "" ? VERSION : "%s (%s)".printf(VERSION, _REVNO),
-            "website", WEBSITE,
-            "website-label", WEBSITE_LABEL,
-            "title", _("About %s").printf(NAME),
-            // Translators: add your name and email address to receive
-            // credit in the About dialog For example: Yamada Taro
-            // <yamada.taro@example.com>
-            "translator-credits", _("translator-credits")
+        var dialog = new Gtk.AboutDialog();
+        dialog.transient_for = get_active_window();
+        dialog.modal = true;
+        dialog.destroy_with_parent = true;
+        dialog.program_name = NAME;
+        dialog.comments = DESCRIPTION;
+        // Translators: Credits of the original application
+        dialog.copyright = string.join(
+            "\n", COPYRIGHT_EPISTOLA,
+            _("Based on Geary, by the Geary Development Team."),
+            COPYRIGHT_1, COPYRIGHT_2
         );
+        dialog.license_type = LGPL_2_1;
+        dialog.logo_icon_name = APP_ID;
+        dialog.version = (
+            _REVNO == "" ? VERSION : "%s (%s)".printf(VERSION, _REVNO)
+        );
+        dialog.website = WEBSITE;
+        dialog.website_label = WEBSITE_LABEL;
+        dialog.title = _("About %s").printf(NAME);
+        dialog.authors = EPISTOLA_AUTHORS;
+        // Translators: Title of a list of people in the credits
+        dialog.add_credit_section(_("Geary created by"), AUTHORS);
+        // Translators: add your name and email address to receive
+        // credit in the About dialog For example: Yamada Taro
+        // <yamada.taro@example.com>
+        string translators = _("translator-credits");
+        if (translators != "translator-credits") {
+            // Not using the property for this, since it would be shown
+            // before Geary's authors
+            dialog.add_credit_section(
+                // Translators: Title of a list of people in the credits
+                _("Translated by"), translators.split("\n")
+            );
+        }
+
+        // Translators: Button in the About dialog, showing the changes
+        // made in each version
+        var changelog = new Gtk.Button.with_mnemonic(_("_What’s new"));
+        changelog.halign = CENTER;
+        changelog.margin_bottom = 12;
+        changelog.clicked.connect(() => {
+                new Dialogs.ChangelogDialog(dialog).present();
+            });
+        changelog.show();
+        dialog.get_content_area().pack_end(changelog, false, false, 0);
+
+        dialog.response.connect(() => { dialog.destroy(); });
+        dialog.present();
     }
 
     public async void show_accounts() {

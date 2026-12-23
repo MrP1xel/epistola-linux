@@ -234,7 +234,7 @@ Les comptes entiers (en faisant glisser leur nom), les dossiers et les libellés
 
 ### Liste des emails façon Apple Mail
 
-La liste des conversations reprend la présentation d'Apple Mail : expéditeur toujours en gras, objet en demi-gras, aperçu gris sur 2 lignes, un petit point pour le non-lu, et une ligne sélectionnée en carte arrondie dans la couleur du thème. La pièce jointe n'a pas d'icône dédiée : Epistola ne garde pas cette information à moindre coût pour chaque message de la liste.
+La liste des conversations reprend la présentation d'Apple Mail : expéditeur et objet en gras pour les emails non lus, aperçu gris sur 2 lignes, un petit point pour le non-lu, et une ligne sélectionnée en carte arrondie dans la couleur du thème. La pièce jointe n'a pas d'icône dédiée : Epistola ne garde pas cette information à moindre coût pour chaque message de la liste.
 
 ### Boîte unifiée « Tous les non lus »
 

@@ -1,5 +1,11 @@
 # Crédits
 
+## Epistola
+
+Epistola est créée par **MrP1xel** : [GitHub](https://github.com/MrP1xel), [Twitter](https://twitter.com/mr_p1xel).
+
+- © 2026 MrP1xel
+
 ## Geary
 
 Epistola est une version modifiée de [Geary](https://gitlab.gnome.org/GNOME/geary) 44.1, client de messagerie libre pour GNOME, distribué sous GNU LGPL 2.1 ou ultérieure. La plus grande partie du code vient de Geary.

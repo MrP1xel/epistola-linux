@@ -258,12 +258,36 @@ public class FolderList.Tree : Sidebar.Tree, Geary.BaseInterface {
         if (!has_branch(account_branch))
             graft(account_branch, FolderOrder.account_position(account.information));
 
-        if (account_branches.size > 1 && !has_branch(inboxes_branch))
+        if (account_branches.size > 1 && !has_branch(inboxes_branch)) {
             graft(inboxes_branch, INBOX_ORDINAL); // The Inboxes branch comes first.
+            move_selection_to_inboxes();
+        }
         if (folder.used_as == INBOX)
             inboxes_branch.add_inbox(context);
 
         account_branch.add_folder(context);
+    }
+
+    /**
+     * Local patch (geary-customized): closes the first account's block.
+     *
+     * At startup, the first account's Inbox may be selected before the
+     * other accounts are loaded. There is no Inboxes branch then, so
+     * selecting it opens the account's block.
+     */
+    private void move_selection_to_inboxes() {
+        if (this.selected == null || this.selected.used_as != INBOX) {
+            return;
+        }
+        Geary.Account account = this.selected.account;
+        FolderEntry? in_account = get_folder_entry(this.selected);
+        InboxFolderEntry? in_inboxes =
+            this.inboxes_branch.get_entry_for_account(account);
+        if (in_account != null && in_inboxes != null && is_selected(in_account)) {
+            // It is the same folder, so don't select it again
+            place_cursor(in_inboxes, true);
+            collapse_entry(this.account_branches.get(account).get_root());
+        }
     }
 
     public void remove_folder(Application.FolderContext context) {
@@ -354,7 +378,7 @@ public class FolderList.Tree : Sidebar.Tree, Geary.BaseInterface {
             }
         }
 
-        get_selection().unselect_all();
+        clear_selection();
         this.selected = null;
         folder_selected(null);
     }

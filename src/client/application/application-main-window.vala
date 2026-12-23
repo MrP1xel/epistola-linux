@@ -797,8 +797,10 @@ public class Application.MainWindow :
     public async void select_folder(Geary.Folder? to_select,
                                     bool is_interactive,
                                     bool inhibit_autoselect = false) {
-        if (this.selected_folder != to_select) {
-            // Local patch (geary-customized): leave the unified mailbox
+        // Local patch (geary-customized): in a merged mailbox,
+        // selected_folder is only one of the folders being shown, so
+        // it can still be selected on its own
+        if (this.selected_folder != to_select || this.unified_active) {
             if (this.unified_active) {
                 stop_unified();
             }
@@ -993,6 +995,7 @@ public class Application.MainWindow :
             Gee.Collection.empty<Geary.App.ConversationMonitor>(), false
         );
         this.conversation_list_view.set_filter_mode(ALL);
+        this.filter_bar.set_active_mode(ALL);
     }
 
     /**
@@ -1121,6 +1124,7 @@ public class Application.MainWindow :
     /** Displays an infobar in the window. */
     public void show_info_bar(Components.InfoBar info_bar) {
         if (!this.info_bars.has_current) {
+            info_bar.response.connect(on_info_bar_response);
             this.info_bars.add(info_bar);
         }
     }
@@ -2609,6 +2613,13 @@ public class Application.MainWindow :
             }
         } else {
             this.conversation_list_headerbar.back_button.visible = false;
+        }
+    }
+
+    private void on_info_bar_response(Components.InfoBar info_bar,
+                                      int response) {
+        if (response == Gtk.ResponseType.CLOSE) {
+            info_bar.revealed = false;
         }
     }
 
