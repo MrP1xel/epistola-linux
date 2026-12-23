@@ -153,6 +153,11 @@ client_vala_sources = files(
   'sidebar/sidebar-entry.vala',
   'sidebar/sidebar-tree.vala',
 
+  'parcels/parcel.vala',
+  'parcels/parcel-notice.vala',
+  'parcels/parcels-pane.vala',
+  'parcels/parcels-store.vala',
+
   'util/util-cache.vala',
   'util/util-contact.vala',
   'util/util-date.vala',

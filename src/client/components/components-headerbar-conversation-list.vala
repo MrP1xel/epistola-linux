@@ -21,6 +21,9 @@ public class Components.ConversationListHeaderBar : Hdy.HeaderBar {
     public bool search_open { get; set; default = false; }
     public bool selection_open { get; set; default = false; }
 
+    /** Whether several conversations can be selected. */
+    public bool can_select { get; set; default = true; }
+
     [GtkChild] private unowned Gtk.ToggleButton search_button;
     [GtkChild] private unowned Gtk.ToggleButton selection_button;
     [GtkChild] public unowned Gtk.Button back_button;
@@ -39,6 +42,9 @@ public class Components.ConversationListHeaderBar : Hdy.HeaderBar {
             "selection-open",
             this.selection_button, "active",
             SYNC_CREATE | BIDIRECTIONAL
+        );
+        this.bind_property(
+            "can-select", this.selection_button, "visible", SYNC_CREATE
         );
     }
 }

@@ -420,6 +420,12 @@ public class Application.MainWindow :
     private bool unified_active = false;
     private GLib.Cancellable unified_cancellable = new GLib.Cancellable();
     private Components.ConversationListFilterBar filter_bar;
+
+    // Parcels of all accounts, and the pane that takes the place of
+    // the conversation list to show them
+    private Parcels.Store parcels = new Parcels.Store();
+    private Parcels.Pane parcels_pane;
+    private bool parcels_active = false;
     [GtkChild] private unowned Components.PaneBin folder_pane;
     [GtkChild] private unowned Components.PaneHandle folder_pane_handle;
     [GtkChild] private unowned Components.PaneBin conversation_list_pane;
@@ -720,6 +726,7 @@ public class Application.MainWindow :
             );
         }
         this.update_ui_timeout.reset();
+        this.parcels.clear();
         Gtk.Settings.get_default().notify["gtk-decoration-layout"].disconnect(
             on_gtk_decoration_layout_changed
         );
@@ -937,9 +944,12 @@ public class Application.MainWindow :
     /**
      * Shows the conversations of several folders, from any account,
      * in a single list where each row shows its account. With a null
-     * title, this is the unified mailbox of unread email.
+     * title, this is the unified mailbox of unread email. As parcels,
+     * that list is hidden behind the one of parcels.
      */
-    private async void show_merged(Gee.List<Geary.Folder> folders, string? title) {
+    private async void show_merged(Gee.List<Geary.Folder> folders,
+                                   string? title,
+                                   bool as_parcels = false) {
         yield select_folder(null, true);
         if (folders.is_empty) {
             return;
@@ -961,6 +971,11 @@ public class Application.MainWindow :
         Geary.Folder first = folders.get(0);
         this.unified_active = true;
         this.merged_title = title;
+        this.parcels_active = as_parcels;
+        if (as_parcels) {
+            this.parcels_pane.reset();
+        }
+        update_parcels_visible();
         this.selected_folder = first;
         select_account(first.account);
         this.conversation_list_view.set_monitors(this.unified_monitors, true);
@@ -982,6 +997,72 @@ public class Application.MainWindow :
 
     private string? merged_title = null;
 
+    /**
+     * Shows the parcels of every account in place of the conversation
+     * list. Their conversations are still loaded in that list, hidden,
+     * so that the one being read has all of its usual actions.
+     */
+    internal async void show_parcels() {
+        if (this.parcels_active) {
+            return;
+        }
+        yield show_merged(
+            this.parcels.new_folders(),
+            // Translators: Name of the mailbox of parcels in the sidebar
+            _("Parcels"),
+            true
+        );
+    }
+
+    private void update_parcels_visible() {
+        this.parcels_pane.visible = this.parcels_active;
+        this.conversation_list_view.visible = !this.parcels_active;
+        this.filter_bar.visible = !this.parcels_active;
+        this.conversation_list_headerbar.can_select = !this.parcels_active;
+        this.conversation_list_view.inhibit_autoselect = this.parcels_active;
+    }
+
+    private async void show_parcel_email(Parcels.Parcel parcel,
+                                         Geary.EmailIdentifier id) {
+        var cancellable = this.unified_cancellable;
+        foreach (var monitor in this.unified_monitors) {
+            if (monitor.base_folder.account != parcel.account) {
+                continue;
+            }
+            Geary.App.Conversation? conversation =
+                monitor.get_by_email_identifier(id);
+            if (conversation == null) {
+                // Older than what is loaded at first
+                try {
+                    yield monitor.load_email(
+                        Geary.Collection.single(id), cancellable
+                    );
+                } catch (GLib.Error err) {
+                    debug("Could not load the email of a parcel: %s", err.message);
+                }
+                conversation = monitor.get_by_email_identifier(id);
+            }
+            if (conversation != null && !cancellable.is_cancelled()) {
+                // The same as a click on its row in the list
+                this.conversation_list_view.select_conversations(
+                    Geary.Collection.single(conversation)
+                );
+                on_conversation_activated(conversation, 1);
+                ConversationListBox? current = this.conversation_viewer.current_list;
+                if (current != null && current.conversation == conversation) {
+                    current.scroll_to_messages(Geary.Collection.single(id));
+                }
+            }
+            break;
+        }
+    }
+
+    private void update_parcels_count() {
+        this.smart_mailboxes.set_parcels_count(
+            this.parcels.get_active(new GLib.DateTime.now_local()).size
+        );
+    }
+
     private void stop_unified() {
         this.unified_cancellable.cancel();
         foreach (var monitor in this.unified_monitors) {
@@ -990,6 +1071,8 @@ public class Application.MainWindow :
         }
         this.unified_monitors.clear();
         this.unified_active = false;
+        this.parcels_active = false;
+        update_parcels_visible();
         this.selected_folder = null;
         this.conversation_list_view.set_monitors(
             Gee.Collection.empty<Geary.App.ConversationMonitor>(), false
@@ -1567,6 +1650,14 @@ public class Application.MainWindow :
             this.conversation_list_view, true, true, 0
         );
 
+        this.conversation_list_view.set_parcels(this.parcels);
+        this.parcels_pane = new Parcels.Pane(this.parcels);
+        this.parcels_pane.no_show_all = true;
+        this.parcels_pane.email_activated.connect((parcel, id) => {
+            this.show_parcel_email.begin(parcel, id);
+        });
+        this.conversation_list_box.pack_start(this.parcels_pane, true, true, 0);
+
         // Conversation viewer
         this.conversation_viewer = new ConversationViewer(
             this.application.config
@@ -1619,10 +1710,17 @@ public class Application.MainWindow :
         );
         this.smart_mailboxes.mailbox_requested.connect((name) => {
             this.show_smart_mailbox.begin(name);
+            go_to_next_pane(true);
         });
         this.smart_mailboxes.unified_requested.connect(() => {
             this.show_unified_unread.begin();
+            go_to_next_pane(true);
         });
+        this.smart_mailboxes.parcels_requested.connect(() => {
+            this.show_parcels.begin();
+            go_to_next_pane(true);
+        });
+        this.parcels.changed.connect(update_parcels_count);
         this.smart_mailboxes.entries_changed.connect(rebuild_mailbox_counts);
         this.folder_box.pack_start(this.smart_mailboxes, false, false, 0);
         this.folder_box.reorder_child(this.smart_mailboxes, 2);
@@ -1809,6 +1907,10 @@ public class Application.MainWindow :
             }
 
             this.conversation_list_view.refresh_times();
+            if (this.parcels_active) {
+                this.parcels_pane.update();
+            }
+            update_parcels_count();
         }
     }
 
@@ -1874,6 +1976,7 @@ public class Application.MainWindow :
                 continue;
             }
             this.counted_accounts.add(context.account);
+            this.parcels.add_account(context.account);
             foreach (var item in this.smart_mailboxes.get_entries()) {
                 string name, query;
                 item.get("(ss)", out name, out query);
@@ -2240,8 +2343,10 @@ public class Application.MainWindow :
         // refreshed opportunistically whenever the headerbar is
         update_unified_mailbox_counts();
         this.smart_mailboxes.set_active(
-            this.unified_active ? this.merged_title : null,
-            this.unified_active && this.merged_title == null
+            this.unified_active && !this.parcels_active
+                ? this.merged_title : null,
+            this.unified_active && this.merged_title == null,
+            this.parcels_active
         );
         if (this.unified_active) {
             // Translators: Title of the unified mailbox of unread email
@@ -2675,6 +2780,7 @@ public class Application.MainWindow :
             push_mailbox_count(name);
         }
         this.counted_accounts.remove(account.account);
+        this.parcels.remove_account(account.account);
         this.remove_account.begin(account, to_select);
     }
 

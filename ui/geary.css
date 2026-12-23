@@ -751,3 +751,128 @@ treeview.view.sidebar:drop(active).after {
   margin-top: 30px;
   opacity: 0.65;
 }
+
+/* State of a parcel, in the conversation list */
+.epistola-parcel-pill {
+  background-color: #fff3d1;
+  border: 1px solid #e6c878;
+  border-radius: 999px;
+  padding: 2px 8px;
+  margin: 2px 0;
+}
+row.conversation-list .epistola-parcel-pill label,
+row.conversation-list:selected .epistola-parcel-pill label {
+  color: #6b4500;
+  font-size: 0.8em;
+  font-weight: bold;
+  margin: 0;
+}
+.epistola-parcel-step {
+  min-width: 9px;
+  min-height: 5px;
+  border-radius: 3px;
+  background-color: rgba(107, 69, 0, 0.18);
+}
+.epistola-parcel-step.epistola-reached {
+  background-color: #e8890c;
+}
+.epistola-parcel-pill.epistola-delivered {
+  background-color: #dcf3e5;
+  border-color: #8fcfa9;
+}
+row.conversation-list .epistola-parcel-pill.epistola-delivered label {
+  color: #0f5132;
+}
+.epistola-delivered .epistola-parcel-step.epistola-reached {
+  background-color: #198754;
+}
+.epistola-parcel-pill.epistola-delayed {
+  background-color: #fde2df;
+  border-color: #eba69f;
+}
+row.conversation-list .epistola-parcel-pill.epistola-delayed label {
+  color: #8a1c12;
+}
+.epistola-delayed .epistola-parcel-step.epistola-reached {
+  background-color: #d13b2e;
+}
+.epistola-parcel-pill.epistola-cancelled {
+  background-color: #e9e9e9;
+  border-color: #c4c4c4;
+}
+row.conversation-list .epistola-parcel-pill.epistola-cancelled label {
+  color: #444444;
+}
+
+/* Mailbox of parcels */
+.epistola-parcels list {
+  background-color: transparent;
+}
+.epistola-parcels row {
+  padding: 10px 12px;
+  margin: 1px 6px;
+  border-radius: 10px;
+  border-bottom: 1px solid alpha(currentColor, 0.08);
+}
+.epistola-parcels row:hover {
+  background-color: alpha(currentColor, 0.05);
+}
+.epistola-parcels row.geary-active {
+  background-color: alpha(@theme_selected_bg_color, 0.2);
+}
+.epistola-parcels-title {
+  font-weight: bold;
+  font-size: 1.1em;
+  padding: 10px 18px 4px 18px;
+}
+.epistola-parcels-history {
+  margin-top: 12px;
+  padding-left: 12px;
+}
+.epistola-parcels-history .epistola-parcels-title {
+  padding: 6px;
+  font-size: 1em;
+}
+.epistola-parcels-note {
+  padding: 4px 18px;
+}
+.epistola-parcel-carrier {
+  font-weight: bold;
+}
+.epistola-parcel-badge {
+  background-color: #fff3d1;
+  border: 1px solid #e6c878;
+  color: #6b4500;
+  border-radius: 8px;
+  padding: 1px 8px;
+  font-size: 0.85em;
+  font-weight: bold;
+}
+.epistola-parcel-badge.epistola-delivered {
+  background-color: #dcf3e5;
+  border-color: #8fcfa9;
+  color: #0f5132;
+}
+.epistola-parcel-badge.epistola-delayed {
+  background-color: #fde2df;
+  border-color: #eba69f;
+  color: #8a1c12;
+}
+.epistola-parcel-badge.epistola-cancelled {
+  background-color: #e9e9e9;
+  border-color: #c4c4c4;
+  color: #444444;
+}
+.epistola-parcel-tracker label {
+  font-size: 0.8em;
+}
+.epistola-parcel-tracker label.epistola-reached {
+  font-weight: bold;
+}
+.epistola-parcel-emails {
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+.epistola-parcel-emails link {
+  color: inherit;
+}

@@ -33,6 +33,7 @@ Ce document décrit ce qui a été modifié par rapport au paquet officiel d'Ubu
 - [28. Signatures, comptes repliés au lancement](#28-signatures-comptes-repliés-au-lancement)
 - [29. Email refusé : ne plus bloquer la boîte d'envoi](#29-email-refusé--ne-plus-bloquer-la-boîte-denvoi)
 - [30. Geary devient Epistola](#30-geary-devient-epistola)
+- [31. Suivi des colis](#31-suivi-des-colis)
 - [4. Empaquetage](#4-empaquetage)
 - [Fichiers modifiés](#fichiers-modifiés)
 
@@ -572,6 +573,21 @@ Vérifié avec de faux comptes sur une session séparée, Geary fermé puis ouve
 **Fenêtre « À propos » (1.1.1).** Le bouton **Nouveautés** ouvre `Dialogs.ChangelogDialog`, qui affiche `CHANGELOG.md`. Le fichier est inclus dans le programme à la compilation : il n'y a donc rien d'autre à mettre à jour à chaque version.
 
 **Fermeture de la connexion IMAP (1.1.1).** Un serveur peut répondre avant la fin de l'appel asynchrone qui a envoyé la commande. Fermer la connexion à ce moment échouait (« Stream has outstanding operation »), ce qui faisait parfois échouer les tests du moteur. `Imap.Serializer` attend maintenant la fin de l'envoi avant de fermer. Ce défaut vient de Geary.
+
+## 31. Suivi des colis
+
+Le code est dans `src/client/parcels/` :
+
+- `parcel-notice.vala` lit un email. L'expéditeur (son vrai domaine, pas le nom affiché) et l'objet suffisent à savoir s'il parle d'un colis et à quelle étape. Le corps donne le numéro de commande ou de suivi, et la date. « Demain » ou « vendredi » se comptent depuis la réception de l'email. **Pour ajouter un transporteur**, une ligne dans `senders` suffit.
+- `parcel.vala` regroupe les emails : même numéro et même produit, car une commande peut partir en plusieurs colis. Le nom du produit est comparé par son début, car Amazon le coupe dans les objets.
+- `parcels-store.vala` garde les colis à jour, avec un dossier de recherche par compte (`Geary.App.SearchFolder`). Le corps n'est lu que pour les emails reconnus, dans la base locale, et une seule fois.
+- `parcels-pane.vala` contient la pastille de la liste et la boîte « Colis ».
+
+La boîte « Colis » prend la place de la liste des emails, qui reste chargée mais cachée : l'email ouvert garde ainsi tous ses boutons. L'ouverture automatique du premier email y est désactivée, car elle marquerait comme lu un email que personne n'a choisi.
+
+`SearchFolder.show_matches` évite de surligner « amazon.fr » dans les emails ouverts depuis cette boîte.
+
+Les tests sont dans `test/client/parcels/parcels-test.vala`. Les objets et phrases d'Amazon viennent d'une configuration publique pour Home Assistant (Dam29830/ha-ma-maison-cards) ; ceux des transporteurs sont des formules générales, à compléter avec de vrais emails.
 
 ## 4. Empaquetage
 

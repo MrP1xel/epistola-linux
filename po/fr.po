@@ -4696,3 +4696,84 @@ msgstr "Il est toujours dans la boîte d’envoi : supprimez-le, sinon Epistola 
 
 msgid "Based on Geary, by the Geary Development Team."
 msgstr "Basé sur Geary, de l’équipe de développement de Geary."
+
+msgid "Ordered"
+msgstr "Commandé"
+
+msgid "Shipped"
+msgstr "Expédié"
+
+msgid "Out for delivery"
+msgstr "En livraison"
+
+msgid "To pick up"
+msgstr "À retirer"
+
+msgid "Delivered"
+msgstr "Livré"
+
+msgid "Cancelled"
+msgstr "Annulé"
+
+msgid "Parcel %s"
+msgstr "Colis %s"
+
+msgid "Parcel"
+msgstr "Colis"
+
+msgid "Parcels"
+msgstr "Colis"
+
+msgid "Parcel delayed"
+msgstr "Colis retardé"
+
+msgid "Parcel shipped"
+msgstr "Colis expédié"
+
+msgid "Parcel to pick up"
+msgstr "Colis à retirer"
+
+msgid "Parcel delivered"
+msgstr "Colis livré"
+
+msgid "Parcel on its way"
+msgstr "Colis en route"
+
+msgid "%s · Before %s"
+msgstr "%s · Avant %s"
+
+msgid "%s · Delivery %s"
+msgstr "%s · Livraison %s"
+
+msgid "today"
+msgstr "aujourd’hui"
+
+msgid "tomorrow"
+msgstr "demain"
+
+msgid "Parcels on their way"
+msgstr "Colis en cours"
+
+msgid "No parcel on its way. They appear here when Amazon or a carrier writes to you."
+msgstr "Aucun colis en route. Ils apparaissent ici quand Amazon ou un transporteur vous écrit."
+
+msgid "History (%d)"
+msgstr "Historique (%d)"
+
+msgid "Delayed"
+msgstr "Retardé"
+
+msgid "Deliveries announced by Amazon and carriers"
+msgstr "Livraisons annoncées par Amazon et les transporteurs"
+
+msgid "%d email: %s"
+msgid_plural "%d emails: %s"
+msgstr[0] "%d mail : %s"
+msgstr[1] "%d mails regroupés : %s"
+
+msgctxt "Delivery day"
+msgid "%b %-e"
+msgstr "le %-e %b"
+
+msgid "Before %s"
+msgstr "Avant %s"

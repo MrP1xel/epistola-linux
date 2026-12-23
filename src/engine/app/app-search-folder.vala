@@ -120,6 +120,14 @@ public class Geary.App.SearchFolder :
     private GLib.Cancellable executing = new GLib.Cancellable();
 
 
+    /**
+     * Whether the words searched for are worth pointing out in email.
+     *
+     * Turned off when nobody typed them, such as a list of senders.
+     */
+    public bool show_matches { get; set; default = true; }
+
+
     public SearchFolder(Account account, FolderRoot root) {
         this._account = account;
         this._properties = new FolderPropertiesImpl(0, 0);

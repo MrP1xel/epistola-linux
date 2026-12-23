@@ -30,6 +30,14 @@ internal class ConversationList.Row : Gtk.ListBoxRow {
     [GtkChild] unowned Gtk.Image flagged_icon;
     [GtkChild] unowned Gtk.Box buttons;
 
+    // State of the parcel the conversation is about, in place of the
+    // preview: for these emails, it would only be links
+    private Parcels.Store? parcels;
+    private Parcels.Pill? parcel_pill = null;
+
+    /** Whether previews are enabled in the preferences. */
+    public bool show_preview { get; set; default = true; }
+
     // Local patch (geary-customized): "Important" tag
     private Gtk.Button important_button;
 
@@ -53,14 +61,17 @@ internal class ConversationList.Row : Gtk.ListBoxRow {
 
     internal Row(Application.Configuration config,
                  Geary.App.Conversation conversation,
-                 bool selection_mode_enabled) {
+                 bool selection_mode_enabled,
+                 Parcels.Store? parcels = null) {
         this.config = config;
         this.conversation = conversation;
+        this.parcels = parcels;
 
         conversation.email_flags_changed.connect(update_flags);
 
         config.bind(Application.Configuration.DISPLAY_PREVIEW_KEY,
-                    this.preview_row, "visible");
+                    this, "show-preview", GLib.SettingsBindFlags.GET);
+        this.notify["show-preview"].connect(update_parcel);
 
         if (selection_mode_enabled) {
             set_selection_enabled(true);
@@ -176,8 +187,28 @@ internal class ConversationList.Row : Gtk.ListBoxRow {
             this.count_badge.hide();
         }
 
+        update_parcel();
         update_flags(null);
 
+    }
+
+    /** Shows the state of the parcel, if any, or else the preview. */
+    internal void update_parcel() {
+        Parcels.Parcel? parcel = (this.parcels != null)
+            ? this.parcels.get_for_conversation(this.conversation) : null;
+        if (parcel != null) {
+            if (this.parcel_pill == null) {
+                this.parcel_pill = new Parcels.Pill();
+                this.preview_row.pack_start(this.parcel_pill, true, true, 0);
+                this.preview_row.reorder_child(this.parcel_pill, 0);
+            }
+            this.parcel_pill.update(parcel, new GLib.DateTime.now_local());
+        } else if (this.parcel_pill != null) {
+            this.parcel_pill.destroy();
+            this.parcel_pill = null;
+        }
+        this.preview.visible = (parcel == null);
+        this.preview_row.visible = (parcel != null || this.show_preview);
     }
 
     internal void set_selection_enabled(bool enabled) {

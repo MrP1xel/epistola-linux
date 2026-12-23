@@ -21,6 +21,7 @@
 **Organisation**
 - des [boîtes intelligentes](#boîtes-intelligentes), qui sont des recherches enregistrées sur tous les comptes, avec leurs compteurs ;
 - une boîte [« Tous les non lus »](#boîte-unifiée--tous-les-non-lus-) qui réunit tous les comptes ;
+- le [suivi des colis](#suivi-des-colis) d'Amazon et des transporteurs, dans la liste et dans une boîte « Colis » ;
 - les boîtes, les dossiers et les comptes [déplaçables par glisser-déposer](#réorganiser-les-dossiers) ;
 - un [tag « Important » et des filtres](#tag--important--et-filtre-de-la-liste) au-dessus de la liste.
 
@@ -239,6 +240,14 @@ La liste des conversations reprend la présentation d'Apple Mail : expéditeur e
 ### Boîte unifiée « Tous les non lus »
 
 En tête de la section **Boîtes intelligentes**, l'entrée **Tous les non lus** réunit les emails non lus de **tous vos comptes** dans une seule liste. Chaque email y porte une **barre de couleur** et une **étiquette au nom de son compte** ; passez la souris sur l'étiquette pour voir l'adresse. Répondre, archiver ou supprimer agit toujours sur le compte de l'email. Les non lus anciens sont cherchés sur le serveur : la première ouverture peut prendre une dizaine de secondes. Aucun email ne s'ouvre tout seul dans cette liste, car il serait marqué comme lu.
+
+### Suivi des colis
+
+Les emails de livraison affichent une pastille à la place de l'aperçu : l'état actuel du colis, le jour prévu et quatre traits pour les étapes (commandé, expédié, en livraison, livré).
+
+La boîte **Colis**, sous « Tous les non lus », réunit les colis de tous vos comptes, la prochaine livraison en premier. Les emails d'une même commande sont regroupés : cliquez sur un colis pour ouvrir le dernier, ou sur une étape pour ouvrir le sien. Les colis livrés, annulés ou sans nouvelles depuis 30 jours passent dans **Historique**, qui remonte à 120 jours.
+
+Sont reconnus : Amazon, Colissimo, La Poste, Chronopost, Mondial Relay, Relais Colis, Colis Privé, DPD, GLS, UPS, DHL, FedEx et TNT. Tout est lu dans vos emails, sur votre ordinateur : Epistola ne contacte ni Amazon ni les transporteurs.
 
 ### Nouvel email dans sa propre fenêtre
 
