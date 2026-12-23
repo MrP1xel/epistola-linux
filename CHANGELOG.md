@@ -2,6 +2,15 @@
 
 Toutes les différences avec [Geary](https://gitlab.gnome.org/GNOME/geary) 44.1 (paquet Ubuntu `44.1-2build2`), de la plus récente à la plus ancienne. Le détail technique est dans [docs/CHANGEMENTS.md](docs/CHANGEMENTS.md), et les nouveautés de Geary lui-même dans [docs/geary/NEWS](docs/geary/NEWS).
 
+## 1.2.0 (23 décembre 2026)
+
+### Ajouté
+- **Suivi des colis dans la liste** : les emails de livraison d'Amazon et des transporteurs affichent où en est le colis et le jour prévu (« Colis expédié · Livraison demain ») à la place de l'aperçu.
+- Boîte **Colis** dans les boîtes intelligentes : les colis en cours de tous les comptes, par date de livraison, avec leurs étapes et leurs emails regroupés par commande. Les colis livrés vont dans l'historique.
+
+### Corrigé
+- Dans une fenêtre étroite, choisir une boîte intelligente affiche sa liste. Il fallait sinon y aller à la main.
+
 ## 1.1.1 (23 décembre 2026)
 
 ### Ajouté

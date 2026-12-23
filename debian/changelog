@@ -1,3 +1,12 @@
+epistola (1.2.0) noble; urgency=medium
+
+  * Show the state of parcels in the conversation list, for email from
+    Amazon and carriers.
+  * Add a mailbox of the parcels of every account.
+  * Show the list of a smart mailbox once chosen in a narrow window.
+
+ -- MrP1xel <MrP1xel@users.noreply.github.com>  Wed, 23 Dec 2026 20:40:00 +0100
+
 epistola (1.1.1) noble; urgency=medium
 
   * Show the changes made in each version from the About window.

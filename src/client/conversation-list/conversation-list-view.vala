@@ -121,7 +121,31 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
         this.list.foreach((child) => {
             var row = (Row) child;
             row.refresh_time();
+            // "tomorrow" becomes "today" at midnight
+            row.update_parcel();
         });
+    }
+
+    private Parcels.Store? parcels = null;
+
+    /** Sets where rows find the state of the parcels. */
+    internal void set_parcels(Parcels.Store parcels) {
+        this.parcels = parcels;
+        parcels.changed.connect(() => {
+            this.list.foreach((child) => {
+                ((Row) child).update_parcel();
+            });
+        });
+    }
+
+    /**
+     * Whether conversations are never opened on their own, whatever
+     * the preferences say.
+     */
+    internal bool inhibit_autoselect { get; set; default = false; }
+
+    private bool can_autoselect {
+        get { return this.config.autoselect && !this.inhibit_autoselect; }
     }
 
     // -------------------
@@ -204,7 +228,9 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
 
     private Gtk.Widget row_factory(Object convo_obj) {
         var convo = (Geary.App.Conversation) convo_obj;
-        var row = new Row(config, convo, this.selection_mode_enabled);
+        var row = new Row(
+            config, convo, this.selection_mode_enabled, this.parcels
+        );
         if (this.show_account) {
             row.show_account();
         }
@@ -747,7 +773,7 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
         maybe_load_more_filtered();
         // Local patch (geary-customized): opening an email marks it as
         // read, so each visit to a list of unread email would use one up
-        if (this.config.autoselect &&
+        if (this.can_autoselect &&
             this.filter_mode != FilterMode.UNREAD &&
             !this.should_inhibit_autoactivate &&
             this.list.get_selected_rows().length() == 0) {
@@ -770,13 +796,13 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
      */
     private void on_conversations_removed(bool start) {
         // Before model update, just find a conversation
-        if (this.config.autoselect && start) {
+        if (this.can_autoselect && start) {
             this.to_restore_row = get_next_conversation();
         // If in selection mode, leaving will do the job
         } else if (this.selection_mode_enabled) {
             this.selection_mode_enabled = false;
         // Set next conversation
-        } else if (this.config.autoselect &&
+        } else if (this.can_autoselect &&
                    this.list.get_selected_rows().length() == 0) {
             restore_row();
         }

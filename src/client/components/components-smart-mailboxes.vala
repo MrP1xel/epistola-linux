@@ -25,6 +25,9 @@ public class Components.SmartMailboxes : Gtk.Box {
     /** The unified mailbox of all unread email was chosen. */
     public signal void unified_requested();
 
+    /** The mailbox of parcels was chosen. */
+    public signal void parcels_requested();
+
     /**
      * Local patch (geary-customized): fired whenever the list of
      * smart mailboxes, or their order, changes, so the counts can be
@@ -33,6 +36,10 @@ public class Components.SmartMailboxes : Gtk.Box {
     public signal void entries_changed();
 
     private const string UNIFIED_COLOR_KEY = "__unified_unread__";
+    private const string PARCELS_COLOR_KEY = "__parcels__";
+
+    // Rows above the saved searches, which can't be moved
+    private const int FIXED_ROWS = 2;
 
     private GLib.Settings settings;
     private Gtk.ListBox list = new Gtk.ListBox();
@@ -42,6 +49,7 @@ public class Components.SmartMailboxes : Gtk.Box {
     // Local patch (geary-customized): counts of the unified mailbox row
     private Gtk.Label unified_total_label;
     private Gtk.Label unified_unread_label;
+    private Gtk.Label parcels_label;
 
     /** The search entry, used to pre-fill new smart mailboxes. */
     private Gtk.Entry? search_entry;
@@ -99,6 +107,10 @@ public class Components.SmartMailboxes : Gtk.Box {
         this.list.row_activated.connect((row) => {
             if (row.get_data<bool>("unified")) {
                 unified_requested();
+                return;
+            }
+            if (row.get_data<bool>("parcels")) {
+                parcels_requested();
                 return;
             }
             string? name = row.get_data<string>("name");
@@ -165,6 +177,7 @@ public class Components.SmartMailboxes : Gtk.Box {
             this.list.remove(child);
         }
         this.list.add(new_unified_row());
+        this.list.add(new_parcels_row());
         int index = 0;
         foreach (var item in load()) {
             string name, query;
@@ -173,9 +186,10 @@ public class Components.SmartMailboxes : Gtk.Box {
             index++;
         }
         this.list.show_all();
-        set_active(this.active_name, this.active_unified);
+        set_active(this.active_name, this.active_unified, this.active_parcels);
         // The unified row was rebuilt too: put its count back
         set_unified_counts(this.unified_total, this.unified_unread);
+        set_parcels_count(this.parcels_count);
         entries_changed();
     }
 
@@ -196,18 +210,28 @@ public class Components.SmartMailboxes : Gtk.Box {
         this.unified_total_label.hide();
     }
 
+    /** Sets the number of parcels on their way. */
+    public void set_parcels_count(int count) {
+        this.parcels_count = count;
+        this.parcels_label.label = count.to_string();
+        this.parcels_label.visible = (count > 0);
+    }
+
     /**
      * Highlights the mailbox being shown: a smart mailbox by name,
-     * the unified one, or none.
+     * the unified one, the parcels, or none.
      */
-    public void set_active(string? name, bool unified) {
+    public void set_active(string? name, bool unified, bool parcels) {
         // Compare with our own copy: the argument may be the previous
         // value of the field, which this assignment frees
         this.active_name = name;
         this.active_unified = unified;
+        this.active_parcels = parcels;
         foreach (Gtk.Widget child in this.list.get_children()) {
             bool active = child.get_data<bool>("unified")
                 ? unified
+                : child.get_data<bool>("parcels")
+                ? parcels
                 : (this.active_name != null &&
                    child.get_data<string>("name") == this.active_name);
             var style = child.get_style_context();
@@ -221,6 +245,8 @@ public class Components.SmartMailboxes : Gtk.Box {
 
     private string? active_name = null;
     private bool active_unified = false;
+    private bool active_parcels = false;
+    private int parcels_count = 0;
     private int unified_total = -1;
     private int unified_unread = -1;
 
@@ -292,28 +318,59 @@ public class Components.SmartMailboxes : Gtk.Box {
 
     /** The fixed first row: unread email of every account. */
     private Gtk.ListBoxRow new_unified_row() {
+        Gtk.Box counts = new_counts_box();
+        this.unified_total_label = counts.get_data<Gtk.Label>("total");
+        this.unified_unread_label = counts.get_data<Gtk.Label>("unread");
+        return new_fixed_row(
+            "unified",
+            // Translators: Name of the unified mailbox in the sidebar
+            _("All unread"),
+            // Translators: Tooltip of the unified mailbox in the sidebar
+            _("Unread email of all accounts together"),
+            "mail-unread-symbolic", UNIFIED_COLOR_KEY, counts
+        );
+    }
+
+    /** The fixed second row: parcels of every account. */
+    private Gtk.ListBoxRow new_parcels_row() {
+        Gtk.Box counts = new_counts_box();
+        this.parcels_label = counts.get_data<Gtk.Label>("unread");
+        return new_fixed_row(
+            "parcels",
+            // Translators: Name of the mailbox of parcels in the sidebar
+            _("Parcels"),
+            // Translators: Tooltip of the mailbox of parcels
+            _("Deliveries announced by Amazon and carriers"),
+            "package-x-generic-symbolic", PARCELS_COLOR_KEY, counts
+        );
+    }
+
+    /** A row above the saved searches, which can't be moved. */
+    private Gtk.ListBoxRow new_fixed_row(string type,
+                                         string name,
+                                         string tooltip,
+                                         string icon_name,
+                                         string color_key,
+                                         Gtk.Box counts) {
         var row = new Gtk.ListBoxRow();
-        row.set_data<bool>("unified", true);
-        // Translators: Tooltip of the unified mailbox in the sidebar
-        row.tooltip_text = _("Unread email of all accounts together");
+        row.set_data<bool>(type, true);
+        row.tooltip_text = tooltip;
 
         var box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 8);
 
         var icon = new Gtk.Image();
         var colors = FolderColors.get_default();
-        update_icon(icon, "mail-unread-symbolic", UNIFIED_COLOR_KEY);
+        update_icon(icon, icon_name, color_key);
         ulong handler = colors.changed.connect(() => {
-            update_icon(icon, "mail-unread-symbolic", UNIFIED_COLOR_KEY);
+            update_icon(icon, icon_name, color_key);
         });
         icon.destroy.connect(() => { colors.disconnect(handler); });
         box.pack_start(icon, false, false, 0);
 
-        // Translators: Name of the unified mailbox in the sidebar
-        string name = _("All unread");
         var press = new Gtk.GestureMultiPress(row);
         press.button = Gdk.BUTTON_SECONDARY;
         press.pressed.connect(() => {
-            var menu = colors.new_menu(this, UNIFIED_COLOR_KEY, name);
+            var menu = colors.new_menu(this, color_key, name);
             menu.attach_to_widget(row, null);
             menu.popup_at_pointer(null);
         });
@@ -324,9 +381,6 @@ public class Components.SmartMailboxes : Gtk.Box {
         label.ellipsize = Pango.EllipsizeMode.END;
         box.pack_start(label, true, true, 0);
 
-        var counts = new_counts_box();
-        this.unified_total_label = counts.get_data<Gtk.Label>("total");
-        this.unified_unread_label = counts.get_data<Gtk.Label>("unread");
         box.pack_end(counts, false, false, 0);
 
         row.add(box);
@@ -445,7 +499,7 @@ public class Components.SmartMailboxes : Gtk.Box {
             Gtk.drag_set_icon_surface(context, icon);
         });
         handle.drag_data_get.connect((widget, context, data, info, time) => {
-            int from_index = row.get_index() - 1;
+            int from_index = row.get_index() - FIXED_ROWS;
             uint8[] bytes = "%d".printf(from_index).data;
             data.set(data.get_target(), 8, bytes);
         });
@@ -490,12 +544,12 @@ public class Components.SmartMailboxes : Gtk.Box {
         Gtk.ListBoxRow? target = this.list.get_row_at_y(y);
         if (target == null) {
             // Below the last row
-            row = this.list.get_row_at_index(count);
+            row = this.list.get_row_at_index(count - 1 + FIXED_ROWS);
             above = false;
             position = count;
-        } else if (target.get_data<bool>("unified")) {
-            // The unified mailbox stays first
-            row = this.list.get_row_at_index(1);
+        } else if (target.get_index() < FIXED_ROWS) {
+            // These stay first
+            row = this.list.get_row_at_index(FIXED_ROWS);
             above = true;
             position = 0;
         } else {
@@ -503,7 +557,7 @@ public class Components.SmartMailboxes : Gtk.Box {
             target.get_allocation(out alloc);
             row = target;
             above = (y < alloc.y + alloc.height / 2);
-            position = target.get_index() - 1 + (above ? 0 : 1);
+            position = target.get_index() - FIXED_ROWS + (above ? 0 : 1);
         }
         return row != null;
     }

@@ -311,7 +311,7 @@ public class ConversationViewer : Gtk.Stack, Geary.BaseInterface {
         var query = get_find_search_query(conversation.base_folder.account);
         if (query == null) {
             var search_folder = conversation.base_folder as Geary.App.SearchFolder;
-            if (search_folder != null) {
+            if (search_folder != null && search_folder.show_matches) {
                 query = search_folder.query;
             }
         }
@@ -473,7 +473,7 @@ public class ConversationViewer : Gtk.Stack, Geary.BaseInterface {
                     as Geary.App.SearchFolder
                 );
                 this.conversation_find_undo.reset();
-                if (search_folder != null) {
+                if (search_folder != null && search_folder.show_matches) {
                     Geary.SearchQuery? query = search_folder.query;
                     if (query != null) {
                         this.current_list.search.highlight_matching_email.begin(
