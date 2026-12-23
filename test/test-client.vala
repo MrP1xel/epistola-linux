@@ -53,6 +53,7 @@ int main(string[] args) {
     client.add_suite(new Application.CertificateManagerTest().suite);
     client.add_suite(new Application.ClientTest().suite);
     client.add_suite(new Application.ConfigurationTest().suite);
+    client.add_suite(new Components.InfoBarStackTest().suite);
     client.add_suite(new Components.WebViewTest().suite);
     client.add_suite(new Components.ValidatorTest().suite);
     client.add_suite(new Composer.WebViewTest().suite);

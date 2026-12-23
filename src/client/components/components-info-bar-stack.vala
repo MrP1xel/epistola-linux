@@ -212,10 +212,10 @@ public class Components.InfoBarStack : Gtk.Frame, Geary.BaseInterface {
             this.visible = true;
             base.add(next);
             next.revealed = true;
+            next.notify["revealed"].connect(on_revealed);
         } else if (current != null && next != current) {
             // Currently showing an info bar but should be showing
-            // something else, so start hiding it
-            current.notify["revealed"].connect(on_revealed);
+            // something else, so hide it. This calls on_revealed.
             current.revealed = false;
         } else if (current == null && next == null) {
             // Not currently showing anything and there's nothing to
@@ -239,10 +239,15 @@ public class Components.InfoBarStack : Gtk.Frame, Geary.BaseInterface {
     }
 
     private void on_revealed(GLib.Object target, GLib.ParamSpec param) {
-        var info_bar = target as Components.InfoBar;
-        target.notify["revealed"].disconnect(on_revealed);
-        base.remove(info_bar);
-        remove(info_bar);
+        var info_bar = (Components.InfoBar) target;
+        if (!info_bar.revealed) {
+            // Info bars can also hide themselves, e.g. when closed, so
+            // always drop them here, then show the next one, if any
+            info_bar.notify["revealed"].disconnect(on_revealed);
+            base.remove(info_bar);
+            this.available.remove(info_bar);
+            update();
+        }
     }
 
 }

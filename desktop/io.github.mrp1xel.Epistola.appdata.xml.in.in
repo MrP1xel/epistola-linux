@@ -60,6 +60,11 @@
   <translation type="gettext">epistola</translation>
 
   <releases>
+    <release version="1.0.1" date="2026-12-23">
+      <description>
+        <p>Fixes the message about a refused email, which could not be closed.</p>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-12-23">
       <description>
         <p>First version of Epistola, based on Geary 44.1.</p>

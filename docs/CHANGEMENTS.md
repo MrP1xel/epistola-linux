@@ -544,6 +544,8 @@ Un refus définitif (code 5xx) de l'expéditeur, d'un destinataire ou du contenu
 
 Les refus temporaires (4xx) et les problèmes de connexion se comportent comme avant.
 
+**Fermeture du message (1.0.1).** La croix de `Components.InfoBar` émet seulement `response`, et rien n'écoutait celui de ce message. `MainWindow.show_info_bar()` masque maintenant le message fermé. De plus, `Components.InfoBarStack` gardait en mémoire un message qui se masquait lui-même, ce qui empêchait les suivants de s'afficher : il le retire désormais.
+
 ## 30. Geary devient Epistola
 
 **Noms.** Le programme, le paquet et les dossiers s'appellent `epistola`, et l'identifiant de l'application est `io.github.mrp1xel.Epistola`. Rien n'est partagé avec Geary, donc les deux s'installent ensemble. Les noms internes du code (`Geary.*`, `geary.css`, `/org/gnome/Geary` pour les ressources) sont gardés : ils ne se voient pas, et facilitent la reprise de corrections de Geary. Les traductions suivent le nouveau nom, et les mentions de l'équipe de Geary restent.

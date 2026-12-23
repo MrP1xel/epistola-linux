@@ -2,6 +2,12 @@
 
 Toutes les différences avec [Geary](https://gitlab.gnome.org/GNOME/geary) 44.1 (paquet Ubuntu `44.1-2build2`), de la plus récente à la plus ancienne. Le détail technique est dans [docs/CHANGEMENTS.md](docs/CHANGEMENTS.md), et les nouveautés de Geary lui-même dans [docs/geary/NEWS](docs/geary/NEWS).
 
+## 1.0.1 (23 décembre 2026)
+
+### Corrigé
+- La croix ferme maintenant le message affiché en bas de la fenêtre quand un email est refusé. Elle n'avait aucun effet.
+- Après la fermeture d'un message d'erreur en bas de la fenêtre, les suivants s'affichent de nouveau.
+
 ## 1.0.0 : première version d'Epistola (23 décembre 2026)
 
 ### Ajouté

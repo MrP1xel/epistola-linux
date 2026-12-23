@@ -1121,6 +1121,7 @@ public class Application.MainWindow :
     /** Displays an infobar in the window. */
     public void show_info_bar(Components.InfoBar info_bar) {
         if (!this.info_bars.has_current) {
+            info_bar.response.connect(on_info_bar_response);
             this.info_bars.add(info_bar);
         }
     }
@@ -2609,6 +2610,13 @@ public class Application.MainWindow :
             }
         } else {
             this.conversation_list_headerbar.back_button.visible = false;
+        }
+    }
+
+    private void on_info_bar_response(Components.InfoBar info_bar,
+                                      int response) {
+        if (response == Gtk.ResponseType.CLOSE) {
+            info_bar.revealed = false;
         }
     }
 
