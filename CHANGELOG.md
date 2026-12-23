@@ -2,6 +2,11 @@
 
 Toutes les différences avec [Geary](https://gitlab.gnome.org/GNOME/geary) 44.1 (paquet Ubuntu `44.1-2build2`), de la plus récente à la plus ancienne. Le détail technique est dans [docs/CHANGEMENTS.md](docs/CHANGEMENTS.md), et les nouveautés de Geary lui-même dans [docs/geary/NEWS](docs/geary/NEWS).
 
+## 1.2.1 (23 décembre 2026)
+
+### Modifié
+- Nouvelle icône : une enveloppe beige au sceau rouge, sans cadre.
+
 ## 1.2.0 (23 décembre 2026)
 
 ### Ajouté

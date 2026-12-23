@@ -31,6 +31,8 @@ colour_app_icon_dirs = [
   '24x24',
   '32x32',
   '48x48',
+  '64x64',
+  '128x128',
   '256x256',
   '512x512',
 ]
@@ -45,6 +47,15 @@ install_data(
   join_paths(scalable_dir, '@0@.svg'.format(geary_id)),
   install_dir: join_paths(data_dir, 'icons', scalable_dir),
 )
+
+foreach size_dir : colour_app_icon_dirs
+  app_icon_dir = join_paths('hicolor', size_dir, 'apps')
+  install_data(
+    join_paths(app_icon_dir, 'io.github.mrp1xel.Epistola.png'),
+    install_dir: join_paths(data_dir, 'icons', app_icon_dir),
+    rename: '@0@.png'.format(geary_id)
+  )
+endforeach
 
 symbolic_dir = join_paths('hicolor', 'symbolic', 'apps')
 
