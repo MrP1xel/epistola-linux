@@ -442,6 +442,7 @@ La boîte « Tous les non lus » (section 19) cherchait `is:unread` sur **tout l
 Présentation de la liste des conversations inspirée d'Apple Mail (fichiers `ui/geary.css` et `conversation-list-row.vala`, `conversation-list-row.ui`) :
 
 - **Expéditeur toujours en gras** ; l'objet est toujours en demi-gras ; seul un **petit point** (`media-record-symbolic`, 10px, coloré dans la couleur d'accentuation du thème) distingue un message non lu, au lieu d'un objet en gras conditionnel et d'une icône d'enveloppe.
+  - *Depuis la 1.0.2* : l'expéditeur et l'objet ne sont en gras que si le message est non lu.
 - **Aperçu sur 2 lignes**, toujours affiché à la même opacité adoucie (0,65), au lieu d'une ligne qui s'assombrissait seulement si non lu.
 - **Ligne sélectionnée** : un fond plein et arrondi (`border-radius: 10px`, marge de 1px/6px) rempli de la couleur d'accentuation du thème (`@theme_selected_bg_color`), texte en blanc — la « carte » bleue d'Apple Mail, dans la couleur du thème choisi par la personne (testé avec le thème Zorin Green : la carte est verte, pas bleue, ce qui est voulu).
 - Une **ligne de séparation fine** entre les messages (`alpha(currentColor, 0.08)`), au lieu de s'en remettre entièrement au thème système.
@@ -536,6 +537,8 @@ Les dossiers de la colonne de gauche (dossiers spéciaux comme les dossiers et l
 
 **Comptes repliés.** `Sidebar.Branch` a une nouvelle option, `START_COLLAPSED`, utilisée par `FolderList.AccountBranch` : le bloc reste fermé quand ses dossiers sont ajoutés. Un compte ouvert le reste quand on déplace les comptes.
 
+*Correction (1.0.2)* : au lancement, la boîte de réception du premier compte peut être sélectionnée avant que les autres comptes soient chargés. La section « Boîtes de réception » n'existe pas encore, donc la sélection ouvrait le bloc du compte. Quand la section apparaît, `FolderList.Tree.move_selection_to_inboxes()` y déplace la sélection et referme le bloc.
+
 ## 29. Email refusé : ne plus bloquer la boîte d'envoi
 
 Quand le serveur refusait un email, Geary considérait tout le service d'envoi en panne et s'arrêtait. Les emails suivants restaient dans la boîte d'envoi, et l'email refusé était réessayé en premier à chaque lancement.
@@ -544,7 +547,7 @@ Un refus définitif (code 5xx) de l'expéditeur, d'un destinataire ou du contenu
 
 Les refus temporaires (4xx) et les problèmes de connexion se comportent comme avant.
 
-**Fermeture du message (1.0.1).** La croix de `Components.InfoBar` émet seulement `response`, et rien n'écoutait celui de ce message. `MainWindow.show_info_bar()` masque maintenant le message fermé. De plus, `Components.InfoBarStack` gardait en mémoire un message qui se masquait lui-même, ce qui empêchait les suivants de s'afficher : il le retire désormais.
+**Fermeture du message (1.0.2).** La croix de `Components.InfoBar` émet seulement `response`, et rien n'écoutait celui de ce message. `MainWindow.show_info_bar()` masque maintenant le message fermé. De plus, `Components.InfoBarStack` gardait en mémoire un message qui se masquait lui-même, ce qui empêchait les suivants de s'afficher : il le retire désormais.
 
 ## 30. Geary devient Epistola
 

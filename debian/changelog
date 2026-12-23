@@ -1,3 +1,10 @@
+epistola (1.0.2) noble; urgency=medium
+
+  * Only show the sender and subject of unread email in bold.
+  * Collapse all accounts at startup, even when some load slowly.
+
+ -- MrP1xel <MrP1xel@users.noreply.github.com>  Wed, 23 Dec 2026 14:15:00 +0100
+
 epistola (1.0.1) noble; urgency=medium
 
   * Fix the message about a refused email, which could not be closed.

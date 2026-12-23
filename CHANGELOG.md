@@ -2,9 +2,13 @@
 
 Toutes les différences avec [Geary](https://gitlab.gnome.org/GNOME/geary) 44.1 (paquet Ubuntu `44.1-2build2`), de la plus récente à la plus ancienne. Le détail technique est dans [docs/CHANGEMENTS.md](docs/CHANGEMENTS.md), et les nouveautés de Geary lui-même dans [docs/geary/NEWS](docs/geary/NEWS).
 
-## 1.0.1 (23 décembre 2026)
+## 1.0.2 (23 décembre 2026)
+
+### Modifié
+- Dans la liste, l'expéditeur et l'objet ne sont en gras que pour les emails non lus.
 
 ### Corrigé
+- Tous les comptes sont repliés au lancement. Le premier restait parfois ouvert, quand les autres étaient plus longs à charger.
 - La croix ferme maintenant le message affiché en bas de la fenêtre quand un email est refusé. Elle n'avait aucun effet.
 - Après la fermeture d'un message d'erreur en bas de la fenêtre, les suivants s'affichent de nouveau.
 

@@ -588,6 +588,14 @@ public class Sidebar.Tree : Gtk.TreeView {
         }
     }
 
+    /** Hides the children of an entry. */
+    public void collapse_entry(Sidebar.Entry entry) {
+        EntryWrapper? wrapper = has_wrapper(entry) ? get_wrapper(entry) : null;
+        if (wrapper != null) {
+            collapse_row(wrapper.get_path());
+        }
+    }
+
     public void expand_to_first_child(Sidebar.Entry entry) {
         EntryWrapper? wrapper = get_wrapper(entry);
         if (wrapper == null)
